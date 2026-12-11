@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Three studies of a lunar construction robot: deployable tensegrity hardware, collaborative terrain mapping, and reinforcement learning for crater infill.">
+<title>Lunar Tensegrity Project · ASCE Earth &amp; Space</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap" aria-label="Project navigation">
+<a class="brand" href="#top">Lunar Tensegrity</a>
+<div><a href="#hardware">Hardware</a><a href="#sensing">Sensing</a><a href="#control">Control</a><a href="#papers">Papers</a></div>
+</nav></header>
+<main id="main">
+<section class="opening wrap" aria-labelledby="title">
+<h1 id="title">Lunar Tensegrity Project</h1>
+<p class="subtitle">A cable-driven robot for building on uneven lunar ground</p>
+<figure class="hero-film">
+<video width="1920" height="1080" muted playsinline loop controls preload="auto" poster="assets/infill-poster.webp" aria-label="Curiosity-driven reinforcement learning for simulated lunar crater infill">
+<source src="assets/infill-demo.mp4" type="video/mp4">
+<a href="assets/infill-demo.mp4">Watch the lunar infill demonstration</a>
+</video>
+<script>
+  const film = document.querySelector(".hero-film video");
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    film.play().catch(() => { /* The native controls allow manual playback. */ });
+  }
+</script>
+<figcaption><strong>Reinforcement learning for crater infill</strong><span>Simulation · 36 seconds</span></figcaption>
+</figure>
+<p class="intro">How could a robot light enough to send to the Moon print on ground that has never been surveyed up close? Three ASCE Earth &amp; Space studies ask how to support the nozzle, locate the rovers, and choose where to deposit material next.</p>
+<p class="venue">ASCE Earth &amp; Space 2026</p>
+</section>
+
+<section class="wrap study" id="hardware" aria-labelledby="hardware-title">
+<p class="label">Hardware</p>
+<h2 id="hardware-title">Suspend the print head between three mobile towers.</h2>
+<p>Each rover carries a deployable tensegrity tower. Compression struts and tensioned cables form the tower, while motorized cables between towers position the print head. Moving the bases changes the area the nozzle can reach.</p>
+<figure><img src="assets/platform.webp" width="1400" height="650" alt="Left, three tensegrity towers supporting a suspended head in the design. Right, the three mobile tower prototypes indoors." loading="lazy">
+<figcaption>Three-rover design and physical prototype. From the mapping study, Figure 1.</figcaption></figure>
+<div class="hardware-result">
+<figure><img src="assets/clay-test.webp" width="946" height="504" alt="A circular extrusion path and the corresponding clay wall made by the scaled cable-driven prototype." loading="lazy">
+<figcaption>Commanded path and clay extrusion. Hardware study, Figure 6.</figcaption></figure>
+<p>On a flat indoor floor, the scaled prototype followed 15 toolpaths with a root-mean-square trajectory error of <strong>1.2 mm</strong>. The clay extrusion test shows what that positioning accuracy looks like in a printed layer.</p>
+</div></section>
+
+<section class="wrap study" id="sensing" aria-labelledby="sensing-title">
+<p class="label">Sensing &amp; localization</p>
+<h2 id="sensing-title">Use the cables to help align three views of the terrain.</h2>
+<p>Each rover sees the work area from a different angle. The method builds local point clouds from camera images, uses odometry for an initial alignment, and refines the registration using cable lengths and relative headings. A candidate rover position must also fit the physical geometry of the machine.</p>
+<figure><img class="map" src="assets/rover-map.webp" width="1400" height="880" alt="Reconstructed terrain point cloud with the estimated rover trajectories drawn in red across the cratered terrain." loading="lazy">
+<figcaption>Reconstructed terrain and estimated rover trajectories in simulation. Mapping study, Figure 7.</figcaption></figure>
+<p>In a simulated cylinder test, repeated patterns made the camera views hard to match. Removing the cable-length and heading constraints left the local reconstructions misaligned, even after odometry supplied the starting estimate.</p>
+</section>
+
+<section class="wrap study" id="control" aria-labelledby="control-title">
+<p class="label">Reinforcement learning &amp; path planning</p>
+<h2 id="control-title">Choose where the nozzle should deposit next.</h2>
+<p>The planner represents a depression as a grid of voxels. A curiosity reward encourages exploration, and selective breadth-first guidance helps when the policy stalls. Training on randomized terrain prepares the policy to generate a deposition path for a new crater.</p>
+<figure><img src="assets/linne-infill.webp" width="1283" height="380" alt="A voxelized cross-section of Linné Crater, the planned three-dimensional nozzle path, and its simulated infill." loading="lazy">
+<figcaption>From a scaled Linné Crater model to a nozzle trajectory and simulated fill. Path-planning study, Figure 6.</figcaption></figure>
+<p>Across <strong>10,000 unseen 6 × 6 × 4 maps</strong>, the learned policy filled an average of <strong>85.6%</strong> of the target voxels. It filled all target blocks in the separate scaled Linné Crater example shown above.</p>
+</section>
+
+<section class="wrap study papers" id="papers" aria-labelledby="papers-title">
+<h2 id="papers-title">The three papers</h2>
+<article><p class="label">Hardware</p><h3>Modular Tensegrity and Cable-Driven 3D Printing Platform for Autonomous Lunar Habitat Construction</h3>
+<p>Sang Yun Kim, Jeong-eun Yang, Minsung Sung, Hee Na Kim, Jin Uk Bang, Sae Ji Park, Yoon Muk Lim and Ju Hong Park</p></article>
+<article><p class="label">Sensing</p><h3>Physically-Constrained Collaborative Mapping and Pose Estimation for Cable-driven Parallel Lunar Robots</h3>
+<p>Minsung Sung, Jeong Eun Yang, Sang Yun Kim, Heena Kim, Sae Ji Park, Magnus Hanses, Roland Behrens, Hyerim Koh, Yun Mook Lim and Ju Hong Park</p></article>
+<article><p class="label">Control</p><h3>Curiosity-Driven Reinforcement Learning Framework for CAD-less Autonomous Volumetric Infill Path Generation in Irregular Lunar Terrain</h3>
+<p>Jeong Eun Yang, Minsung Sung, Sumin Park, Sang Yun Kim, Heena Kim, Sae Ji Park, Hyerim Koh, Yun Mook Lim and Ju Hong Park</p></article>
+</section>
+</main>
+</body>
+</html>
