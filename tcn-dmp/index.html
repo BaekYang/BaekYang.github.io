@@ -19,8 +19,11 @@
 <p class="lead">A robot learns to lift, pour and replace a cylinder from a single guided example. What happens when the cylinder moves to a different shelf?</p>
 <p class="authors"><b>Jeong Eun Yang<sup>†</sup></b>, Minsung Sung<sup>†</sup>, Sumin Park, Hyuntaek Choi and Ju Hong Park</p>
 <p class="credit">† Equal contribution · Pohang University of Science and Technology</p>
-<div class="actions"><a class="button primary" href="https://youtu.be/LPciLKWUjDE"><span aria-hidden="true">▶</span> Watch robot demo</a><a class="button" href="#paper">Paper <small>Preprint forthcoming</small></a></div></div>
-<figure class="herofig"><img src="assets/workcell.webp" width="1249" height="960" alt="Six-axis robot arm beside three tiers of cylinder slots and the white dispensing bowl."><figcaption><b>Experimental setup</b><span>xArm6 · Three-tier shelf</span></figcaption></figure>
+<div class="actions"><a class="button primary" href="#demo"><span aria-hidden="true">▶</span> Watch robot demo</a><a class="button" href="#paper">Paper <small>Preprint forthcoming</small></a></div></div>
+<figure class="herofig" id="demo">
+  <iframe class="demo-player" src="https://www.youtube-nocookie.com/embed/LPciLKWUjDE?playsinline=1" title="TCN-DMP real-robot demonstration" width="840" height="473" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <figcaption class="video-caption"><b>Real-robot demonstration</b><a href="https://youtu.be/LPciLKWUjDE">Open in YouTube</a></figcaption>
+</figure>
 </section>
 <div class="light"><section class="wrap section" id="method"><div class="eyebrow">Method</div>
 <h2>What should change when the target moves?</h2>
@@ -34,10 +37,59 @@
 <p class="methodnote"><strong>How TCN-DMP generates the motion</strong>Each stage has its own temporal convolutional network. It uses the goal displacement and timing to predict the forcing term that shapes a dynamic movement primitive. The attractor draws the motion toward the stage goal. Training compares the resulting trajectory with the demonstration, without an explicit rule for vertical lifting.</p>
 </section></div>
 <section class="wrap section" id="results"><div class="eyebrow">Real-robot results</div><h2>How well does the motion transfer?</h2>
-<div class="resultgrid"><div class="result-summary"><p class="big">72.7<span>/100</span></p><p>Mean TCN-DMP task score at 11 unseen positions on the upper two tiers. The strongest neural baseline, MLP-DMP, scored 36.4.</p></div>
-<div><table><caption>Mean task-success score (points out of 100)</caption><thead><tr><th scope="col">Model</th><th scope="col">Same tier<br><small>6 targets</small></th><th scope="col">New height<br><small>11 targets</small></th></tr></thead>
-<tbody><tr class="ours"><th scope="row">TCN-DMP</th><td>74.4</td><td>72.7</td></tr><tr><th scope="row">MLP-DMP</th><td>60.0</td><td>36.4</td></tr><tr><th scope="row">CNN-DMP</th><td>55.6</td><td>35.2</td></tr><tr><th scope="row">RNN-DMP</th><td>51.1</td><td>16.4</td></tr><tr><th scope="row">RBF-DMP</th><td>48.9</td><td>12.7</td></tr></tbody></table>
-<details><summary>How the score was calculated</summary><p>Three executions per target and model. The rubric assigns up to 20 points each for grasping, pouring, replacement, vertical lifting, and collision- and spill-free execution. The last two criteria require completion of the core task. See Section 5 and Table 10 of the paper.</p></details></div></div></section>
+<p class="bodycopy">TCN-DMP averaged <strong>74.4</strong> on the demonstration tier and <strong>72.7</strong> at unseen heights. The strongest neural baseline, MLP-DMP, went from 60.0 to 36.4.</p>
+<figure class="score-chart">
+  <figcaption><strong>Mean task-success score</strong><span>Points out of 100 · Paper Table 10</span></figcaption>
+  <div class="score-legend"><span>Same tier (6 targets)</span><span>Different tier (11 targets)</span></div>
+  <dl>
+    <div class="score-group">
+      <dt>TCN-DMP</dt>
+      <dd>
+        <div class="score-line"><meter min="0" max="100" value="74.4" aria-label="TCN-DMP, same tier"></meter><b aria-hidden="true">74.4</b></div>
+        <div class="score-line new-height"><meter min="0" max="100" value="72.7" aria-label="TCN-DMP, different tier"></meter><b aria-hidden="true">72.7</b></div>
+      </dd>
+    </div>
+    <div class="score-group">
+      <dt>MLP-DMP</dt>
+      <dd>
+        <div class="score-line"><meter min="0" max="100" value="60.0" aria-label="MLP-DMP, same tier"></meter><b aria-hidden="true">60.0</b></div>
+        <div class="score-line new-height"><meter min="0" max="100" value="36.4" aria-label="MLP-DMP, different tier"></meter><b aria-hidden="true">36.4</b></div>
+      </dd>
+    </div>
+    <div class="score-group">
+      <dt>CNN-DMP</dt>
+      <dd>
+        <div class="score-line"><meter min="0" max="100" value="55.6" aria-label="CNN-DMP, same tier"></meter><b aria-hidden="true">55.6</b></div>
+        <div class="score-line new-height"><meter min="0" max="100" value="35.2" aria-label="CNN-DMP, different tier"></meter><b aria-hidden="true">35.2</b></div>
+      </dd>
+    </div>
+    <div class="score-group">
+      <dt>RNN-DMP</dt>
+      <dd>
+        <div class="score-line"><meter min="0" max="100" value="51.1" aria-label="RNN-DMP, same tier"></meter><b aria-hidden="true">51.1</b></div>
+        <div class="score-line new-height"><meter min="0" max="100" value="16.4" aria-label="RNN-DMP, different tier"></meter><b aria-hidden="true">16.4</b></div>
+      </dd>
+    </div>
+    <div class="score-group">
+      <dt>RBF-DMP</dt>
+      <dd>
+        <div class="score-line"><meter min="0" max="100" value="48.9" aria-label="RBF-DMP, same tier"></meter><b aria-hidden="true">48.9</b></div>
+        <div class="score-line new-height"><meter min="0" max="100" value="12.7" aria-label="RBF-DMP, different tier"></meter><b aria-hidden="true">12.7</b></div>
+      </dd>
+    </div>
+  </dl>
+  <div class="score-axis" aria-hidden="true"><div class="score-ticks"><span><i>0</i><i>25</i><i>50</i><i>75</i><i>100</i></span></div></div>
+</figure>
+
+<details class="score-details"><summary>View exact scores</summary><table><caption>Mean task-success score (points out of 100)</caption><thead><tr><th scope="col">Model</th><th scope="col">Same tier<br><small>6 targets</small></th><th scope="col">New height<br><small>11 targets</small></th></tr></thead>
+<tbody><tr class="ours"><th scope="row">TCN-DMP</th><td>74.4</td><td>72.7</td></tr><tr><th scope="row">MLP-DMP</th><td>60.0</td><td>36.4</td></tr><tr><th scope="row">CNN-DMP</th><td>55.6</td><td>35.2</td></tr><tr><th scope="row">RNN-DMP</th><td>51.1</td><td>16.4</td></tr><tr><th scope="row">RBF-DMP</th><td>48.9</td><td>12.7</td></tr></tbody></table></details>
+<details><summary>How the score was calculated</summary><p>Three executions per target and model. The rubric assigns up to 20 points each for grasping, pouring, replacement, vertical lifting, and collision- and spill-free execution. The last two criteria require completion of the core task. See Section 5 and Table 10 of the paper.</p></details>
+<figure class="trajectory">
+  <h3>What changed at Slot 306?</h3>
+  <p>At this unseen third-tier slot, TCN-DMP generated an upward lift of about 113 mm. The RBF-DMP trajectory did not lift upward.</p>
+  <img src="assets/slot-306-trajectory.webp" width="780" height="570" loading="lazy" alt="X–Z plot of the pick-and-fetch stage. At Slot 306, the TCN-DMP path rises before turning toward the pouring point, while the RBF-DMP path moves downward. The original demonstration starts at Slot 104.">
+  <figcaption>Stage B end-effector paths projected onto the X–Z plane. The blue reference starts at Slot 104. The two adapted paths start at Slot 306. Source: Paper Figure 16(b).</figcaption>
+</figure></section>
 <div class="light"><section class="wrap section fail"><div class="eyebrow">Failure case · Slot 107</div><h2>When the lift drifts sideways</h2>
 <p class="bodycopy">At Slot 107 the cylinder moved sideways before clearing the rack and struck the shelf above. One demonstration leaves an ambiguity about how the lift should move with a new target.</p>
 <div class="sequence">

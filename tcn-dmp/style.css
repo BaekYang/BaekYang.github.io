@@ -24,3 +24,47 @@ h1{font-size:clamp(3.2rem,7vw,5.2rem);margin:0 0 .16em}
 .herofig{margin:2.4rem auto 0;max-width:670px}.herofig img{aspect-ratio:auto;height:auto}.herofig figcaption{font-size:.86rem}
 .section{padding:2.2rem 0 0}.section h2{font-size:clamp(1.75rem,4vw,2.45rem);line-height:1.14;max-width:34ch;letter-spacing:-.035em}.eyebrow,.light .eyebrow{color:#a3400c;letter-spacing:.055em;text-transform:none;font-size:.9rem}
 .bodycopy,.result-summary p:last-child{font-size:1.08rem}.methodnote{padding:0;margin:1.8rem 0 0}.stages span{font-size:.95rem}.resultgrid{display:block;margin-top:.8rem}.result-summary .big{display:none}.result-summary p:last-child{max-width:68ch}.ours{background:white;color:#1644bf}.big span{color:#222}th,td{border-color:#dedede}.paper{padding-bottom:4rem}.paper h2{font-size:1.6rem}.paper .actions{justify-content:flex-start}.herofig img{width:100%}
+
+/* In-page demonstration */
+.demo-player {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+.herofig .video-caption { flex-direction: row; }
+.video-caption a { color: #ab4009; text-decoration: underline; }
+
+/* Real-robot scores share a common 0–100 scale. */
+.score-chart { margin: 1.65rem 0 1rem; }
+.score-chart figcaption { margin-bottom: .75rem; }
+.score-chart figcaption span { display: block; color: #555; font-size: .92rem; }
+.score-legend { display: flex; flex-wrap: wrap; column-gap: 1rem; row-gap: .15rem; margin-bottom: 1rem; color: #444; font-size: .92rem; }
+.score-legend span::before { content: ""; display: inline-block; width: 1.2em; height: .35em; vertical-align: .13em; background: #777; margin-right: .4em; }
+.score-legend span + span::before { background: #b7460a; }
+.score-chart dl { margin: 0; }
+.score-group, .score-axis { display: grid; grid-template-columns: 6.2rem minmax(0, 1fr); gap: .65rem; align-items: center; }
+.score-group + .score-group { margin-top: .65rem; }
+.score-group:first-child dt { color: #1644bf; }
+.score-group dt { font-weight: 700; }
+.score-group dd { margin: 0; display: grid; gap: .16rem; }
+.score-line, .score-ticks { display: grid; grid-template-columns: minmax(0, 1fr) 2.55rem; gap: .45rem; align-items: center; }
+.score-line meter { width: 100%; height: .5rem; appearance: none; border: 0; background: #f1f1f1; }
+.score-line meter::-webkit-meter-bar { border: 0; border-radius: 0; background: #f1f1f1; }
+.score-line meter::-webkit-meter-optimum-value { background: var(--series-color, #777); }
+.score-line meter::-moz-meter-bar { background: var(--series-color, #777); }
+.score-line.new-height { --series-color: #b7460a; }
+.score-line b { font-size: .87rem; font-variant-numeric: tabular-nums; text-align: right; }
+.score-ticks { grid-column: 2; margin-top: .3rem; }
+.score-ticks span { display: flex; justify-content: space-between; font-size: .8rem; color: #555; }
+.score-details summary { color: #444; }
+.trajectory { margin-top: 2.1rem; }
+.trajectory h3 { margin: 0 0 .5rem; font-size: 1.25rem; }
+.trajectory p { max-width: 65ch; margin: 0 0 1rem; }
+.trajectory img { width: min(100%, 510px); height: auto; display: block; margin-inline: auto; }
+.trajectory figcaption { max-width: 70ch; margin: .6rem auto 0; font-size: .88rem; color: #484848; }
+@media (max-width: 420px) {
+  .score-group, .score-axis { grid-template-columns: 4.9rem minmax(0, 1fr); gap: .4rem; }
+  .score-group dt { font-size: .87rem; }
+}
