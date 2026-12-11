@@ -20,17 +20,8 @@
 </div>
 <figure class="herofig" id="demo">
   <div class="film-frame">
-    <iframe id="robot-film" title="TCN-DMP real-robot demonstration" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+    <iframe id="robot-film" src="https://www.youtube-nocookie.com/embed/LPciLKWUjDE?autoplay=1&amp;mute=1&amp;playsinline=1" title="TCN-DMP real-robot demonstration" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
   </div>
-  <script>
-    const demoUrl = new URL("https://www.youtube-nocookie.com/embed/LPciLKWUjDE");
-    demoUrl.searchParams.set("playsinline", "1");
-    demoUrl.searchParams.set("mute", "1");
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      demoUrl.searchParams.set("autoplay", "1");
-    }
-    document.getElementById("robot-film").src = demoUrl.href;
-  </script>
   <figcaption class="video-caption"><b>Real-robot demonstration</b><a href="https://youtu.be/LPciLKWUjDE">Open in YouTube</a></figcaption>
 </figure>
 <div class="intro">

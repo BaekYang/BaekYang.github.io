@@ -19,16 +19,10 @@
 <h1 id="title">Lunar Tensegrity Project</h1>
 <p class="subtitle">A cable-driven robot for building on uneven lunar ground</p>
 <figure class="hero-film">
-<video width="1920" height="1080" muted playsinline loop controls preload="auto" poster="assets/infill-poster.webp" aria-label="Curiosity-driven reinforcement learning for simulated lunar crater infill">
+<video width="1920" height="1080" autoplay muted playsinline loop controls preload="auto" poster="assets/infill-poster.webp" aria-label="Curiosity-driven reinforcement learning for simulated lunar crater infill">
 <source src="assets/infill-demo.mp4" type="video/mp4">
 <a href="assets/infill-demo.mp4">Watch the lunar infill demonstration</a>
 </video>
-<script>
-  const film = document.querySelector(".hero-film video");
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    film.play().catch(() => { /* The native controls allow manual playback. */ });
-  }
-</script>
 <figcaption><strong>Reinforcement learning for crater infill</strong><span>Simulation · 36 seconds</span></figcaption>
 </figure>
 <p class="intro">How could a robot light enough to send to the Moon print on ground that has never been surveyed up close? Three ASCE Earth &amp; Space studies ask how to support the nozzle, locate the rovers, and choose where to deposit material next.</p>
