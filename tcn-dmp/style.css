@@ -68,3 +68,20 @@ h1{font-size:clamp(3.2rem,7vw,5.2rem);margin:0 0 .16em}
   .score-group, .score-axis { grid-template-columns: 4.9rem minmax(0, 1fr); gap: .4rem; }
   .score-group dt { font-size: .87rem; }
 }
+
+/* Align the film with the title and keep it in the opening viewport. */
+.hero.wrap {
+  display: block;
+  width: min(92%, 840px);
+  margin-inline: auto;
+  padding-block: clamp(.8rem, 2vh, 1.5rem) 1.5rem;
+}
+.hero h1 { font-size: clamp(2.4rem, 5vw, 3.7rem); }
+.hero .deck { font-size: clamp(1.25rem, 2.5vw, 1.8rem); max-width: 40ch; }
+.hero .herofig {
+  width: min(100%, 90svh);
+  max-width: 100%;
+  margin: 1rem auto;
+}
+.film-frame { width: 100%; aspect-ratio: 16 / 9; }
+.film-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
