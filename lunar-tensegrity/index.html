@@ -1,73 +1,712 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<meta name="description" content="Three studies of a lunar construction robot: deployable tensegrity hardware, collaborative terrain mapping, and reinforcement learning for crater infill.">
-<title>Lunar Tensegrity Project · ASCE Earth &amp; Space</title>
-<link rel="stylesheet" href="style.css">
+<title>Lunar Construction Robotics</title>
+<meta name="claude:search" content="An academic research project page for lunar construction robotics: deployable tensegrity cable-driven hardware, collaborative terrain mapping for cable-driven rovers, and curiosity-driven reinforcement learning for volumetric 3D-printing paths. A plain white single-column page with paper figures, prototype photos, thin bar charts and paper entries, similar to a robotics paper project page.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Lunar Construction Robotics: deployable tensegrity and cable-driven 3D printing hardware, physically-constrained collaborative mapping, and curiosity-driven reinforcement learning for CAD-less volumetric infill on irregular lunar terrain.">
+<meta property="og:title" content="Lunar Construction Robotics">
+<meta property="og:description" content="Toward autonomous 3D printing on irregular lunar terrain: perception, tensegrity hardware, and reinforcement learning.">
+<meta property="og:image" content="assets/images/reinforcement-learning/fig6-linne-crater-full.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body id="top">
+<body>
 <a class="skip" href="#main">Skip to content</a>
-<header><nav class="wrap" aria-label="Project navigation">
-<a class="brand" href="#top">Lunar Tensegrity</a>
-<div><a href="#hardware">Hardware</a><a href="#sensing">Sensing</a><a href="#control">Control</a><a href="#papers">Papers</a></div>
-</nav></header>
+
+<header class="top">
+  <a class="brand" href="#top">Lunar Construction Robotics</a>
+  <nav aria-label="Sections">
+    <a href="#overview">Overview</a>
+    <a href="#hardware">Hardware</a>
+    <a href="#perception">Perception</a>
+    <a href="#intelligence">Intelligence</a>
+    <a href="#results">Results</a>
+    <a href="#publications">Publications</a>
+  </nav>
+</header>
+
 <main id="main">
-<section class="opening wrap" aria-labelledby="title">
-<h1 id="title">Lunar Tensegrity Project</h1>
-<p class="subtitle">A cable-driven robot for building on uneven lunar ground</p>
-<figure class="hero-film">
-<video width="1920" height="1080" autoplay muted playsinline loop controls preload="auto" poster="assets/infill-poster.webp" aria-label="Curiosity-driven reinforcement learning for simulated lunar crater infill">
-<source src="assets/infill-demo.mp4" type="video/mp4">
-<a href="assets/infill-demo.mp4">Watch the lunar infill demonstration</a>
-</video>
-<figcaption><strong>Reinforcement learning for crater infill</strong><span>Simulation · 36 seconds</span></figcaption>
-</figure>
-<p class="intro">How could a robot light enough to send to the Moon print on ground that has never been surveyed up close? Three ASCE Earth &amp; Space studies ask how to support the nozzle, locate the rovers, and choose where to deposit material next.</p>
-<p class="venue">ASCE Earth &amp; Space 2026</p>
+
+<!-- ================= HERO ================= -->
+<section class="hero col" id="top">
+  <h1>Lunar Construction Robotics</h1>
+  <p class="sub">Autonomous Construction in Irregular Lunar Environments</p>
+  <p class="authors" style="margin:0 auto 2px"><b>Jeong Eun Yang</b>, Minsung Sung, Sang Yun Kim</p>
+  <p class="affil" style="margin:0 auto 14px">Supervisor: Ju Hong Park · Design Intelligence Lab, POSTECH</p>
+  <p class="themes">PERCEPTION · TENSEGRITY HARDWARE · REINFORCEMENT LEARNING</p>
+</section>
+<div class="col" style="padding:0 20px">
+  <!-- To change the video, edit data-youtube-id (and the two youtu.be links). -->
+  <div class="player" id="player" data-youtube-id="adfsO8uTSsw"
+       style="background:#000">
+    <div class="poster">
+      <a href="https://youtu.be/adfsO8uTSsw" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Watch on YouTube</a>
+    </div>
+  </div>
+  <div class="vcap">
+    <span><b>Curiosity-driven reinforcement learning for lunar construction</b> (simulation; RL component only)</span>
+    <a href="https://youtu.be/adfsO8uTSsw" target="_blank" rel="noopener">Open in YouTube</a>
+  </div>
+</div>
+<div class="col" style="text-align:center">
+  <p class="intro">Three studies toward a robot that can prepare and print on cratered ground: how it sees the terrain, the light cable-driven hardware that prints, and a learned planner that decides where material goes.</p>
+  <p class="authors">Pohang University of Science and Technology (POSTECH) · Yonsei University · Fraunhofer IFF</p>
+  <p class="affil">Full author lists, in each paper's own order, are under <a href="#publications">Publications</a>.</p>
+</div>
+
+<!-- ================= OVERVIEW ================= -->
+<section class="sec col" id="overview">
+  <p class="kicker">Overview</p>
+  <h2>Toward autonomous 3D printing on irregular lunar terrain</h2>
+  <p class="lead">The system has three parts. Each part is validated in its own study. Dashed arrows mark links between parts that have not yet been tested together.</p>
+
+  <div class="fc" role="figure" aria-label="System overview: terrain observations go to perception, which produces a 3D map; the map would feed reinforcement-learning path generation, whose path would drive the cable-driven hardware for additive construction">
+    <div class="fc-node doc">
+      <svg class="shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M1 1H99V80C82 68 66 68 50 80S18 92 1 80Z"/></svg>
+      <b>Terrain observations</b><span>Rover cameras and on-board motion data</span>
+    </div>
+    <div class="fc-side"></div>
+
+    <div class="fc-arrow"></div><div></div>
+
+    <div class="fc-node box">
+      <em>PERCEPTION</em>
+      <b>Collaborative mapping and pose estimation</b>
+      <span>Local maps from SfM + MVS, merged by ICP with cable-length and heading constraints</span>
+      <i>Validated in simulation</i>
+    </div>
+    <figure class="fc-side">
+      <img src="assets/images/perception/fig7-point-cloud-trajectory.jpg" alt="Point cloud with estimated rover trajectories" loading="lazy" data-cap="Perception paper, Figure 7. Point cloud generation and trajectory estimation (simulation).">
+      <figcaption>Point cloud and rover tracks · <a href="#perception">open</a></figcaption>
+    </figure>
+
+    <div class="fc-arrow"></div><div></div>
+
+    <div class="fc-node db">
+      <svg class="shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M1 14A49 13 0 0 1 99 14V86A49 13 0 0 1 1 86Z"/><path d="M1 14A49 13 0 0 0 99 14" fill="none"/></svg>
+      <b>3D terrain map + rover poses</b>
+    </div>
+    <div class="fc-side"></div>
+
+    <div class="fc-arrow d"><span>proposed link</span></div><div></div>
+
+    <div class="fc-node box">
+      <em>INTELLIGENCE</em>
+      <b>Reinforcement-learning path generation</b>
+      <span>Voxel map in; PPO with curiosity reward plans moves that fill the terrain</span>
+      <i>Validated in simulation</i>
+    </div>
+    <figure class="fc-side">
+      <img src="assets/images/reinforcement-learning/fig5b-unseen-terrain.jpg" alt="Generated printing trajectory" loading="lazy" data-cap="RL paper, Figure 5(b). Generated printing trajectory on unseen terrain (simulation).">
+      <figcaption>Learned printing path · <a href="#intelligence">open</a></figcaption>
+    </figure>
+
+    <div class="fc-arrow"></div><div></div>
+
+    <div class="fc-node doc">
+      <svg class="shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M1 1H99V80C82 68 66 68 50 80S18 92 1 80Z"/></svg>
+      <b>3D deposition path</b><span>No CAD model needed</span>
+    </div>
+    <div class="fc-side"></div>
+
+    <div class="fc-arrow d"><span>proposed link</span></div><div></div>
+
+    <div class="fc-node box">
+      <em>HARDWARE</em>
+      <b>Tensegrity towers + cable-driven print head</b>
+      <span>Inverse kinematics turns the path into cable lengths for three motorized winches</span>
+      <i>Scaled physical prototype</i>
+    </div>
+    <figure class="fc-side">
+      <img src="assets/images/hardware/fig3-three-tower-prototype.jpg" alt="Three-tower prototype" loading="lazy" data-cap="Hardware paper, Figure 3. Scaled three-tower prototype on a flat indoor floor.">
+      <figcaption>Three-tower prototype · <a href="#hardware">open</a></figcaption>
+    </figure>
+
+    <div class="fc-arrow"></div><div></div>
+
+    <div class="fc-node doc">
+      <svg class="shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M1 1H99V80C82 68 66 68 50 80S18 92 1 80Z"/></svg>
+      <b>Additive construction</b><span>Layered clay extrusion on a flat indoor floor</span>
+    </div>
+    <figure class="fc-side">
+      <img src="assets/images/hardware/fig6b-clay-extrusion.jpg" alt="Clay extrusion result" loading="lazy" data-cap="Hardware paper, Figure 6. Clay extrusion with the CDPM prototype.">
+      <figcaption>Clay extrusion test</figcaption>
+    </figure>
+  </div>
+  <p class="flow-key"><span><i></i>Shown within one study</span><span><i class="d"></i>Proposed integration, not yet tested</span></p>
+
+  <div class="status-lists">
+    <div>
+      <h4>Demonstrated so far</h4>
+      <ul>
+        <li>Scaled three-tower prototype following CAD toolpaths and extruding clay on a flat indoor floor.</li>
+        <li>Collaborative mapping and rover localization in a ROS-Gazebo simulator.</li>
+        <li>Learned infill paths in simulation on 10,000 unseen maps and a scaled Linné crater model.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Not yet demonstrated</h4>
+      <ul>
+        <li>The full pipeline running as one integrated system.</li>
+        <li>Physical tests on regolith simulant or uneven terrain.</li>
+        <li>The RL planner executing on the physical platform.</li>
+      </ul>
+    </div>
+  </div>
 </section>
 
-<section class="wrap study" id="hardware" aria-labelledby="hardware-title">
-<p class="label">Hardware</p>
-<h2 id="hardware-title">Suspend the print head between three mobile towers.</h2>
-<p>Each rover carries a deployable tensegrity tower. Compression struts and tensioned cables form the tower, while motorized cables between towers position the print head. Moving the bases changes the area the nozzle can reach.</p>
-<figure><img src="assets/platform.webp" width="1400" height="650" alt="Left, three tensegrity towers supporting a suspended head in the design. Right, the three mobile tower prototypes indoors." loading="lazy">
-<figcaption>Three-rover design and physical prototype. From the mapping study, Figure 1.</figcaption></figure>
-<div class="hardware-result">
-<figure><img src="assets/clay-test.webp" width="946" height="504" alt="A circular extrusion path and the corresponding clay wall made by the scaled cable-driven prototype." loading="lazy">
-<figcaption>Commanded path and clay extrusion. Hardware study, Figure 6.</figcaption></figure>
-<p>On a flat indoor floor, the scaled prototype followed 15 toolpaths with a root-mean-square trajectory error of <strong>1.2 mm</strong>. The clay extrusion test shows what that positioning accuracy looks like in a printed layer.</p>
-</div></section>
+<!-- ================= HIGHLIGHTS ================= -->
+<section class="sec col hl-sec" id="highlights">
+  <p class="kicker">Hardware</p>
+  <h2 class="hl-title">Suspend the print head between three mobile towers.</h2>
+  <p class="lead">Each rover carries a deployable tensegrity tower. Compression struts and tensioned cables form the tower, while motorized cables between towers position the print head. Moving the bases changes the area the nozzle can reach.</p>
+  <figure class="bleed fig-block">
+    <img src="assets/images/perception/fig1-concept-and-prototype.jpg" alt="Three-rover concept rendering beside a photo of the physical prototype" loading="lazy" data-cap="Three-rover design and physical prototype. Mapping study, Figure 1.">
+    <figcaption class="hl-cap">Three-rover design and physical prototype. From the mapping study, Figure 1.</figcaption>
+  </figure>
+  <div class="two fig-block fit" style="--mh:420px;align-items:end;margin-top:28px">
+    <figure><img src="assets/images/hardware/fig6a-printing-trajectory-rhino.jpg" alt="Commanded helical toolpath in the CAD workspace" loading="lazy" data-cap="Commanded path. Hardware study, Figure 6."></figure>
+    <figure><img src="assets/images/hardware/fig6b-clay-extrusion.jpg" alt="Clay extrusion with the cable-driven prototype" loading="lazy" data-cap="Clay extrusion. Hardware study, Figure 6."></figure>
+  </div>
+  <p class="hl-cap" style="font-size:13.76px">Commanded path and clay extrusion. Hardware study, Figure 6.</p>
+  <p>On a flat indoor floor, the scaled prototype followed 15 toolpaths with a root-mean-square trajectory error of 1.2 mm. The clay extrusion test shows what that positioning accuracy looks like in a printed layer.</p>
 
-<section class="wrap study" id="sensing" aria-labelledby="sensing-title">
-<p class="label">Sensing &amp; localization</p>
-<h2 id="sensing-title">Use the cables to help align three views of the terrain.</h2>
-<p>Each rover sees the work area from a different angle. The method builds local point clouds from camera images, uses odometry for an initial alignment, and refines the registration using cable lengths and relative headings. A candidate rover position must also fit the physical geometry of the machine.</p>
-<figure><img class="map" src="assets/rover-map.webp" width="1400" height="880" alt="Reconstructed terrain point cloud with the estimated rover trajectories drawn in red across the cratered terrain." loading="lazy">
-<figcaption>Reconstructed terrain and estimated rover trajectories in simulation. Mapping study, Figure 7.</figcaption></figure>
-<p>In a simulated cylinder test, repeated patterns made the camera views hard to match. Removing the cable-length and heading constraints left the local reconstructions misaligned, even after odometry supplied the starting estimate.</p>
+  <p class="kicker hl-next">Sensing &amp; localization</p>
+  <h2 class="hl-title">Use the cables to help align three views of the terrain.</h2>
+  <p class="lead">Each rover sees the work area from a different angle. The method builds local point clouds from camera images, uses odometry for an initial alignment, and refines the registration using cable lengths and relative headings. A candidate rover position must also fit the physical geometry of the machine.</p>
+  <figure class="bleed fig-block">
+    <img src="assets/images/perception/fig7-point-cloud-trajectory.jpg" alt="Reconstructed cratered terrain with red estimated rover trajectories" loading="lazy" data-cap="Reconstructed terrain and estimated rover trajectories in simulation. Mapping study, Figure 7." style="max-height:620px;width:auto">
+    <figcaption class="hl-cap">Reconstructed terrain and estimated rover trajectories in simulation. Mapping study, Figure 7.</figcaption>
+  </figure>
+  <p>In a simulated cylinder test, repeated patterns made the camera views hard to match. Removing the cable-length and heading constraints left the local reconstructions misaligned, even after odometry supplied the starting estimate.</p>
+
+  <p class="kicker hl-next">Reinforcement learning &amp; path planning</p>
+  <h2 class="hl-title">Choose where the nozzle should deposit next.</h2>
+  <p class="lead">The planner represents a depression as a grid of voxels. A curiosity reward encourages exploration, and selective breadth-first guidance helps when the policy stalls. Training on randomized terrain prepares the policy to generate a deposition path for a new crater.</p>
+  <figure class="bleed fig-block">
+    <img src="assets/images/reinforcement-learning/fig6-linne-crater-full.jpg" alt="Scaled Linné crater voxel model, nozzle trajectory and simulated fill" loading="lazy" data-cap="From a scaled Linné Crater model to a nozzle trajectory and simulated fill. Path-planning study, Figure 6.">
+    <figcaption class="hl-cap">From a scaled Linné Crater model to a nozzle trajectory and simulated fill. Path-planning study, Figure 6.</figcaption>
+  </figure>
+  <p>Across 10,000 unseen 6 × 6 × 4 maps, the learned policy filled an average of 85.6% of the target voxels. It filled all target blocks in the separate scaled Linné Crater example shown above.</p>
 </section>
 
-<section class="wrap study" id="control" aria-labelledby="control-title">
-<p class="label">Reinforcement learning &amp; path planning</p>
-<h2 id="control-title">Choose where the nozzle should deposit next.</h2>
-<p>The planner represents a depression as a grid of voxels. A curiosity reward encourages exploration, and selective breadth-first guidance helps when the policy stalls. Training on randomized terrain prepares the policy to generate a deposition path for a new crater.</p>
-<figure><img src="assets/linne-infill.webp" width="1283" height="380" alt="A voxelized cross-section of Linné Crater, the planned three-dimensional nozzle path, and its simulated infill." loading="lazy">
-<figcaption>From a scaled Linné Crater model to a nozzle trajectory and simulated fill. Path-planning study, Figure 6.</figcaption></figure>
-<p>Across <strong>10,000 unseen 6 × 6 × 4 maps</strong>, the learned policy filled an average of <strong>85.6%</strong> of the target voxels. It filled all target blocks in the separate scaled Linné Crater example shown above.</p>
+<!-- ================= RESEARCH (collapsible) ================= -->
+<section class="sec col" id="research">
+  <p class="kicker">Research</p>
+  <h2>The three studies</h2>
+  <p class="lead">Click a study to open its full page: motivation, method, figures and results.</p>
+  <details class="paper" id="hardware">
+    <summary>
+      <img src="assets/images/hardware/fig3-three-tower-prototype.jpg" alt="Three-tower prototype" loading="lazy">
+      <span class="ps"><b>Hardware</b><span class="pt">Modular Tensegrity and Cable-Driven 3D Printing Platform for Autonomous Lunar Habitat Construction</span><span class="pl">Deployable tensegrity towers and a cable-driven print head · scaled physical prototype</span></span>
+      <span class="tog" aria-hidden="true"></span>
+    </summary>
+    <div class="paper-body">
+
+  <h2>Suspending a print head between three deployable towers</h2>
+  <div class="mcm">
+    <p><b>Motivation.</b> Launch mass and volume limits make heavy gantry printers impractical, and gantries need level ground that cratered regolith does not offer.</p>
+    <p><b>Challenge.</b> Accurate, stable actuation of a suspended print head over irregular terrain, without fixed foundations or extensive calibration.</p>
+    <p><b>Method.</b> Three foldable tensegrity towers form a triangular anchor frame. Motorized winches on the towers drive the cables of a cable-driven parallel mechanism (CDPM) that positions the print head.</p>
+  </div>
+  <p class="small">Design → <a href="#hw-fab">Fabrication</a> → <a href="#hw-act">Actuation</a> → <a href="#hw-test">Physical testing</a></p>
+
+  <h3>Design: concept and three-tower prototype</h3>
+  <p>Each tower is a three-level tensegrity structure with cross-axis hinge joints and pulley joints at the apex. Together the towers anchor the cables that hold the print head.</p>
+  <div class="two fig-block fit" style="--mh:380px;align-items:end">
+    <figure>
+      <span class="lbl">Concept design</span>
+      <img src="assets/images/hardware/fig1-tensegrity-system-concept.jpg" alt="Line drawing of three lattice towers on wheeled bases with cables to a print head above a structure" loading="lazy" data-cap="Figure 1. Overview of the tensegrity structure.">
+      <figcaption>Figure 1. Overview of the tensegrity structure: three towers on mobile bases anchor cables to a suspended print head.</figcaption>
+    </figure>
+    <figure>
+      <span class="lbl proto">Physical prototype</span>
+      <img src="assets/images/hardware/fig3-three-tower-prototype.jpg" alt="Photo of the scaled prototype: three tensegrity towers on wooden hexagonal bases" loading="lazy" data-cap="Figure 3. Prototype tested on a flat indoor floor.">
+      <figcaption>Figure 3. Scaled three-tower prototype, tested on a flat indoor floor.</figcaption>
+    </figure>
+  </div>
+
+  <h3 id="hw-fab">Fabrication: hinge joint and mobile base</h3>
+  <p>Struts meet at cross-axis hinge joints that allow two rotational degrees of freedom, adding compliance against uneven terrain and dynamic loads. Each tower stands on an omni-wheeled base for relocation under flat laboratory conditions.</p>
+  <div class="four fig-block">
+    <figure>
+      <span class="lbl">Concept design</span>
+      <img src="assets/images/hardware/fig4a-hinge-joint-cad.jpg" alt="CAD rendering of the cross-axis hinge joint" loading="lazy" data-cap="Figure 4 (left). Cross-axis hinge joint, CAD model.">
+      <figcaption>Fig. 4, hinge joint (CAD).</figcaption>
+    </figure>
+    <figure>
+      <span class="lbl proto">Physical prototype</span>
+      <img src="assets/images/hardware/fig4b-hinge-joint-fabricated.jpg" alt="Photo of the fabricated hinge joint on a strut" loading="lazy" data-cap="Figure 4 (right). Fabricated cross-axis hinge joint." style="max-height:260px;width:auto">
+      <figcaption>Fig. 4, fabricated joint.</figcaption>
+    </figure>
+    <figure>
+      <span class="lbl proto">Physical prototype</span>
+      <img src="assets/images/hardware/fig2a-omni-wheel-platform.jpg" alt="Hexagonal plywood base with omni-directional wheels" loading="lazy" data-cap="Figure 2. Omni-wheeled support platform for the tensegrity structure.">
+      <figcaption>Fig. 2, omni-wheel base.</figcaption>
+    </figure>
+    <figure>
+      <span class="lbl proto">Physical prototype</span>
+      <img src="assets/images/hardware/fig2b-omni-wheel-platform.jpg" alt="Hexagonal plywood base with omni-directional wheels, second view" loading="lazy" data-cap="Figure 2. Omni-wheeled support platform for the tensegrity structure.">
+      <figcaption>Fig. 2, second view.</figcaption>
+    </figure>
+  </div>
+
+  <h3 id="hw-act">Actuation: cable drive</h3>
+  <p>Each tower houses a high-torque stepper motor with a gear reducer. A central module synchronizes the three towers over CAN-FD through wireless bridges at 10 ms intervals, and redistributes loads with model-based tension estimation and quadratic programming if drift or partial failure occurs.</p>
+  <div class="two fig-block">
+    <figure>
+      <span class="lbl">Conceptual illustration</span>
+      <svg viewBox="0 0 520 345" role="img" aria-label="Schematic: a central coordinator commands three stepper winches; each pulley winds a cable to the suspended print head" style="width:100%;height:auto;font-family:Roboto,Arial,sans-serif">
+        <rect x="170" y="10" width="180" height="46" fill="#fff" stroke="#181818"/>
+        <text x="260" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#181818">Central coordinator</text>
+        <text x="260" y="47" text-anchor="middle" font-size="12" fill="#555">IK · QP load redistribution</text>
+        <g fill="none" stroke="#888" stroke-dasharray="4 4" stroke-width="1.3"><path d="M200 56 L80 104"/><path d="M260 56 L260 104"/><path d="M320 56 L440 104"/></g>
+        <text x="268" y="86" font-size="11.5" fill="#555">CAN-FD · 10 ms</text>
+        <g font-size="12" fill="#181818">
+          <g transform="translate(30,104)"><rect width="100" height="40" fill="#fff" stroke="#181818"/><text x="50" y="18" text-anchor="middle" font-weight="700">Stepper</text><text x="50" y="33" text-anchor="middle" fill="#555">+ gear reducer</text><circle cx="50" cy="66" r="15" fill="#fff" stroke="#181818" stroke-width="1.5"/><circle cx="50" cy="66" r="3.5" fill="#181818"/><text x="78" y="70" fill="#555" font-size="11">pulley</text></g>
+          <g transform="translate(210,104)"><rect width="100" height="40" fill="#fff" stroke="#181818"/><text x="50" y="18" text-anchor="middle" font-weight="700">Stepper</text><text x="50" y="33" text-anchor="middle" fill="#555">+ gear reducer</text><circle cx="50" cy="66" r="15" fill="#fff" stroke="#181818" stroke-width="1.5"/><circle cx="50" cy="66" r="3.5" fill="#181818"/></g>
+          <g transform="translate(390,104)"><rect width="100" height="40" fill="#fff" stroke="#181818"/><text x="50" y="18" text-anchor="middle" font-weight="700">Stepper</text><text x="50" y="33" text-anchor="middle" fill="#555">+ gear reducer</text><circle cx="50" cy="66" r="15" fill="#fff" stroke="#181818" stroke-width="1.5"/><circle cx="50" cy="66" r="3.5" fill="#181818"/></g>
+        </g>
+        <g stroke="#181818" stroke-width="1.3" fill="none"><path d="M80 185 L80 212 L250 268"/><path d="M260 185 L260 262"/><path d="M440 185 L440 212 L270 268"/></g>
+        <text x="128" y="250" font-size="11.5" fill="#555">cable</text>
+        <rect x="242" y="260" width="36" height="28" fill="#0047ab"/>
+        <path d="M260 288 L260 300" stroke="#0047ab" stroke-width="3"/>
+        <text x="292" y="280" font-size="12.5" font-weight="700" fill="#181818">Suspended print head</text>
+        <g fill="#c8c8c8"><rect x="200" y="304" width="120" height="7"/><rect x="210" y="311" width="100" height="7"/></g>
+        <text x="20" y="340" font-size="11" fill="#888">Drawn from the paper's text; not to scale.</text>
+      </svg>
+      <figcaption>Hierarchical control: local stepper drives on each tower, global coordination, cable lengths from inverse kinematics.</figcaption>
+    </figure>
+    <figure>
+      <span class="lbl proto">Physical prototype</span>
+      <img src="assets/images/hardware/fig5-motor-gear-pulley.jpg" alt="Close-up photo of a transparent cable spool driven by a motor and gear" loading="lazy" data-cap="Figure 5. Passive cable motor–gear–pulley system for the CDPM.">
+      <figcaption>Figure 5. Motor–gear–pulley system for the CDPM, mounted beneath the tensegrity frame.</figcaption>
+    </figure>
+  </div>
+
+  <h3 id="hw-test">Physical testing: from toolpath to clay</h3>
+  <p>Toolpaths prepared in Rhino CAD are converted into cable-length commands, with corrections for cable sag, tension variation and thermal expansion, while singular configurations are avoided (σ<sub>min</sub> &gt; 0.15).</p>
+  <div class="two fig-block fit" style="--mh:400px">
+    <figure>
+      <span class="lbl">Toolpath (CAD)</span>
+      <img src="assets/images/hardware/fig6a-printing-trajectory-rhino.jpg" alt="Wireframe workspace with a helical toolpath" loading="lazy" data-cap="Figure 6 (left). Helical toolpath in the CAD workspace.">
+      <figcaption>Figure 6, left. Helical toolpath inside the CAD workspace.</figcaption>
+    </figure>
+    <figure>
+      <span class="lbl proto">Physical prototype · experimental result</span>
+      <img src="assets/images/hardware/fig6b-clay-extrusion.jpg" alt="Extruder nozzle above a coil of stacked clay layers" loading="lazy" data-cap="Figure 6. Clay extrusion result using the same-scale CDPM prototype.">
+      <figcaption>Figure 6, right. Clay extrusion with the same-scale CDPM prototype: continuous layer deposition.</figcaption>
+    </figure>
+  </div>
+
+  <h3>Prototype specifications</h3>
+  <table class="stack">
+    <thead><tr><th>Parameter</th><th>Specification</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td>Overall dimensions (W×H×D)</td><td>1.4 m × 1.2 m × 1.4 m</td><td>Total footprint of the three-tower prototype structure.</td></tr>
+      <tr><td>Cable material</td><td>Stainless steel wire rope (commercial grade)</td><td>High tensile strength and minimal elongation during actuation.</td></tr>
+      <tr><td>Power supply</td><td>12 V DC, 5 A</td><td>Powers stepper motors and control electronics.</td></tr>
+      <tr><td>Printing head</td><td>0.85 kg; 100 × 80 × 70 mm</td><td>Suspended end-effector driven by coordinated cable actuation.</td></tr>
+      <tr><td>Actuation motors</td><td>NEMA 23 steppers (1.26 N·m)</td><td>High-torque motors for precise cable-tension control.</td></tr>
+      <tr><td>Computing unit</td><td>Intel Core i5 (2.5 GHz, 8 GB RAM)</td><td>Runs inverse kinematics and trajectory generation.</td></tr>
+    </tbody>
+  </table>
+  <p class="small" style="margin-top:8px">Hardware paper, Table 1. The CDPM inverse kinematics covers a 1.4 × 1.4 × 0.9 m print workspace.</p>
+
+  <h3>Evaluation</h3>
+  <table class="stack">
+    <thead><tr><th>Test</th><th>Environment</th><th>Key metric</th></tr></thead>
+    <tbody>
+      <tr><td>Simulation: tower compliance, external perturbations</td><td>ANSYS multibody simulation</td><td>RMS trajectory error 1.2 mm</td></tr>
+      <tr><td>Experiment: high-speed camera tracking</td><td>Lab, flat indoor floor</td><td>RMS 1.2 mm (95th pct. 1.9 mm, max 2.3 mm)</td></tr>
+      <tr><td>Redeployment: fold, relocate, redeploy</td><td>CDPM prototype</td><td>Under 3 min; ΔRMS below 0.2 mm</td></tr>
+    </tbody>
+  </table>
+  <p class="small" style="margin-top:8px">Hardware paper, Table 2 and Section 4. See <a href="#res-hardware">hardware results</a>.</p>
+      <p class="closer"><a href="#research" data-close>Close section ↑</a></p>
+    </div>
+  </details>
+  <details class="paper" id="perception">
+    <summary>
+      <img src="assets/images/perception/fig7-point-cloud-trajectory.jpg" alt="Point cloud with rover trajectories" loading="lazy">
+      <span class="ps"><b>Perception</b><span class="pt">Physically-Constrained Collaborative Mapping and Pose Estimation for Cable-Driven Parallel Lunar Robots</span><span class="pl">Multi-rover mapping with cable-length constraints · ROS-Gazebo simulation</span></span>
+      <span class="tog" aria-hidden="true"></span>
+    </summary>
+    <div class="paper-body">
+
+  <h2>Using the cables to align three terrain views</h2>
+  <div class="mcm">
+    <p><b>Motivation.</b> Precise end-effector control needs the relative positions and orientations of the anchor rovers, plus a map of the ground being built on.</p>
+    <p><b>Challenge.</b> Lunar terrain is texture-poor and full of similar craters, so feature matching and point-cloud registration can lock onto the wrong alignment.</p>
+    <p><b>Method.</b> Each rover builds a local map with SfM and MVS. The maps are pre-aligned with dead reckoning, then registered by ICP with cable-length and heading-angle constraints.</p>
+  </div>
+
+  <h3>System concept and physical platform</h3>
+  <p>Three rovers each carry a winch and a height-adjustable tensegrity strut. Cable lengths and strut heights together set the pose of the 3D-printing head.</p>
+  <div class="two fig-block">
+    <figure>
+      <span class="lbl">Concept design</span>
+      <img src="assets/images/perception/fig1a-concept-design.jpg" alt="Rendering of three lattice towers on wheeled rovers holding a print head with cables" loading="lazy" data-cap="Figure 1 (left). Conceptual design of the tensegrity-based CDPR system.">
+      <figcaption>Figure 1, left. Conceptual design of the tensegrity-based CDPR system.</figcaption>
+    </figure>
+    <figure>
+      <span class="lbl proto">Physical prototype</span>
+      <img src="assets/images/perception/fig1b-physical-prototype.jpg" alt="Photo of the physical prototype in a lab" loading="lazy" data-cap="Figure 1 (right). Physical prototype of the tensegrity-based CDPR system.">
+      <figcaption>Figure 1, right. Physical prototype.</figcaption>
+    </figure>
+  </div>
+
+  <h3>Local mapping, then global registration</h3>
+<div class="bleed fig-block">
+  <figure>
+    <span class="lbl">Method diagram</span>
+    <img src="assets/images/perception/fig2-mapping-localization-pipeline.jpg" alt="Two-stage pipeline: local map construction with SfM per rover, then global registration and localization with ICP using system constraints" loading="lazy" data-cap="Figure 2. Overall pipeline of the proposed mapping and localization method.">
+    <figcaption>Figure 2. Stage 1 builds a local map per rover from consecutive images and on-board INS motion. Stage 2 registers the local maps into one global map and recovers each rover's pose.</figcaption>
+  </figure>
+</div>
+  <div class="two fig-block" style="align-items:center">
+    <figure>
+      <span class="lbl">Method diagram</span>
+      <img src="assets/images/perception/fig3-physically-constrained-icp.jpg" alt="Top-down diagram: known cable lengths restrict rovers 2 and 3 to arc-shaped regions" loading="lazy" data-cap="Figure 3. Concept of the proposed physically-constrained ICP approach.">
+      <figcaption>Figure 3. Physically-constrained ICP: known cable lengths restrict rovers 2 and 3 to a feasible region.</figcaption>
+    </figure>
+    <div>
+      <p>With rover 1's map fixed as reference, the poses of rovers 2 and 3 and of the end-effector minimize</p>
+      <p style="text-align:center;font-size:17px"><i>E</i> = <i>E</i><sub>ICP</sub> + λ<sub>1</sub><i>E</i><sub>cable</sub> + λ<sub>2</sub><i>E</i><sub>angle</sub></p>
+      <p style="font-size:14.5px"><b>E<sub>ICP</sub></b> is the point-to-plane error with a soft-L1 loss. <b>E<sub>cable</sub></b> keeps each attachment-to-end-effector distance at the known cable length. <b>E<sub>angle</sub></b> keeps inter-rover heading angles consistent with odometry.</p>
+      <p class="small">Term names simplified; see the paper for exact notation.</p>
+    </div>
+  </div>
+
+  <h3>ROS-Gazebo simulator</h3>
+  <div class="two fig-block" style="align-items:center">
+    <figure>
+      <span class="lbl sim">Simulation</span>
+      <img src="assets/images/perception/fig4-ros-gazebo-simulator.jpg" alt="Gazebo scene with three rovers holding a sphere over cratered terrain" loading="lazy" data-cap="Figure 4. ROS-Gazebo-based CDPR simulator.">
+      <figcaption>Figure 4. ROS-Gazebo CDPR simulator with lunar-like crater textures.</figcaption>
+    </figure>
+    <ul style="font-size:14.5px;color:var(--text);padding-left:18px;margin:0">
+      <li>ROS Humble on Ubuntu 22.04, built on Gazebo 11.</li>
+      <li>Three rovers with planar motion and front and rear pinhole cameras.</li>
+      <li>Tensegrity simplified as a fixed strut; print head modeled as a sphere tethered to each strut.</li>
+      <li>Cables assumed taut, but tether tension lets one rover pull the others.</li>
+    </ul>
+  </div>
+
+  <h3>Reconstructed point cloud and estimated poses</h3>
+  <p>A gridded cylinder sits at the centre while the rovers, in triangular formation, orbit and scan different parts of it: symmetric geometry, weak features and little overlap between scans.</p>
+  <div class="three fig-block">
+    <figure><span class="lbl sim">Simulation</span><img src="assets/images/perception/fig5a-experimental-setup.jpg" alt="Simulated setup with three rovers around a gridded cylinder" loading="lazy" data-cap="Figure 5(a). Experimental setup (simulation)."><figcaption>5(a) Experimental setup.</figcaption></figure>
+    <figure><span class="lbl sim">Simulation · result</span><img src="assets/images/perception/fig5b-cylinder-reconstruction.jpg" alt="Point cloud forming a complete cylinder" loading="lazy" data-cap="Figure 5(b). 3D reconstruction of the cylinder."><figcaption>5(b) Reconstructed cylinder (r 0.3 m, h 0.16 m).</figcaption></figure>
+    <figure><span class="lbl sim">Simulation · result</span><img src="assets/images/perception/fig5c-pose-estimation.jpg" alt="3D plot of estimated rover positions" loading="lazy" data-cap="Figure 5(c). Example of pose estimation."><figcaption>5(c) Estimated rover poses.</figcaption></figure>
+  </div>
+<div class="bleed fig-block">
+  <figure>
+    <span class="lbl sim">Simulation · result</span>
+    <img src="assets/images/perception/fig7-point-cloud-trajectory.jpg" alt="Point cloud of cratered terrain with red estimated rover trajectories" loading="lazy" data-cap="Figure 7. Point cloud generation and trajectory estimation using the proposed method." style="max-height:600px;width:auto;margin:0 auto">
+    <figcaption style="max-width:800px;margin-left:auto;margin-right:auto">Figure 7. On a larger terrain and longer trajectories, the rovers' motions are tracked (red) while a point cloud map of the cratered surroundings accumulates.</figcaption>
+  </figure>
+</div>
+  <h3 id="ablation">Ablation: why the physical constraints matter</h3>
+  <p>On symmetric geometry, plain registration cannot tell which side of the cylinder each rover saw. Dead-reckoning initialization helps, but the maps close into one shape only with the cable-length and heading constraints.</p>
+  <div class="three fig-block">
+    <figure>
+      <span class="lbl sim">Simulation</span>
+      <img src="assets/images/perception/fig6a-basic-icp.jpg" alt="Point cloud showing only one face of the cylinder" loading="lazy" data-cap="Figure 6(a). Basic ICP (SfM + basic ICP).">
+      <figcaption><b>SfM + basic ICP.</b> Only one face is reconstructed: the algorithm assumes all rovers scanned the same surface.</figcaption>
+    </figure>
+    <figure>
+      <span class="lbl sim">Simulation</span>
+      <img src="assets/images/perception/fig6b-icp-dr-init.jpg" alt="Point cloud fragments that do not form one cylinder" loading="lazy" data-cap="Figure 6(b). ICP with DR-based initialization, without the proposed physical constraints.">
+      <figcaption><b>+ DR initialization, no constraints.</b> With limited overlap the local maps fail to merge.</figcaption>
+    </figure>
+    <figure>
+      <span class="lbl sim">Simulation · proposed</span>
+      <img src="assets/images/perception/fig5b-cylinder-reconstruction.jpg" alt="Complete cylinder point cloud" loading="lazy" data-cap="Figure 5(b). Proposed method: complete cylinder reconstruction.">
+      <figcaption><b style="color:var(--blue)">+ cable-length and heading constraints.</b> The complete cylinder is reconstructed.</figcaption>
+    </figure>
+  </div>
+  <p class="small">Sources: Perception paper, Figures 6(a), 6(b) and 5(b).</p>
+      <p class="closer"><a href="#research" data-close>Close section ↑</a></p>
+    </div>
+  </details>
+  <details class="paper" id="intelligence">
+    <summary>
+      <img src="assets/images/reinforcement-learning/fig5b-unseen-terrain.jpg" alt="Generated printing trajectory" loading="lazy">
+      <span class="ps"><b>Intelligence</b><span class="pt">Curiosity-Driven Reinforcement Learning Framework for CAD-less Autonomous Volumetric Infill Path Generation in Irregular Lunar Terrain</span><span class="pl">Curiosity-driven PPO for volumetric infill paths · simulation</span></span>
+      <span class="tog" aria-hidden="true"></span>
+    </summary>
+    <div class="paper-body">
+
+  <h2>A learned planner that fills irregular terrain without a CAD model</h2>
+  <div class="mcm">
+    <p><b>Motivation.</b> Space 3D printing usually fills a pre-designed CAD shape. Site preparation, such as filling craters, needs paths generated from the terrain itself.</p>
+    <p><b>Challenge.</b> A large 3D action space and dense but locally misleading rewards push standard RL toward greedy, incomplete paths.</p>
+    <p><b>Method.</b> PPO with a discriminator-based curiosity reward, lightweight heuristic guidance, and a four-phase domain-randomization curriculum.</p>
+  </div>
+
+  <div class="five fig-block">
+    <div class="step"><img src="assets/images/reinforcement-learning/fig5a-unseen-terrain.jpg" alt="Voxel terrain of an unseen crater" loading="lazy" data-cap="Figure 5(a). Input voxel map of the unseen crater terrain."><b>Terrain input</b><span>Unseen crater</span></div>
+    <div class="step"><img src="assets/images/reinforcement-learning/fig2-voxelization.jpg" alt="Crater depth image sliced into binary layers" loading="lazy" data-cap="Figure 2. Volumetric scene encoding and voxelization pipeline."><b>Voxel map</b><span>Depth bins to binary voxels</span></div>
+    <div class="step"><img src="assets/images/reinforcement-learning/fig3-rl-architecture.jpg" alt="RL architecture diagram" loading="lazy" data-cap="Figure 3. Overall RL architecture of the proposed method."><b>Reinforcement learning</b><span>PPO + curiosity</span></div>
+    <div class="step"><img src="assets/images/reinforcement-learning/fig5b-unseen-terrain.jpg" alt="Generated trajectory plot" loading="lazy" data-cap="Figure 5(b). Generated printing trajectory."><b>Trajectory</b><span>26 discrete 3D moves</span></div>
+    <div class="step"><img src="assets/images/reinforcement-learning/fig5c-unseen-terrain.jpg" alt="Simulated filled volume" loading="lazy" data-cap="Figure 5(c). Simulated 3D infill."><b>3D infill</b><span>Simulated deposition</span></div>
+  </div>
+<div class="bleed fig-block">
+  <figure>
+    <span class="lbl">Method diagram</span>
+    <img src="assets/images/reinforcement-learning/fig1-three-stage-workflow.jpg" alt="Three-stage workflow from terrain map to RL planning to execution" loading="lazy" data-cap="Figure 1. Overall working process of the 3D printing framework for irregular terrains." style="max-height:620px;width:auto;margin:0 auto">
+    <figcaption style="max-width:800px;margin-left:auto;margin-right:auto">Figure 1. Step 1 converts terrain data into voxel maps; Step 2, the focus of the paper, trains the path planner; Step 3, execution on a mobile tensegrity robot, is the intended deployment and is not part of the reported experiments.</figcaption>
+  </figure>
+</div>
+  <h3>State, action and reward</h3>
+  <div class="two fig-block" style="align-items:center">
+    <figure>
+      <span class="lbl">Method diagram</span>
+      <img src="assets/images/reinforcement-learning/fig2-voxelization.jpg" alt="Crater depth image and per-layer binary slices" loading="lazy" data-cap="Figure 2. (a) Visualized 3D binary voxel map. (b) Layer images through Gaussian smoothing and Otsu thresholding.">
+      <figcaption>Figure 2. Voxelization: depth bins, Otsu thresholding, Gaussian blur and small-blob removal.</figcaption>
+    </figure>
+    <ul style="font-size:14.5px;color:var(--text);padding-left:18px;margin:0">
+      <li>A voxel is fillable only on the floor or directly above a filled voxel (6×6×4 maps in training).</li>
+      <li>State: occupancy and one-hot position channels, CNN-encoded to 128 dimensions, plus normalized coordinates.</li>
+      <li>Actions: 26 neighbours of the 3×3×3 Moore neighbourhood; no stop action.</li>
+      <li>Rewards: +1.0 per valid voxel; −0.05 horizontal, −0.10 vertical, −0.15 diagonal move.</li>
+    </ul>
+  </div>
+  <div class="two fig-block" style="align-items:center">
+    <div>
+      <p style="font-size:14.5px">A discriminator learns which state embeddings are familiar; the intrinsic reward is high for unfamiliar states, <i>r</i><sub>int</sub> = −log(<i>D</i>(<i>h</i><sub>t</sub>) + ε). Returns are mixed as <i>G</i> = (1 − α<sub>P</sub>)<i>G</i><sub>ext</sub> + α<sub>P</sub>λ<i>G</i><sub>int</sub>, with α<sub>P</sub> cosine-annealed from 0.9 to 0.1.</p>
+      <p style="font-size:14.5px">PPO (clip 0.2, learning rate 2e-4, γ 0.99, one million episodes) keeps updates stable. A weakly gated heuristic controller (neighbour fill, nearest-direction BFS, short look-ahead) steps in only when policy confidence is low and progress stalls.</p>
+    </div>
+    <figure>
+      <span class="lbl">Method diagram</span>
+      <img src="assets/images/reinforcement-learning/fig3-rl-architecture.jpg" alt="Architecture: encoder, policy, value network and discriminator" loading="lazy" data-cap="Figure 3. Overall RL architecture of the proposed method.">
+      <figcaption>Figure 3. RL architecture.</figcaption>
+    </figure>
+  </div>
+
+  <h3>Generated trajectory on unseen terrain</h3>
+  <p>Instead of lawnmower-style passes, the agent produces branching and regressive paths that follow the terrain and the support constraint. All target voxels are filled within 112 steps.</p>
+  <div class="two fig-block">
+    <figure><span class="lbl sim">Simulation · result</span><img src="assets/images/reinforcement-learning/fig5b-unseen-terrain.jpg" alt="Generated 3D printing trajectory" loading="lazy" data-cap="Figure 5(b). Generated printing trajectory on unseen terrain."><figcaption>Figure 5(b). Generated printing trajectory.</figcaption></figure>
+    <figure><span class="lbl sim">Simulation · result</span><img src="assets/images/reinforcement-learning/fig5c-unseen-terrain.jpg" alt="Simulated 3D infill" loading="lazy" data-cap="Figure 5(c). Simulated 3D infill on unseen terrain."><figcaption>Figure 5(c). Simulated 3D infill. Some redundant moves through filled regions remain.</figcaption></figure>
+  </div>
+
+  <h3 id="linne">Scaling up: the Linné crater</h3>
+  <p>A NASA STL model of the 2.2 km Linné crater was scaled down to a 20×20 grid with three depth layers, following the reported depth-to-diameter ratio of about 0.13. The policy, trained on 6×6×4 maps, filled 100% of the target blocks.</p>
+<div class="bleed fig-block">
+  <figure>
+    <span class="lbl sim">Simulation · result</span>
+    <img src="assets/images/reinforcement-learning/fig6-linne-crater-full.jpg" alt="Linné crater input map, generated trajectory and simulated infill" loading="lazy" data-cap="Figure 6. Terrain-adaptive 3D printing workflow. (a) Input map of the lower cross-section of the Linné crater, (b) generated printing trajectory, (c) simulated 3D infill.">
+    <figcaption style="max-width:800px;margin-left:auto;margin-right:auto">Figure 6. (a) Input map of the lower cross-section of the Linné crater, (b) generated printing trajectory, (c) simulated 3D infill, giving a directly printable STL output.</figcaption>
+  </figure>
+</div>
+      <p class="closer"><a href="#research" data-close>Close section ↑</a></p>
+    </div>
+  </details>
 </section>
 
-<section class="wrap study papers" id="papers" aria-labelledby="papers-title">
-<h2 id="papers-title">The three papers</h2>
-<article><p class="label">Hardware</p><h3>Modular Tensegrity and Cable-Driven 3D Printing Platform for Autonomous Lunar Habitat Construction</h3>
-<p>Sang Yun Kim, Jeong-eun Yang, Minsung Sung, Hee Na Kim, Jin Uk Bang, Sae Ji Park, Yoon Muk Lim and Ju Hong Park</p></article>
-<article><p class="label">Sensing</p><h3>Physically-Constrained Collaborative Mapping and Pose Estimation for Cable-driven Parallel Lunar Robots</h3>
-<p>Minsung Sung, Jeong Eun Yang, Sang Yun Kim, Heena Kim, Sae Ji Park, Magnus Hanses, Roland Behrens, Hyerim Koh, Yun Mook Lim and Ju Hong Park</p></article>
-<article><p class="label">Control</p><h3>Curiosity-Driven Reinforcement Learning Framework for CAD-less Autonomous Volumetric Infill Path Generation in Irregular Lunar Terrain</h3>
-<p>Jeong Eun Yang, Minsung Sung, Sumin Park, Sang Yun Kim, Heena Kim, Sae Ji Park, Hyerim Koh, Yun Mook Lim and Ju Hong Park</p></article>
+<!-- ================= RESULTS ================= -->
+<section class="sec col" id="results">
+  <p class="kicker">Results</p>
+  <h2>What the experiments show</h2>
+  <p class="lead">All values are taken from the papers. Learning and perception results come from simulation; hardware results come from a scaled physical prototype on a flat indoor floor.</p>
+
+  <p class="small" style="margin:0 0 10px">Click a study to open its results.</p>
+  <details class="paper" id="res-hardware">
+    <summary>
+      <img src="assets/images/hardware/fig6b-clay-extrusion.jpg" alt="Clay extrusion result" loading="lazy">
+      <span class="ps"><b>Hardware</b><span class="pt">Scaled physical prototype on a flat indoor floor</span><span class="pl">1.2 mm RMS trajectory error across 15 toolpaths · redeployment under 3 min</span></span>
+      <span class="tog" aria-hidden="true"></span>
+    </summary>
+    <div class="paper-body">
+  <p class="small" style="margin:0">Scaled physical prototype on a flat indoor floor · high-speed camera tracking of predefined toolpaths · not yet tested on regolith or uneven ground</p>
+  <div class="stats">
+    <div><b class="hl">1.2<small>mm</small></b>RMS trajectory error</div>
+    <div><b>1.9<small>mm</small></b>95th-percentile error</div>
+    <div><b>2.3<small>mm</small></b>Maximum error</div>
+    <div><b>15</b>Toolpaths tested</div>
+    <div><b>&lt; 3<small>min</small></b>Fold, relocate and redeploy</div>
+    <div><b>&lt; 0.2<small>mm</small></b>Accuracy loss after redeployment (ΔRMS)</div>
+  </div>
+  <div class="two fig-block" style="align-items:center">
+    <div class="svgfig" id="precision" style="--h:280px" role="img" aria-label="Concentric rings at 1.2, 1.9 and 2.3 millimetres on a 1 millimetre grid"></div>
+    <p style="font-size:14.5px">Positioning error drawn to scale on a 1 mm grid: the RMS (1.2 mm), 95th-percentile (1.9 mm) and maximum (2.3 mm) errors across 15 toolpaths.</p>
+  </div>
+      <p class="closer"><a href="#results" data-close>Close ↑</a></p>
+    </div>
+  </details>
+  <details class="paper" id="res-perception">
+    <summary>
+      <img src="assets/images/perception/fig5b-cylinder-reconstruction.jpg" alt="Reconstructed cylinder point cloud" loading="lazy">
+      <span class="ps"><b>Perception</b><span class="pt">ROS-Gazebo simulation, qualitative experiment</span><span class="pl">0.39 m rover position RMSE · complete reconstruction where basic ICP fails</span></span>
+      <span class="tog" aria-hidden="true"></span>
+    </summary>
+    <div class="paper-body">
+  <p class="small" style="margin:0">Simulation · qualitative experiment</p>
+  <div class="stats">
+    <div><b class="hl">0.39<small>m</small></b>RMSE of rover 2 and 3 positions, with rover 1 aligned to ground truth</div>
+    <div><b>2<small>m</small></b>Side of the equilateral rover formation</div>
+  </div>
+  <div class="two fig-block" style="align-items:center">
+    <div class="svgfig" id="formation" style="--h:280px" role="img" aria-label="Equilateral triangle of 2 metre sides with circles of 0.39 metre radius around rovers 2 and 3"></div>
+    <p style="font-size:14.5px">The error drawn to scale against the 2 m formation. The paper reports no other accuracy metric for this study; the ablation is shown qualitatively in the <a href="#ablation">Perception study</a>.</p>
+  </div>
+      <p class="closer"><a href="#results" data-close>Close ↑</a></p>
+    </div>
+  </details>
+  <details class="paper" id="res-intelligence">
+    <summary>
+      <img src="assets/images/reinforcement-learning/fig6a-linne-crater.jpg" alt="Linné crater voxel map" loading="lazy">
+      <span class="ps"><b>Intelligence</b><span class="pt">Simulation on 10,000 unseen maps and a scaled Linné crater</span><span class="pl">85.6% average success · ablation, training curves, curriculum, generalization</span></span>
+      <span class="tog" aria-hidden="true"></span>
+    </summary>
+    <div class="paper-body">
+  <div class="chart">
+    <h4>RL ablation: average success rate</h4>
+    <p class="cond">All 10,000 unseen 6×6×4 test maps · mean ± SD (%) · RL paper, Table 1</p>
+    <div class="hbar" role="img" aria-label="Average success rate: BFS heuristic-only 99.8 ± 1.0, PPO-only 2.4 ± 2.1, PPO plus intrinsic 37.3 ± 18.8, proposed 85.6 ± 4.8 percent">
+      <span class="name hl">Proposed</span><div class="track"><i class="bar hl" style="width:85.6%"></i><i class="err" style="left:80.8%;width:9.6%"></i></div><span class="val">85.6 <small>± 4.8</small></span>
+      <span class="name">PPO + Intrinsic</span><div class="track"><i class="bar" style="width:37.3%"></i><i class="err" style="left:18.5%;width:37.6%"></i></div><span class="val">37.3 <small>± 18.8</small></span>
+      <span class="name">PPO-only</span><div class="track"><i class="bar" style="width:2.4%"></i><i class="err" style="left:0.3%;width:4.2%"></i></div><span class="val">2.4 <small>± 2.1</small></span>
+      <span class="name">BFS*<small>heuristic-only reference</small></span><div class="track"><i class="bar ref" style="width:99.8%"></i><i class="err" style="left:98.8%;width:1.2%;border-right:0"></i></div><span class="val">99.8 <small>± 1.0</small></span>
+    </div>
+    <div class="axis" aria-hidden="true"><span></span><div class="ticks"><span style="left:0">0</span><span style="left:25%">25</span><span style="left:50%">50</span><span style="left:75%">75</span><span style="left:100%">100</span></div><span></span></div>
+    <p class="foot">* BFS uses exhaustive search with full terrain information. It is a heuristic-only reference, not a learned policy.</p>
+  </div>
+
+  <div class="chart">
+    <h4>RL ablation: path efficiency</h4>
+    <p class="cond">Efficiency rate on the success-rate top-10 maps only · mean ± SD (%) · RL paper, Table 1</p>
+    <div class="hbar" role="img" aria-label="Efficiency rate on top-10 maps: BFS 89.0 ± 3.9, PPO-only 13.3 ± 1.7, PPO plus intrinsic 57.8 ± 1.7, proposed 84.7 ± 1.1 percent">
+      <span class="name hl">Proposed</span><div class="track"><i class="bar hl" style="width:84.7%"></i><i class="err" style="left:83.6%;width:2.2%"></i></div><span class="val">84.7 <small>± 1.1</small></span>
+      <span class="name">PPO + Intrinsic</span><div class="track"><i class="bar" style="width:57.8%"></i><i class="err" style="left:56.1%;width:3.4%"></i></div><span class="val">57.8 <small>± 1.7</small></span>
+      <span class="name">PPO-only</span><div class="track"><i class="bar" style="width:13.3%"></i><i class="err" style="left:11.6%;width:3.4%"></i></div><span class="val">13.3 <small>± 1.7</small></span>
+      <span class="name">BFS*<small>heuristic-only reference</small></span><div class="track"><i class="bar ref" style="width:89%"></i><i class="err" style="left:85.1%;width:7.8%"></i></div><span class="val">89.0 <small>± 3.9</small></span>
+    </div>
+    <div class="axis" aria-hidden="true"><span></span><div class="ticks"><span style="left:0">0</span><span style="left:25%">25</span><span style="left:50%">50</span><span style="left:75%">75</span><span style="left:100%">100</span></div><span></span></div>
+    <p class="foot">Efficiency = filled target voxels ÷ total moves in the episode. Measured on a different map subset than the success rate above, so the two are not directly comparable.</p>
+  </div>
+  <details>
+    <summary><span>View exact values</span></summary>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Model</th><th>Intrinsic</th><th>Heuristic</th><th class="num">Avg. success rate</th><th class="num">Efficiency (top-10 maps)</th></tr></thead>
+        <tbody>
+          <tr><td>BFS (heuristic-only)</td><td>–</td><td>✓</td><td class="num">0.998 ± 0.010</td><td class="num">0.890 ± 0.039</td></tr>
+          <tr><td>PPO-only</td><td>–</td><td>–</td><td class="num">0.024 ± 0.021</td><td class="num">0.133 ± 0.017</td></tr>
+          <tr><td>PPO + Intrinsic</td><td>✓</td><td>–</td><td class="num">0.373 ± 0.188</td><td class="num">0.578 ± 0.017</td></tr>
+          <tr><td><b>Proposed</b></td><td>✓</td><td>✓</td><td class="num"><b>0.856 ± 0.048</b></td><td class="num"><b>0.847 ± 0.011</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+  <h3>Training curves</h3>
+  <p>The agent first explores unfamiliar terrain states, driven by intrinsic rewards. As training progresses, extrinsic task rewards become increasingly dominant.</p>
+<div class="bleed fig-block">
+  <figure>
+    <span class="lbl sim">Simulation · training result</span>
+    <img src="assets/images/reinforcement-learning/fig4-training-curves.jpg" alt="Six training curves over one million episodes" loading="lazy" data-cap="Figure 4. Training curves over episodes: (a) mixed reward, (b) intrinsic reward, (c) extrinsic reward, (d) success rate, (e) efficiency rate, (f) policy ratio, all with rolling means." style="width:100%">
+    <figcaption style="max-width:800px;margin-left:auto;margin-right:auto">Figure 4. (a) Mixed reward, (b) intrinsic reward, (c) extrinsic reward, (d) success rate, (e) efficiency rate, (f) policy ratio, with rolling means. Original figure from the RL paper.</figcaption>
+  </figure>
+</div>
+  <div class="stats">
+    <div><b>998,266</b>Episode of the best model (mixed reward ≈ 1.25, success 100%)</div>
+    <div><b>0.957<small>± 0.021</small></b>Mean success rate, final 5% of training</div>
+    <div><b>0.804<small>± 0.021</small></b>Mean efficiency rate, final 5% of training</div>
+  </div>
+  <h3>Curriculum domain randomization</h3>
+  <p>Terrain complexity rises over four phases of training. Sketches are conceptual, drawn from the paper's description rather than from training data.</p>
+  <div class="svgfig" id="curriculum" style="--h:240px" role="img" aria-label="Four curriculum phases with terrain sketches that become more irregular"></div>
+  <div class="phase-notes">
+    <div><b>Phase 1 · 0–20%</b>Base crater: structural constraints and reward rules.</div>
+    <div><b>Phase 2 · 20–45%</b>90° rotations, axis flips, random start positions.</div>
+    <div><b>Phase 3 · 45–70%</b>Crater size and shape, erosion, dilation, extra craters.</div>
+    <div><b>Phase 4 · 70–100%</b>Bumps, cracks, holes, high-frequency noise.</div>
+  </div>
+  <h3>Generalization</h3>
+  <p class="small" style="margin:0">Simulation</p>
+  <div class="stats">
+    <div><b>10,000</b>Unseen random voxel maps</div>
+    <div><b>6×6×4</b>Voxel environment</div>
+    <div><b class="hl">85.6<small>%</small></b>Average filling success rate (SD 0.048)</div>
+    <div><b>100<small>%</small></b>Success on each of the top-10 maps</div>
+    <div><b>20×20×3</b>Scaled Linné crater model</div>
+    <div><b class="hl">100<small>%</small></b>Linné: complete volumetric filling (<a href="#linne">Figure 6</a>)</div>
+  </div>
+      <p class="closer"><a href="#results" data-close>Close ↑</a></p>
+    </div>
+  </details>
+</section>
+
+
+<!-- ================= PUBLICATIONS ================= -->
+<section class="sec col" id="publications">
+  <p class="kicker">Publications</p>
+  <h2>Papers</h2>
+  <p class="small">Titles and author lists as they appear in each manuscript.</p>
+
+  <article class="pub" data-paper="hardware">
+    <p class="kicker" style="font-size:13px">Hardware · Manuscript</p>
+    <h3>Modular Tensegrity and Cable-Driven 3D Printing Platform for Autonomous Lunar Habitat Construction</h3>
+    <p class="au">Sang Yun Kim, <b>Jeong-eun Yang</b>, Minsung Sung, Hee Na Kim, Jin Uk Bang, Sae Ji Park, Yoon Muk Lim, Ju Hong Park</p>
+    <p class="st">POSTECH · Yonsei University</p>
+    <ul>
+      <li>Three deployable tensegrity towers anchoring a cable-driven parallel mechanism.</li>
+      <li>Cross-axis hinge joints, apex pulley joints and a motor–gear–pulley drive on omni-wheel bases.</li>
+      <li>Scaled prototype: 1.2 mm RMS error across 15 toolpaths; redeployment under 3 minutes.</li>
+    </ul>
+    <details><summary><span>Abstract</span></summary><p>Lunar construction needs scalable, lightweight, and autonomous solutions. Our system addresses these needs by combining deployable tensegrity towers with a cable-driven parallel mechanism (CDPM). Launching conventional construction materials and hardware from Earth is inefficient and costly, leading to the necessity of in-situ fabrication using adaptive platforms. We propose a deployable tensegrity-based system that acts as a mobile and modular structure to support the suspended CDPM-driven print head. Our novel architecture minimizes payload mass, enables on-site scalability, and autonomously adapts to the terrain. Through prototype testing and simulation, we validate its mechanical feasibility, demonstrating how such a system can enable long-term lunar infrastructure construction.</p></details>
+    <p class="links"><a class="pdf" href="#">Paper (PDF)</a><a href="#hardware">Hardware section</a></p>
+  </article>
+
+  <article class="pub" data-paper="perception">
+    <p class="kicker" style="font-size:13px">Perception · Manuscript</p>
+    <h3>Physically-Constrained Collaborative Mapping and Pose Estimation for Cable-driven Parallel Lunar Robots</h3>
+    <p class="au">Minsung Sung, <b>Jeong Eun Yang</b>, Sang Yun Kim, Heena Kim, Sae Ji Park, Magnus Hanses, Roland Behrens, Hyerim Koh, Yun Mook Lim, Ju Hong Park</p>
+    <p class="st">POSTECH · Fraunhofer IFF · Yonsei University</p>
+    <ul>
+      <li>Collaborative multi-rover mapping with SfM and MVS local maps.</li>
+      <li>Dead-reckoning pre-alignment, then ICP with cable-length and heading-angle constraints.</li>
+      <li>ROS-Gazebo CDPR simulator; complete reconstruction where basic ICP fails.</li>
+    </ul>
+    <details><summary><span>Abstract</span></summary><p>Cable-driven parallel robots are being developed to enable large-scale, in-situ resource-based 3D printing construction on planetary surfaces. For precise control of the end-effector, determining the relative positions between rovers and the orientations of individual rover is a critical challenge. This paper proposes a method to jointly map the terrain and estimate the relative poses of multiple rovers by incorporating the physical constraint of known cable lengths into point cloud registration. Through simulation, we demonstrate that the proposed method successfully generates a unified global 3D map and accurately estimates the pose of each rover within it. This work provides a core perception technology for mobile construction robots, contributing to the future realization of large-scale autonomous construction in extraterrestrial environments.</p></details>
+    <p class="links"><a class="pdf" href="#">Paper (PDF)</a><a href="#perception">Perception section</a></p>
+  </article>
+
+  <article class="pub" data-paper="rl">
+    <p class="kicker" style="font-size:13px">Intelligence · Conference paper manuscript</p>
+    <h3>Curiosity-Driven Reinforcement Learning Framework for CAD-less Autonomous Volumetric Infill Path Generation in Irregular Lunar Terrain</h3>
+    <p class="au"><b>Jeong Eun Yang</b>, Minsung Sung, Sumin Park, Sang Yun Kim, Heena Kim, Sae Ji Park, Hyerim Koh, Yun Mook Lim, Ju Hong Park</p>
+    <p class="st">POSTECH · Yonsei University</p>
+    <ul>
+      <li>CAD-less volumetric path generation from a 3D voxel state.</li>
+      <li>PPO with curiosity-driven intrinsic rewards, heuristic guidance and curriculum domain randomization.</li>
+      <li>85.6% average success on 10,000 unseen maps; complete filling of a scaled Linné crater.</li>
+    </ul>
+    <details><summary><span>Abstract</span></summary><p>Additive manufacturing (AM) is increasingly adopted for space construction. However, the irregular and unpredictable extraterrestrial environment limits the effectiveness of computer-aided design (CAD)-based printing approaches. To address this, we propose a reinforcement learning-based terrain-flattening method that integrates intrinsic curiosity, selective heuristic guidance, and a multi-phase domain randomization strategy. The framework combines curiosity-driven intrinsic rewards with task-oriented extrinsic rewards to balance structured exploration and reliable task completion. During training, breadth-first search-based heuristic guidance mitigates policy stagnation, while domain randomization improves generalization under increasing terrain variability. Experiments show an average filling success rate of 85.6% across 10,000 randomly generated 6×6×4 crater maps, with top-10 performance reaching 100%. On a scaled-down realistic crater model, the method achieves complete volumetric filling while generating STL-ready 3D printing paths. The proposed framework can generate fully autonomous, CAD-free printing trajectories for lunar AM, supporting integration of diverse system and user constraints and control objectives under terrain irregularities and operational disturbances.</p></details>
+    <p class="links"><a class="pdf" href="#">Paper (PDF)</a><a href="https://youtu.be/adfsO8uTSsw" target="_blank" rel="noopener">Video</a><a href="#intelligence">Intelligence section</a></p>
+  </article>
+  <p class="small" style="margin-top:28px">Names are listed without degree suffixes; spelling and order follow each PDF.</p>
 </section>
 </main>
+
+<footer>
+  <p>Lunar Construction Robotics · POSTECH</p>
+  <p>Also see the <a href="https://baekyang.github.io/tcn-dmp/">TCN-DMP project page</a>. Figures are reproduced from the authors' manuscripts; conceptual illustrations are marked as such.</p>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged figure">
+  <button type="button" id="lb-close" aria-label="Close">×</button>
+  <img id="lb-img" alt="">
+  <p id="lb-cap"></p>
+</div>
+
+<script src="assets/js/main.js"></script>
 </body>
 </html>
