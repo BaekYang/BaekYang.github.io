@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="How TCN-DMP adapts a four-stage robot manipulation skill to 17 unseen shelf positions after one kinesthetic demonstration.">
+<title>TCN-DMP · Single-demonstration robot manipulation</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap" aria-label="Project navigation"><a class="brand" href="#top">TCN-DMP</a><div><a href="#method">Method</a><a href="#results">Results</a><a href="#paper">Paper</a></div></nav></header>
+<main id="main">
+<section class="hero wrap" aria-labelledby="title">
+<div class="intro">
+<h1 id="title">TCN-DMP</h1>
+<p class="deck">Learning multi-stage manipulation from one demonstration</p>
+<p class="lead">A robot learns to lift, pour and replace a cylinder from a single guided example. What happens when the cylinder moves to a different shelf?</p>
+<p class="authors"><b>Jeong Eun Yang<sup>†</sup></b>, Minsung Sung<sup>†</sup>, Sumin Park, Hyuntaek Choi and Ju Hong Park</p>
+<p class="credit">† Equal contribution · Pohang University of Science and Technology</p>
+<div class="actions"><a class="button primary" href="https://youtu.be/LPciLKWUjDE"><span aria-hidden="true">▶</span> Watch robot demo</a><a class="button" href="#paper">Paper <small>Preprint forthcoming</small></a></div></div>
+<figure class="herofig"><img src="assets/workcell.webp" width="1249" height="960" alt="Six-axis robot arm beside three tiers of cylinder slots and the white dispensing bowl."><figcaption><b>Experimental setup</b><span>xArm6 · Three-tier shelf</span></figcaption></figure>
+</section>
+<div class="light"><section class="wrap section" id="method"><div class="eyebrow">Method</div>
+<h2>What should change when the target moves?</h2>
+<p class="bodycopy">The arm must reach a new slot and still lift straight up before moving sideways. The pouring point stays fixed. We split one kinesthetic demonstration at these changes in the task.</p>
+<div class="stages">
+<figure><img src="assets/approach.webp" alt="A person guides the robot toward the cylinder rack." loading="lazy"><figcaption><b>Approach</b><span>Align the gripper above the target cylinder.</span></figcaption></figure>
+<figure><img src="assets/fetch.webp" alt="Guided robot at the target slot during the pick-and-fetch stage." loading="lazy"><figcaption><b>Pick &amp; fetch</b><span>Lift clear of the slot, then carry the cylinder to the bowl.</span></figcaption></figure>
+<figure><img src="assets/pour.webp" alt="A person guides the wrist and cylinder over the dispensing bowl." loading="lazy"><figcaption><b>Pour</b><span>Dispense more than 12 g of the 15 g load.</span></figcaption></figure>
+<figure><img src="assets/replace.webp" alt="Starting frame of the guided replacement motion." loading="lazy"><figcaption><b>Replace</b><span>Return the cylinder to its designated slot.</span></figcaption></figure>
+</div>
+<p class="methodnote"><strong>How TCN-DMP generates the motion</strong>Each stage has its own temporal convolutional network. It uses the goal displacement and timing to predict the forcing term that shapes a dynamic movement primitive. The attractor draws the motion toward the stage goal. Training compares the resulting trajectory with the demonstration, without an explicit rule for vertical lifting.</p>
+</section></div>
+<section class="wrap section" id="results"><div class="eyebrow">Real-robot results</div><h2>How well does the motion transfer?</h2>
+<div class="resultgrid"><div class="result-summary"><p class="big">72.7<span>/100</span></p><p>Mean TCN-DMP task score at 11 unseen positions on the upper two tiers. The strongest neural baseline, MLP-DMP, scored 36.4.</p></div>
+<div><table><caption>Mean task-success score (points out of 100)</caption><thead><tr><th scope="col">Model</th><th scope="col">Same tier<br><small>6 targets</small></th><th scope="col">New height<br><small>11 targets</small></th></tr></thead>
+<tbody><tr class="ours"><th scope="row">TCN-DMP</th><td>74.4</td><td>72.7</td></tr><tr><th scope="row">MLP-DMP</th><td>60.0</td><td>36.4</td></tr><tr><th scope="row">CNN-DMP</th><td>55.6</td><td>35.2</td></tr><tr><th scope="row">RNN-DMP</th><td>51.1</td><td>16.4</td></tr><tr><th scope="row">RBF-DMP</th><td>48.9</td><td>12.7</td></tr></tbody></table>
+<details><summary>How the score was calculated</summary><p>Three executions per target and model. The rubric assigns up to 20 points each for grasping, pouring, replacement, vertical lifting, and collision- and spill-free execution. The last two criteria require completion of the core task. See Section 5 and Table 10 of the paper.</p></details></div></div></section>
+<div class="light"><section class="wrap section fail"><div class="eyebrow">Failure case · Slot 107</div><h2>When the lift drifts sideways</h2>
+<p class="bodycopy">At Slot 107 the cylinder moved sideways before clearing the rack and struck the shelf above. One demonstration leaves an ambiguity about how the lift should move with a new target.</p>
+<div class="sequence">
+<figure><img loading="lazy" src="assets/grasp.webp" alt="The gripper grasps the target cylinder."><figcaption>Grasp</figcaption></figure>
+<figure><img loading="lazy" src="assets/lift.webp" alt="The cylinder begins to lift diagonally."><figcaption>Diagonal lift</figcaption></figure>
+<figure><img loading="lazy" src="assets/collision.webp" alt="The cylinder makes contact with the upper shelf."><figcaption>Collision</figcaption></figure>
+<figure><img loading="lazy" src="assets/failure.webp" alt="Final robot configuration after the collision."><figcaption>Failed state</figcaption></figure>
+</div></section></div>
+<section class="wrap section paper" id="paper"><div class="eyebrow">Preprint forthcoming</div><h2>Preserving Task-Specific Motion Characteristics in Goal-Adaptive Multi-Stage Manipulation from a Single Demonstration with TCN-Based Dynamic Movement Primitives</h2>
+<p>Jeong Eun Yang, Minsung Sung, Sumin Park, Hyuntaek Choi and Ju Hong Park</p>
+</section>
+</main></body></html>
