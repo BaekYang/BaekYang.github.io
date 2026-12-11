@@ -1,110 +1,430 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="How TCN-DMP adapts a four-stage robot manipulation skill to 17 unseen shelf positions after one kinesthetic demonstration.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TCN-DMP · Single-demonstration robot manipulation</title>
-<link rel="stylesheet" href="style.css?v=film-2">
+<meta name="claude:search" content="An academic project page for TCN-DMP, a method that teaches a robot arm a four-stage lift, pour and replace task from one kinesthetic demonstration and adapts it to new shelf slots. A plain white single-column page with an overview flowchart, real-robot photos, thin bar charts of task-success scores, and collapsible method and results sections. Similar to a robotics paper project page.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="TCN-DMP: preserving task-specific motion characteristics in goal-adaptive multi-stage manipulation from a single demonstration with TCN-based dynamic movement primitives.">
+<meta property="og:title" content="TCN-DMP · Single-demonstration robot manipulation">
+<meta property="og:description" content="A robot learns to lift, pour and replace a cylinder from a single guided example, then adapts the motion to 17 unseen shelf slots.">
+<meta property="og:image" content="assets/images/fig5-demonstration-stages.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body id="top">
+<body>
 <a class="skip" href="#main">Skip to content</a>
-<header><nav class="wrap" aria-label="Project navigation"><a class="brand" href="#top">TCN-DMP</a><div><a href="#method">Method</a><a href="#results">Results</a><a href="#paper">Paper</a></div></nav></header>
+
+<header class="top">
+  <a class="brand" href="#top">TCN-DMP</a>
+  <nav aria-label="Sections">
+    <a href="#overview">Overview</a>
+    <a href="#method">Method</a>
+    <a href="#experiments">Experiments</a>
+    <a href="#results">Results</a>
+    <a href="#paper">Paper</a>
+  </nav>
+</header>
+
 <main id="main">
-<section class="hero wrap" aria-labelledby="title">
-<div class="intro">
-<h1 id="title">TCN-DMP</h1>
-<p class="deck">Learning multi-stage manipulation from one demonstration</p>
 
-</div>
-<figure class="herofig" id="demo">
-  <div class="film-frame">
-    <iframe id="robot-film" src="https://www.youtube-nocookie.com/embed/LPciLKWUjDE?autoplay=1&amp;mute=1&amp;playsinline=1" title="TCN-DMP real-robot demonstration" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<!-- ================= HERO ================= -->
+<section class="hero col" id="top">
+  <h1>TCN-DMP</h1>
+  <p class="sub">Learning multi-stage manipulation from one demonstration</p>
+  <p class="authors" style="margin:0 auto 2px"><b>Jeong Eun Yang</b><sup>†</sup>, Minsung Sung<sup>†</sup>, Sumin Park, Hyuntaek Choi and Ju Hong Park</p>
+  <p class="affil" style="margin:0 auto 22px"><sup>†</sup> Equal contribution · Pohang University of Science and Technology (POSTECH)</p>
+</section>
+<div class="col">
+  <!-- To change the video, edit data-youtube-id (and the two youtu.be links). -->
+  <div class="player" id="player" data-youtube-id="LPciLKWUjDE" style="background:#000">
+    <div class="poster">
+      <a href="https://youtu.be/LPciLKWUjDE" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Watch on YouTube</a>
+    </div>
   </div>
-  <figcaption class="video-caption"><b>Real-robot demonstration</b><a href="https://youtu.be/LPciLKWUjDE">Open in YouTube</a></figcaption>
-</figure>
-<div class="intro">
-<p class="lead">A robot learns to lift, pour and replace a cylinder from a single guided example. What happens when the cylinder moves to a different shelf?</p>
-<p class="authors"><b>Jeong Eun Yang<sup>†</sup></b>, Minsung Sung<sup>†</sup>, Sumin Park, Hyuntaek Choi and Ju Hong Park</p>
-<p class="credit">† Equal contribution · Pohang University of Science and Technology</p>
-<div class="actions"><a class="button" href="#paper">Paper <small>Preprint forthcoming</small></a></div>
+  <div class="vcap">
+    <span><b>Real-robot demonstration</b></span>
+    <a href="https://youtu.be/LPciLKWUjDE" target="_blank" rel="noopener">Open in YouTube</a>
+  </div>
 </div>
-</section>
-<div class="light"><section class="wrap section" id="method"><div class="eyebrow">Method</div>
-<h2>What should change when the target moves?</h2>
-<p class="bodycopy">The arm must reach a new slot and still lift straight up before moving sideways. The pouring point stays fixed. We split one kinesthetic demonstration at these changes in the task.</p>
-<div class="stages">
-<figure><img src="assets/approach.webp" alt="A person guides the robot toward the cylinder rack." loading="lazy"><figcaption><b>Approach</b><span>Align the gripper above the target cylinder.</span></figcaption></figure>
-<figure><img src="assets/fetch.webp" alt="Guided robot at the target slot during the pick-and-fetch stage." loading="lazy"><figcaption><b>Pick &amp; fetch</b><span>Lift clear of the slot, then carry the cylinder to the bowl.</span></figcaption></figure>
-<figure><img src="assets/pour.webp" alt="A person guides the wrist and cylinder over the dispensing bowl." loading="lazy"><figcaption><b>Pour</b><span>Dispense more than 12 g of the 15 g load.</span></figcaption></figure>
-<figure><img src="assets/replace.webp" alt="Starting frame of the guided replacement motion." loading="lazy"><figcaption><b>Replace</b><span>Return the cylinder to its designated slot.</span></figcaption></figure>
+<div class="col" style="text-align:center">
+  <p class="intro">A robot learns to lift, pour and replace a cylinder from a single guided example. What happens when the cylinder moves to a different shelf?</p>
 </div>
-<p class="methodnote"><strong>How TCN-DMP generates the motion</strong>Each stage has its own temporal convolutional network. It uses the goal displacement and timing to predict the forcing term that shapes a dynamic movement primitive. The attractor draws the motion toward the stage goal. Training compares the resulting trajectory with the demonstration, without an explicit rule for vertical lifting.</p>
-</section></div>
-<section class="wrap section" id="results"><div class="eyebrow">Real-robot results</div><h2>How well does the motion transfer?</h2>
-<p class="bodycopy">TCN-DMP averaged <strong>74.4</strong> on the demonstration tier and <strong>72.7</strong> at unseen heights. The strongest neural baseline, MLP-DMP, went from 60.0 to 36.4.</p>
-<figure class="score-chart">
-  <figcaption><strong>Mean task-success score</strong><span>Points out of 100 · Paper Table 10</span></figcaption>
-  <div class="score-legend"><span>Same tier (6 targets)</span><span>Different tier (11 targets)</span></div>
-  <dl>
-    <div class="score-group">
-      <dt>TCN-DMP</dt>
-      <dd>
-        <div class="score-line"><meter min="0" max="100" value="74.4" aria-label="TCN-DMP, same tier"></meter><b aria-hidden="true">74.4</b></div>
-        <div class="score-line new-height"><meter min="0" max="100" value="72.7" aria-label="TCN-DMP, different tier"></meter><b aria-hidden="true">72.7</b></div>
-      </dd>
-    </div>
-    <div class="score-group">
-      <dt>MLP-DMP</dt>
-      <dd>
-        <div class="score-line"><meter min="0" max="100" value="60.0" aria-label="MLP-DMP, same tier"></meter><b aria-hidden="true">60.0</b></div>
-        <div class="score-line new-height"><meter min="0" max="100" value="36.4" aria-label="MLP-DMP, different tier"></meter><b aria-hidden="true">36.4</b></div>
-      </dd>
-    </div>
-    <div class="score-group">
-      <dt>CNN-DMP</dt>
-      <dd>
-        <div class="score-line"><meter min="0" max="100" value="55.6" aria-label="CNN-DMP, same tier"></meter><b aria-hidden="true">55.6</b></div>
-        <div class="score-line new-height"><meter min="0" max="100" value="35.2" aria-label="CNN-DMP, different tier"></meter><b aria-hidden="true">35.2</b></div>
-      </dd>
-    </div>
-    <div class="score-group">
-      <dt>RNN-DMP</dt>
-      <dd>
-        <div class="score-line"><meter min="0" max="100" value="51.1" aria-label="RNN-DMP, same tier"></meter><b aria-hidden="true">51.1</b></div>
-        <div class="score-line new-height"><meter min="0" max="100" value="16.4" aria-label="RNN-DMP, different tier"></meter><b aria-hidden="true">16.4</b></div>
-      </dd>
-    </div>
-    <div class="score-group">
-      <dt>RBF-DMP</dt>
-      <dd>
-        <div class="score-line"><meter min="0" max="100" value="48.9" aria-label="RBF-DMP, same tier"></meter><b aria-hidden="true">48.9</b></div>
-        <div class="score-line new-height"><meter min="0" max="100" value="12.7" aria-label="RBF-DMP, different tier"></meter><b aria-hidden="true">12.7</b></div>
-      </dd>
-    </div>
-  </dl>
-  <div class="score-axis" aria-hidden="true"><div class="score-ticks"><span><i>0</i><i>25</i><i>50</i><i>75</i><i>100</i></span></div></div>
-</figure>
 
-<details class="score-details"><summary>View exact scores</summary><table><caption>Mean task-success score (points out of 100)</caption><thead><tr><th scope="col">Model</th><th scope="col">Same tier<br><small>6 targets</small></th><th scope="col">New height<br><small>11 targets</small></th></tr></thead>
-<tbody><tr class="ours"><th scope="row">TCN-DMP</th><td>74.4</td><td>72.7</td></tr><tr><th scope="row">MLP-DMP</th><td>60.0</td><td>36.4</td></tr><tr><th scope="row">CNN-DMP</th><td>55.6</td><td>35.2</td></tr><tr><th scope="row">RNN-DMP</th><td>51.1</td><td>16.4</td></tr><tr><th scope="row">RBF-DMP</th><td>48.9</td><td>12.7</td></tr></tbody></table></details>
-<details><summary>How the score was calculated</summary><p>Three executions per target and model. The rubric assigns up to 20 points each for grasping, pouring, replacement, vertical lifting, and collision- and spill-free execution. The last two criteria require completion of the core task. See Section 5 and Table 10 of the paper.</p></details>
-<figure class="trajectory">
-  <h3>What changed at Slot 306?</h3>
-  <p>At this unseen third-tier slot, TCN-DMP generated an upward lift of about 113 mm. The RBF-DMP trajectory did not lift upward.</p>
-  <img src="assets/slot-306-trajectory.webp" width="780" height="570" loading="lazy" alt="X–Z plot of the pick-and-fetch stage. At Slot 306, the TCN-DMP path rises before turning toward the pouring point, while the RBF-DMP path moves downward. The original demonstration starts at Slot 104.">
-  <figcaption>Stage B end-effector paths projected onto the X–Z plane. The blue reference starts at Slot 104. The two adapted paths start at Slot 306. Source: Paper Figure 16(b).</figcaption>
-</figure></section>
-<div class="light"><section class="wrap section fail"><div class="eyebrow">Failure case · Slot 107</div><h2>When the lift drifts sideways</h2>
-<p class="bodycopy">At Slot 107 the cylinder moved sideways before clearing the rack and struck the shelf above. One demonstration leaves an ambiguity about how the lift should move with a new target.</p>
-<div class="sequence">
-<figure><img loading="lazy" src="assets/grasp.webp" alt="The gripper grasps the target cylinder."><figcaption>Grasp</figcaption></figure>
-<figure><img loading="lazy" src="assets/lift.webp" alt="The cylinder begins to lift diagonally."><figcaption>Diagonal lift</figcaption></figure>
-<figure><img loading="lazy" src="assets/collision.webp" alt="The cylinder makes contact with the upper shelf."><figcaption>Collision</figcaption></figure>
-<figure><img loading="lazy" src="assets/failure.webp" alt="Final robot configuration after the collision."><figcaption>Failed state</figcaption></figure>
-</div></section></div>
-<section class="wrap section paper" id="paper"><div class="eyebrow">Preprint forthcoming</div><h2>Preserving Task-Specific Motion Characteristics in Goal-Adaptive Multi-Stage Manipulation from a Single Demonstration with TCN-Based Dynamic Movement Primitives</h2>
-<p>Jeong Eun Yang, Minsung Sung, Sumin Park, Hyuntaek Choi and Ju Hong Park</p>
+<!-- ================= OVERVIEW ================= -->
+<section class="sec col" id="overview">
+  <p class="kicker">Overview</p>
+  <h2>One demonstration in, goal-adapted motion out</h2>
+  <p class="lead">The task is taught once by hand. Each of its four stages gets its own small network that shapes a dynamic movement primitive, so the robot can reach a new slot while keeping the way the demonstration moved.</p>
+
+  <figure class="fig-block fit" style="--mh:720px">
+    <img src="assets/images/fig1-pipeline.jpg" alt="Three-phase pipeline: demonstration acquisition and pre-processing, TCN-based forcing term estimation trained through DMP rollouts, and DMP-based trajectory generation for a new goal executed on the real robot" data-cap="Figure 1. Overall pipeline of the proposed framework.">
+    <figcaption class="hl-cap">Figure 1. Overall pipeline. Phase 1 records and pre-processes one demonstration. Phase 2 trains a TCN per stage through DMP rollouts. Phase 3 predicts forcing terms for a new goal and executes the generated trajectory on the robot.</figcaption>
+  </figure>
 </section>
-</main></body></html>
+
+<!-- ================= HIGHLIGHTS ================= -->
+<section class="sec col hl-sec" id="highlights">
+  <p class="kicker">Method</p>
+  <h2 class="hl-title">What should change when the target moves?</h2>
+  <p class="lead">The arm must reach a new slot and still lift straight up before moving sideways. The pouring point stays fixed. We split one kinesthetic demonstration at these changes in the task.</p>
+  <div class="four fig-block">
+    <figure class="step"><img src="assets/images/fig5a-stage.jpg" alt="Stage A: the gripper is guided above the target cylinder" loading="lazy" data-cap="Stage A, approach and pre-grasp (Figure 5)."><b>Approach</b><span>Align the gripper above the target cylinder.</span></figure>
+    <figure class="step"><img src="assets/images/fig5b-stage.jpg" alt="Stage B: the cylinder is lifted and carried" loading="lazy" data-cap="Stage B, pick and fetch (Figure 5)."><b>Pick &amp; fetch</b><span>Lift clear of the slot, then carry the cylinder to the bowl.</span></figure>
+    <figure class="step"><img src="assets/images/fig5c-stage.jpg" alt="Stage C: the cylinder is tilted over the bowl" loading="lazy" data-cap="Stage C, pouring (Figure 5)."><b>Pour</b><span>Dispense more than 12 g of the 15 g load.</span></figure>
+    <figure class="step"><img src="assets/images/fig5d-stage.jpg" alt="Stage D: the cylinder is returned to its slot" loading="lazy" data-cap="Stage D, replace (Figure 5)."><b>Replace</b><span>Return the cylinder to its designated slot.</span></figure>
+  </div>
+  <h3>How TCN-DMP generates the motion</h3>
+  <p>Each stage has its own temporal convolutional network. It uses the goal displacement and timing to predict the forcing term that shapes a dynamic movement primitive. The attractor draws the motion toward the stage goal. Training compares the resulting trajectory with the demonstration, without an explicit rule for vertical lifting.</p>
+
+  <p class="kicker hl-next">Real-robot results</p>
+  <h2 class="hl-title">How well does the motion transfer?</h2>
+  <p class="lead">TCN-DMP averaged 74.4 on the demonstration tier and 72.7 at unseen heights. The strongest neural baseline, MLP-DMP, went from 60.0 to 36.4.</p>
+  <div class="chart">
+    <h4>Mean task-success score</h4>
+    <p class="cond">Points out of 100 · three real-robot executions per target · Paper Table 10</p>
+    <p class="legend2"><span><i></i>Same tier (6 targets)</span><span><i class="s2"></i>Different tier (11 targets)</span></p>
+    <div class="hbar" role="img" aria-label="Mean task-success score. TCN-DMP 74.4 same tier, 72.7 different tier; MLP-DMP 60.0 and 36.4; CNN-DMP 55.6 and 35.2; RNN-DMP 51.1 and 16.4; RBF-DMP 48.9 and 12.7">
+      <span class="name hl">TCN-DMP</span><div class="track dual"><i class="bar s1" style="width:74.4%"></i><i class="bar s2" style="width:72.7%"></i></div><span class="val dual"><span>74.4</span><span>72.7</span></span>
+      <span class="name">MLP-DMP</span><div class="track dual"><i class="bar s1" style="width:60%"></i><i class="bar s2" style="width:36.4%"></i></div><span class="val dual"><span>60.0</span><span>36.4</span></span>
+      <span class="name">CNN-DMP</span><div class="track dual"><i class="bar s1" style="width:55.6%"></i><i class="bar s2" style="width:35.2%"></i></div><span class="val dual"><span>55.6</span><span>35.2</span></span>
+      <span class="name">RNN-DMP</span><div class="track dual"><i class="bar s1" style="width:51.1%"></i><i class="bar s2" style="width:16.4%"></i></div><span class="val dual"><span>51.1</span><span>16.4</span></span>
+      <span class="name">RBF-DMP</span><div class="track dual"><i class="bar s1" style="width:48.9%"></i><i class="bar s2" style="width:12.7%"></i></div><span class="val dual"><span>48.9</span><span>12.7</span></span>
+    </div>
+    <div class="axis" aria-hidden="true"><span></span><div class="ticks"><span style="left:0">0</span><span style="left:25%">25</span><span style="left:50%">50</span><span style="left:75%">75</span><span style="left:100%">100</span></div><span></span></div>
+  </div>
+  <details>
+    <summary><span>How the score was calculated</span></summary>
+    <p style="font-size:14.5px;margin-top:8px">Three executions per target and model. The rubric assigns up to 20 points each for grasping, pouring, replacement, vertical lifting, and collision- and spill-free execution. The last two criteria require completion of the core task. See Section 5 and Table 10 of the paper.</p>
+  </details>
+
+  <h3 id="slot306">What changed at Slot 306?</h3>
+  <p>At this unseen third-tier slot, TCN-DMP generated an upward lift of about 113 mm. The RBF-DMP trajectory did not lift upward.</p>
+  <figure class="fig-block" style="text-align:center">
+    <img src="assets/images/fig16b-xz-projection.jpg" alt="X–Z plot: the red TCN-DMP path from Slot 306 rises before moving to the pouring point; the dashed RBF path does not lift" loading="lazy" data-cap="Figure 16(b). Stage B end-effector paths projected onto the X–Z plane." style="max-width:min(480px,100%);margin:0 auto">
+    <figcaption class="hl-cap">Stage B end-effector paths projected onto the X–Z plane. The blue reference starts at Slot 104. The two adapted paths start at Slot 306. Source: Paper Figure 16(b).</figcaption>
+  </figure>
+
+  <p class="kicker hl-next">Failure case · Slot 107</p>
+  <h2 class="hl-title">When the lift drifts sideways</h2>
+  <p class="lead">At Slot 107 the cylinder moved sideways before clearing the rack and struck the shelf above. One demonstration leaves an ambiguity about how the lift should move with a new target.</p>
+  <div class="four fig-block">
+    <figure class="step"><img src="assets/images/fig18-grasp.jpg" alt="The gripper grasps the target cylinder" loading="lazy" data-cap="Figure 18. Grasp."><b>Grasp</b></figure>
+    <figure class="step"><img src="assets/images/fig18-diagonal-lift.jpg" alt="The cylinder begins to lift diagonally" loading="lazy" data-cap="Figure 18. Diagonal lift."><b>Diagonal lift</b></figure>
+    <figure class="step"><img src="assets/images/fig18-collision.jpg" alt="The cylinder contacts the upper shelf" loading="lazy" data-cap="Figure 18. Collision."><b>Collision</b></figure>
+    <figure class="step"><img src="assets/images/fig18-failed-state.jpg" alt="Final robot configuration after the collision" loading="lazy" data-cap="Figure 18. Failed state."><b>Failed state</b></figure>
+  </div>
+</section>
+
+<!-- ================= RESEARCH (collapsible) ================= -->
+<section class="sec col" id="research">
+  <p class="kicker">Research</p>
+  <h2>The full study</h2>
+  <p class="lead">Click a part to open it.</p>
+
+  <details class="paper" id="method">
+    <summary>
+      <img src="assets/images/fig3-tcn-architecture.jpg" alt="TCN architecture" loading="lazy">
+      <span class="ps"><b>Method</b><span class="pt">Stage-wise TCN forcing terms inside DMP dynamics, trained end-to-end</span><span class="pl">Three phases · TCN architecture · trajectory-level loss</span></span>
+      <span class="tog" aria-hidden="true"></span>
+    </summary>
+    <div class="paper-body">
+      <h2>Method</h2>
+      <div class="mcm">
+        <p><b>Problem.</b> A single demonstration records the task for only one target, so it gives no direct supervision on how the motion should change at a new slot. Task-specific motion, such as lifting vertically before carrying, is implicit in the demonstration rather than written as a rule.</p>
+        <p><b>Idea.</b> Keep the DMP's goal-directed attractor, but replace its fixed radial-basis forcing term with a temporal convolutional network that reads the whole within-stage sequence and the goal displacement.</p>
+      </div>
+
+      <h3>Phase 1: one demonstration, cleaned and split</h3>
+      <p>The joint trajectory is recorded during kinesthetic teaching. Recorded intervals were nonuniform (mean 15.34 ms, SD 1.25 ms), so the trajectory is resampled onto a uniform 100 Hz grid by linear interpolation and smoothed with a random-walk Kalman filter (Q = 10<sup>−4</sup>I, R = 10<sup>−1</sup>I). It is then split into Stages A–D of 747, 879, 1,698 and 948 steps (about 7.46, 8.78, 16.97 and 9.47 s).</p>
+
+      <h3>Phase 2: a TCN predicts the forcing term</h3>
+      <figure class="fig-block">
+        <span class="lbl">Method diagram</span>
+        <img src="assets/images/fig3-tcn-architecture.jpg" alt="Inputs t_lin, s and delta G are concatenated and passed through four TCN blocks with dilations 1, 2, 4, 8 and a 1x1 convolution" loading="lazy" data-cap="Figure 3. TCN-based forcing term prediction network architecture.">
+        <figcaption>Figure 3. Inputs are normalized time, the DMP phase variable and the goal-start difference Δg (in sine–cosine joint space). Four TCN blocks with dilations 1, 2, 4 and 8 widen the receptive field; a 1×1 convolution outputs the forcing-term sequence.</figcaption>
+      </figure>
+      <p>The generated motion follows the DMP transformation system with the TCN's forcing term:</p>
+      <p class="eq">τ<sup>2</sup><i>ÿ</i><sub>t</sub> = α<sub>z</sub>β<sub>z</sub>(<i>g</i> − <i>y</i><sub>t</sub>) − τ<i>ẏ</i><sub>t</sub> + <i>f</i><sub>t</sub><sup>TCN</sup> <i>s</i>(<i>t</i><sub>lin,t</sub>)</p>
+      <p>Because the forcing term is scaled by the decaying phase <i>s</i>, its influence fades and the attractor converges to the goal. Training rolls the DMP out differentiably and minimizes the mean squared error between the generated and demonstrated trajectories, so no separate forcing-term targets are built and no motion rule is prescribed.</p>
+
+      <h3>Phase 3: goal-adaptive generation</h3>
+      <p>For a new target slot, each stage model receives the stage's start and goal configurations. Stages A, B and D change with the target slot; Stage C starts and ends at the fixed pouring point. Stage durations stay equal to the demonstration, and stages are joined with a 1 s linear interpolation segment.</p>
+
+      <h3>Model settings</h3>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Parameter</th><th class="num">TCN-DMP</th><th class="num">MLP-DMP</th><th class="num">CNN-DMP</th><th class="num">RNN-DMP</th></tr></thead>
+          <tbody>
+            <tr><td>Architecture</td><td class="num">4 blocks × 2 layers</td><td class="num">4 layers</td><td class="num">2 layers</td><td class="num">2 layers</td></tr>
+            <tr><td>Width</td><td class="num">32 channels</td><td class="num">128 units</td><td class="num">64 channels</td><td class="num">256 units</td></tr>
+            <tr><td>Dilation / kernel</td><td class="num">[1, 2, 4, 8] / 2</td><td class="num">–</td><td class="num">– / 3</td><td class="num">–</td></tr>
+            <tr><td>Activation</td><td class="num">ReLU</td><td class="num">ReLU</td><td class="num">ReLU</td><td class="num">Tanh</td></tr>
+            <tr><td>Maximum epochs</td><td class="num">15,000</td><td class="num">50,000</td><td class="num">50,000</td><td class="num">100,000</td></tr>
+            <tr><td>Learning rate</td><td class="num">1 × 10<sup>−3</sup></td><td class="num">1 × 10<sup>−3</sup></td><td class="num">1 × 10<sup>−3</sup></td><td class="num">1 × 10<sup>−3</sup></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-cap">Paper Table 2 (excerpt). All models share the DMP parameters α<sub>s</sub> = 8, τ = 1, α<sub>z</sub> = 21, β<sub>z</sub> = 5.25, the same input representation and the same trajectory-level loss.</p>
+      <p class="closer"><a href="#research" data-close>Close ↑</a></p>
+    </div>
+  </details>
+
+  <details class="paper" id="experiments">
+    <summary>
+      <img src="assets/images/fig4-hardware-setup.jpg" alt="Experimental platform" loading="lazy">
+      <span class="ps"><b>Experiments</b><span class="pt">Three-tier shelf testbed with a UFactory Lite6 arm</span><span class="pl">Platform · four-stage task · 17 unseen targets · scoring rubric</span></span>
+      <span class="tog" aria-hidden="true"></span>
+    </summary>
+    <div class="paper-body">
+      <h2>Experimental setup</h2>
+      <div class="two fig-block" style="align-items:center">
+        <figure>
+          <span class="lbl proto">Physical platform</span>
+          <img src="assets/images/fig4-hardware-setup.jpg" alt="Labelled photo of the platform: three-tier shelf, 6-DoF arm, custom gripper, cylinder, mixing bowl, weight sensor" loading="lazy" data-cap="Figure 4. Hardware setup for the experiments.">
+          <figcaption>Figure 4. Hardware setup for the experiments.</figcaption>
+        </figure>
+        <table class="stack">
+          <thead><tr><th>Component</th><th>Specification</th></tr></thead>
+          <tbody>
+            <tr><td>Size</td><td>2 m × 1.9 m × 1.6 m (W × H × D)</td></tr>
+            <tr><td>Manipulator</td><td>UFactory Lite6 (6-DoF)</td></tr>
+            <tr><td>End-effector</td><td>Custom 3D-printed parallel gripper</td></tr>
+            <tr><td>Weight sensor</td><td>Load cell, 0.1 g resolution</td></tr>
+            <tr><td>Containers</td><td>3D-printed cylinders, ϕ 0.03 m × 0.08 m</td></tr>
+            <tr><td>Material</td><td>Coffee beans, 15 g per container</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Task and demonstration</h3>
+      <ul style="font-size:15px;color:var(--text);padding-left:18px">
+        <li><b>Stage A, approach &amp; pre-grasp:</b> move to a pre-grasp pose above the target cylinder.</li>
+        <li><b>Stage B, pick &amp; fetch:</b> grasp, lift vertically to avoid surrounding obstacles, carry to the pouring point.</li>
+        <li><b>Stage C, pouring:</b> tilt to dispense more than 12 g of the 15 g contents.</li>
+        <li><b>Stage D, replace:</b> return the cylinder to its slot.</li>
+      </ul>
+      <p>The single demonstration was recorded at Slot 104, (0.30, 0.30, 0.20) m in the robot base frame; the pouring point was (−0.18, 0.32, 0.18) m.</p>
+
+      <h3>Evaluation targets</h3>
+      <div class="two fig-block" style="align-items:center">
+        <figure>
+          <img src="assets/images/fig6-evaluation-tiers.jpg" alt="Shelf illustration with demonstration slot, same-plane slots and height-variation slots" loading="lazy" data-cap="Figure 6. Evaluation tasks across shelf tiers.">
+          <figcaption>Figure 6. Evaluation tasks across shelf tiers.</figcaption>
+        </figure>
+        <ul style="font-size:14.5px;color:var(--text);padding-left:18px;margin:0">
+          <li><b>Imitation:</b> the demonstrated Slot 104.</li>
+          <li><b>Same plane:</b> six first-tier slots (101–103, 105–107), 60–180 mm from the demonstration.</li>
+          <li><b>Height variation:</b> six second-tier slots (204–209) and five third-tier slots (306–310); tiers are 0.11 m apart, 0.13–0.34 m from the demonstration.</li>
+        </ul>
+      </div>
+
+      <h3>Baselines and scoring</h3>
+      <p>MLP-DMP, CNN-DMP and RNN-DMP replace the TCN with a pointwise, a standard convolutional and a recurrent forcing-term predictor. A classical RBF-DMP with 50 Gaussian basis functions is also compared. Every model is trained on the same single demonstration.</p>
+      <p>Each target is executed three times per model. The task-success score gives 20 points each for grasping, pouring more than 12 g, replacement, vertical lifting to 80% of the demonstrated maximum height, and collision- and spill-free execution. A failed grasp also fails pouring and replacement.</p>
+      <p class="closer"><a href="#research" data-close>Close ↑</a></p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= RESULTS ================= -->
+<section class="sec col" id="results">
+  <p class="kicker">Results</p>
+  <h2>What the experiments show</h2>
+  <p class="lead">All values are from real-robot executions reported in the paper. Click a result to open it.</p>
+
+  <details class="paper" id="res-imitation">
+    <summary>
+      <img src="assets/images/fig5b-stage.jpg" alt="Demonstration at Slot 104" loading="lazy">
+      <span class="ps"><b>Imitation at the demonstrated slot</b><span class="pt">Slot 104</span><span class="pl">All models reproduce the task; MLP-DMP matches the demonstration most closely</span></span>
+      <span class="tog" aria-hidden="true"></span>
+    </summary>
+    <div class="paper-body">
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Model</th><th class="num">End-effector position RMSE (mm)</th><th class="num">Mean joint RMSE (°)</th></tr></thead>
+          <tbody>
+            <tr><td>RBF-DMP</td><td class="num">18.001</td><td class="num">0.392</td></tr>
+            <tr><td>MLP-DMP</td><td class="num">18.015</td><td class="num best">0.258</td></tr>
+            <tr><td>CNN-DMP</td><td class="num best">17.967</td><td class="num">0.957</td></tr>
+            <tr><td>RNN-DMP</td><td class="num">19.840</td><td class="num">3.082</td></tr>
+            <tr><td><b>TCN-DMP</b></td><td class="num">18.364</td><td class="num">1.190</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-cap">Paper Tables 3 and 10.</p>
+      <p style="margin-top:14px">TCN-DMP does not give the best imitation accuracy, but it reproduces the demonstrated motion closely enough to complete the task. Generalization to unseen slots is evaluated in the next results.</p>
+      <p class="closer"><a href="#results" data-close>Close ↑</a></p>
+    </div>
+  </details>
+
+  <details class="paper" id="res-sameplane">
+    <summary>
+      <img src="assets/images/fig10-slot101.jpg" alt="Slot 101 trajectories" loading="lazy">
+      <span class="ps"><b>Same-plane generalization</b><span class="pt">Six first-tier slots</span><span class="pl">TCN-DMP 74.4 average score · lowest DTW distance and smoothest motion</span></span>
+      <span class="tog" aria-hidden="true"></span>
+    </summary>
+    <div class="paper-body">
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Model</th><th class="num">101</th><th class="num">102</th><th class="num">103</th><th class="num">105</th><th class="num">106</th><th class="num">107</th><th class="num">Avg.</th></tr></thead>
+          <tbody>
+            <tr><td>MLP-DMP</td><td class="num">60.0</td><td class="num">60.0</td><td class="num">80.0</td><td class="num">100.0</td><td class="num">53.3</td><td class="num">6.7</td><td class="num">60.0</td></tr>
+            <tr><td>CNN-DMP</td><td class="num">20.0</td><td class="num">0.0</td><td class="num">73.3</td><td class="num">100.0</td><td class="num">80.0</td><td class="num">60.0</td><td class="num">55.6</td></tr>
+            <tr><td>RNN-DMP</td><td class="num">40.0</td><td class="num">40.0</td><td class="num">60.0</td><td class="num">86.7</td><td class="num">66.7</td><td class="num">13.3</td><td class="num">51.1</td></tr>
+            <tr><td><b>TCN-DMP</b></td><td class="num">60.0</td><td class="num">60.0</td><td class="num">93.3</td><td class="num">100.0</td><td class="num">100.0</td><td class="num">33.3</td><td class="num best">74.4</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-cap">Paper Table 4. Task-success score per slot, mean of three executions. Friedman test across the four models: p = 0.0755.</p>
+      <figure class="fig-block">
+        <img src="assets/images/fig10-slot101.jpg" alt="Z-position over time and 3D Stage B trajectories at Slot 101 for all models" loading="lazy" data-cap="Figure 10. Example trajectories generated for Slot 101.">
+        <figcaption>Figure 10. At Slot 101, TCN-DMP lifted the object to about 0.35 m, close to the demonstration; CNN-DMP lifted it to about 0.45 m.</figcaption>
+      </figure>
+      <div class="stats">
+        <div><b class="hl">22.67</b>Mean DTW distance at Slot 101, lowest of the four neural models</div>
+        <div><b class="hl">5,900.93</b>Mean integrated squared jerk (rad²/s⁵), lowest of the four</div>
+        <div><b>p = 0.0018</b>Friedman test for jerk across the four models</div>
+      </div>
+      <p class="table-cap">Paper Tables 5 and 6. Under two alternative score weightings (Appendix A), TCN-DMP stays highest and the ranking does not change.</p>
+      <p class="closer"><a href="#results" data-close>Close ↑</a></p>
+    </div>
+  </details>
+
+  <details class="paper" id="res-height">
+    <summary>
+      <img src="assets/images/fig13-slot306.jpg" alt="Slot 306 trajectories" loading="lazy">
+      <span class="ps"><b>Generalization across height variations</b><span class="pt">Six second-tier and five third-tier slots</span><span class="pl">TCN-DMP 72.7 average score · gap widens on the third tier</span></span>
+      <span class="tog" aria-hidden="true"></span>
+    </summary>
+    <div class="paper-body">
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Model</th><th class="num">204</th><th class="num">205</th><th class="num">206</th><th class="num">207</th><th class="num">208</th><th class="num">209</th><th class="num">306</th><th class="num">307</th><th class="num">308</th><th class="num">309</th><th class="num">310</th><th class="num">Avg.</th></tr></thead>
+          <tbody>
+            <tr><td>MLP-DMP</td><td class="num">33.3</td><td class="num">46.7</td><td class="num">100.0</td><td class="num">100.0</td><td class="num">80.0</td><td class="num">33.3</td><td class="num">0.0</td><td class="num">6.7</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">36.4</td></tr>
+            <tr><td>CNN-DMP</td><td class="num">40.0</td><td class="num">26.7</td><td class="num">80.0</td><td class="num">100.0</td><td class="num">100.0</td><td class="num">40.0</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">35.2</td></tr>
+            <tr><td>RNN-DMP</td><td class="num">60.0</td><td class="num">93.3</td><td class="num">13.3</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">13.3</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">16.4</td></tr>
+            <tr><td><b>TCN-DMP</b></td><td class="num">0.0</td><td class="num">73.3</td><td class="num">100.0</td><td class="num">100.0</td><td class="num">100.0</td><td class="num">66.7</td><td class="num">40.0</td><td class="num">40.0</td><td class="num">100.0</td><td class="num">100.0</td><td class="num">80.0</td><td class="num best">72.7</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-cap">Paper Table 7. Friedman test: p = 0.0129. Over all 17 unseen targets, p &lt; 0.001, and TCN-DMP's higher scores remain significant against each baseline after Holm correction (MLP-DMP and CNN-DMP p<sub>adj</sub> = 0.0190, RNN-DMP p<sub>adj</sub> = 0.0097).</p>
+      <figure class="fig-block">
+        <img src="assets/images/fig13-slot306.jpg" alt="Z-position over time and 3D Stage B trajectories at Slot 306 for all models" loading="lazy" data-cap="Figure 13. Example trajectories toward the third-tier target (Slot 306).">
+        <figcaption>Figure 13. At Slot 306 the demonstration lifts about 0.08 m and TCN-DMP about 0.11 m. MLP-DMP and CNN-DMP overshoot (up to 0.16 m and 0.24 m); RNN-DMP lifts only about 0.03 m after an unwanted dip and fails to clear the slot.</figcaption>
+      </figure>
+      <div class="stats">
+        <div><b class="hl">27.84</b>Mean DTW distance at Slot 306, lowest of the four neural models</div>
+        <div><b class="hl">13,737.13</b>Mean integrated squared jerk (rad²/s⁵), lowest of the four</div>
+        <div><b>p &lt; 0.001</b>Friedman test for jerk across the four models</div>
+      </div>
+      <p class="table-cap">Paper Tables 8 and 9.</p>
+      <p class="closer"><a href="#results" data-close>Close ↑</a></p>
+    </div>
+  </details>
+
+  <details class="paper" id="res-rbf">
+    <summary>
+      <img src="assets/images/fig16b-xz-projection.jpg" alt="RBF comparison" loading="lazy">
+      <span class="ps"><b>Comparison with classical RBF-DMP</b><span class="pt">Similar trajectory shape, very different task success</span><span class="pl">48.9 and 12.7 vs. 74.4 and 72.7 · RBF-DMP never met the vertical-lift criterion</span></span>
+      <span class="tog" aria-hidden="true"></span>
+    </summary>
+    <div class="paper-body">
+      <p>RBF-DMP fits the demonstration well: position RMSE 18.001 mm and a score of 100 in all three runs at Slot 104. Its DTW distances at new slots are also close to TCN-DMP's (22.98 vs. 22.67 at Slot 101; 27.836 vs. 27.844 at Slot 306). Yet its task-success scores drop to 48.9 on the same tier and 12.7 under height variation.</p>
+      <figure class="fig-block">
+        <img src="assets/images/fig16-rbf-slot306.jpg" alt="3D and X–Z trajectories of TCN-DMP and RBF-DMP at Slot 306 with the demonstration at Slot 104" loading="lazy" data-cap="Figure 16. Comparison of Stage B end-effector trajectories at Slot 306 using TCN-DMP and RBF-DMP, with the reference demonstration at Slot 104.">
+        <figcaption>Figure 16. Stage B at Slot 306: TCN-DMP lifts about 113 mm; RBF-DMP does not lift upward. The z-axis DTW is 10.65 for TCN-DMP and 19.65 for RBF-DMP, a difference hidden in the 12-variable average.</figcaption>
+      </figure>
+      <p>RBF-DMP did not satisfy the vertical-lifting criterion in any of its 51 executions across the 17 unseen targets. A fixed forcing profile adapts the goal but not the motion shape.</p>
+      <p class="closer"><a href="#results" data-close>Close ↑</a></p>
+    </div>
+  </details>
+
+  <details class="paper" id="res-ablation">
+    <summary>
+      <img src="assets/images/fig17-goal-ablation.jpg" alt="Goal-displacement ablation" loading="lazy">
+      <span class="ps"><b>Effect of goal-displacement conditioning</b><span class="pt">Ablation: Δg input fixed to its demonstrated value</span><span class="pl">Height-variation score falls from 72.7 to 7.3</span></span>
+      <span class="tog" aria-hidden="true"></span>
+    </summary>
+    <div class="paper-body">
+      <div class="chart" style="margin-top:8px">
+        <h4>Average task-success score</h4>
+        <p class="cond">17 unseen targets, three executions each · Paper Table 11</p>
+        <p class="legend2"><span><i></i>Same plane (6)</span><span><i class="s2"></i>Height variations (11)</span></p>
+        <div class="hbar" role="img" aria-label="TCN-DMP 74.4 same plane and 72.7 height; TCN-DMP with fixed delta g 64.4 and 7.3; RBF-DMP 48.9 and 12.7">
+          <span class="name hl">TCN-DMP</span><div class="track dual"><i class="bar s1" style="width:74.4%"></i><i class="bar s2" style="width:72.7%"></i></div><span class="val dual"><span>74.4</span><span>72.7</span></span>
+          <span class="name">Fixed Δg<small>ablation</small></span><div class="track dual"><i class="bar s1" style="width:64.4%"></i><i class="bar s2" style="width:7.3%"></i></div><span class="val dual"><span>64.4</span><span>7.3</span></span>
+          <span class="name">RBF-DMP</span><div class="track dual"><i class="bar s1" style="width:48.9%"></i><i class="bar s2" style="width:12.7%"></i></div><span class="val dual"><span>48.9</span><span>12.7</span></span>
+        </div>
+        <div class="axis" aria-hidden="true"><span></span><div class="ticks"><span style="left:0">0</span><span style="left:25%">25</span><span style="left:50%">50</span><span style="left:75%">75</span><span style="left:100%">100</span></div><span></span></div>
+      </div>
+      <figure class="fig-block">
+        <img src="assets/images/fig17-goal-ablation.jpg" alt="Stage B trajectories at Slots 105 and 308 and z displacement over time at Slot 308" loading="lazy" data-cap="Figure 17. Comparison of Stage B motions generated by TCN-DMP, TCN-DMP (Fixed Δg), and RBF-DMP at Slots 105 and 308.">
+        <figcaption>Figure 17. At Slot 105 the fixed-Δg variant still lifts but drifts diagonally. At Slot 308 the full model lifts about 116 mm while the fixed-Δg variant moves downward.</figcaption>
+      </figure>
+      <p class="closer"><a href="#results" data-close>Close ↑</a></p>
+    </div>
+  </details>
+
+  <details class="paper" id="res-limits">
+    <summary>
+      <img src="assets/images/fig18-collision.jpg" alt="Failure at Slot 107" loading="lazy">
+      <span class="ps"><b>Computation and limitations</b><span class="pt">Fast enough for real-time control; one-demonstration ambiguity remains</span><span class="pl">16,364 parameters · 0.033 ms per trajectory step on one CPU thread</span></span>
+      <span class="tog" aria-hidden="true"></span>
+    </summary>
+    <div class="paper-body">
+      <div class="stats">
+        <div><b>16,364</b>Trainable parameters</div>
+        <div><b>0.033<small>ms</small></b>Inference per trajectory step, single-threaded CPU</div>
+        <div><b>831.98<small>ms</small></b>Training time per epoch, including DMP rollout</div>
+      </div>
+      <p>Even at a 5 ms control interval, generation would use less than 1% of the available time.</p>
+      <h3>Limitations</h3>
+      <ul style="font-size:15px;color:var(--text);padding-left:18px">
+        <li>One demonstrated target cannot say whether the lift should stay tied to the demonstrated x–y path or move with the new slot; this is the ambiguity behind the Slot 107 failure.</li>
+        <li>Only spatial generalization was tested; the robot, workspace, material and task stayed fixed.</li>
+        <li>The method assumes a clean demonstration and a predefined stage decomposition; relationships across stages are not modeled.</li>
+      </ul>
+      <p class="closer"><a href="#results" data-close>Close ↑</a></p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= PAPER ================= -->
+<section class="sec col" id="paper">
+  <p class="kicker">Preprint forthcoming</p>
+  <h2 style="font-size:clamp(24px,3vw,30px);letter-spacing:-.025em">Preserving Task-Specific Motion Characteristics in Goal-Adaptive Multi-Stage Manipulation from a Single Demonstration with TCN-Based Dynamic Movement Primitives</h2>
+  <p class="au" style="font-size:15px"><b style="text-decoration:underline;text-underline-offset:3px">Jeong Eun Yang</b><sup>†</sup>, Minsung Sung<sup>†</sup>, Sumin Park, Hyuntaek Choi and Ju Hong Park</p>
+  <p class="small"><sup>†</sup> Equal contribution · Pohang University of Science and Technology (POSTECH)</p>
+  <ul style="font-size:15px;color:var(--text);padding-left:18px">
+    <li>Stage-wise goal adaptation for multi-stage manipulation, with task-dependent boundary conditions per stage.</li>
+    <li>End-to-end learning of task-specific motion from one demonstration, without prescribed motion rules or forcing-term targets.</li>
+    <li>Real-robot evaluation on 17 unseen targets, with higher task success than classical and neural DMP baselines.</li>
+  </ul>
+  <details>
+    <summary><span>Abstract</span></summary>
+    <p style="font-size:14.5px;margin-top:8px">Learning multi-stage robot manipulation from a single demonstration requires adapting motion to unseen target configurations while preserving task-specific motion characteristics. With such limited demonstration data, the problem becomes particularly challenging when different stages have distinct goal requirements and characteristic motion patterns are not explicitly specified as constraints. To address this challenge, we propose TCN-DMP, a stage-wise framework that integrates temporal convolutional networks (TCNs) into the nonlinear forcing-term representation of dynamic movement primitives (DMPs). Stage-specific TCNs predict goal-conditioned, time-varying forcing-term profiles that shape the generated trajectories through DMP dynamics, while the attractor component guides each trajectory toward its corresponding goal. The TCNs are trained end-to-end through differentiable DMP rollouts using trajectory-level reconstruction loss, without requiring separately constructed forcing-term targets or explicitly prescribed motion-preservation rules. We evaluate the proposed framework on a real-world four-stage material-handling and dispensing task learned from a single kinesthetic demonstration, testing generalization across 17 unseen target configurations involving planar displacements and height variations. The evaluation also compares TCN-DMP with pointwise, standard convolutional, recurrent, and radial-basis-function alternatives using the same DMP dynamics. The results show that TCN-DMP achieves the highest average task-success scores while generating smooth trajectories and more consistently retaining demonstrated motion characteristics. These findings highlight the practical value of TCN-DMP in reusing a demonstrated multi-stage manipulation skill across changing target configurations.</p>
+  </details>
+  <p class="kw">Keywords: LfD · Temporal Convolutional Network · Robot Manipulation · Robot Learning · Learning from a Single Demonstration · Multi-stage Task</p>
+  <p style="margin-top:12px;font-size:14px;display:flex;gap:18px;flex-wrap:wrap"><a href="https://youtu.be/LPciLKWUjDE" target="_blank" rel="noopener">Video</a><a href="#method">Method</a><a href="#results">Results</a></p>
+</section>
+</main>
+
+<footer>
+  <p>TCN-DMP · POSTECH</p>
+  <p>Also see the <a href="https://baekyang.github.io/lunar-tensegrity/">Lunar Construction Robotics project page</a>. Figures and photos are reproduced from the authors' manuscript.</p>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged figure">
+  <button type="button" id="lb-close" aria-label="Close">×</button>
+  <img id="lb-img" alt="">
+  <p id="lb-cap"></p>
+</div>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
