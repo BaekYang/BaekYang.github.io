@@ -129,6 +129,9 @@ dialog h2{font-size:2.95rem;letter-spacing:-.02em;line-height:1.1}
 .core{grid-area:core;display:grid;grid-template-rows:1fr auto;gap:.3rem}
 .core .shot img,.core .shot video{object-fit:contain}
 .core figcaption{font-size:1.15rem;line-height:1.3;color:var(--muted);text-align:center;padding:0 2rem}
+.mini-map{grid-area:core;align-self:start;justify-self:start;width:15.6rem;padding:.35rem .4rem .3rem!important;gap:.15rem!important;grid-template-rows:auto auto!important}
+.mini-map .shot{height:7.7rem}.mini-map .shot img{object-fit:contain}
+.mini-map figcaption{font-size:1.08rem;line-height:1.2;font-weight:700;color:var(--ink);white-space:nowrap;text-align:center}.mini-map figcaption span{font-weight:400}
 .s-robot{grid-area:robot}.s-ground{grid-area:ground}.s-capsule{grid-area:capsule}.s-agent{grid-area:agent}
 .spoke{position:relative;z-index:2;display:grid;grid-template-rows:auto 1fr auto;gap:.5rem;background:#fff;border:.14rem solid var(--c);border-radius:.6rem;padding:.7rem .9rem .8rem}
 .spoke h3{font-size:1.6rem;line-height:1.15;color:var(--c)}
@@ -147,7 +150,7 @@ dialog h2{font-size:2.95rem;letter-spacing:-.02em;line-height:1.1}
 
 .rays polygon{fill:var(--c);stroke:#fff;stroke-width:.16rem;stroke-linejoin:round;paint-order:stroke}
 .rays circle{fill:#fff;stroke:var(--c);stroke-width:.24rem}
-.facts.row{display:grid;grid-template-columns:1.12fr 1.12fr 1fr 1.05fr;gap:2.4rem;font-size:1.28rem;line-height:1.36}
+.facts.row{display:grid;grid-template-columns:1fr 1.32fr .98fr .95fr;gap:2.2rem;font-size:1.28rem;line-height:1.36}
 .facts.row h3{font-size:1.3rem;margin-bottom:.1rem}
 .facts.row .big{font-size:2.9rem}.facts.row .big small{font-size:1.6rem}
 .facts.row .links{margin-top:.5rem;font-size:1.28rem}
@@ -418,13 +421,13 @@ p,figcaption,h2,h3,h4,dd,li,.s,.say,.cap,.goal span,.fact,button,.mini span,.gho
           <button class="card" data-open="lunar">
             <span class="pair">
               <span class="shot"><img src="assets/tensegrity.jpg" alt=""><span class="tag">our printer</span></span>
-              <span class="shot"><img src="assets/lunar_sim.jpg" alt="" style="object-position:40% 50%"><video src="assets/lunar_sim.mp4" style="object-position:40% 50%" muted loop autoplay playsinline></video><span class="tag">path from RL</span></span>
+              <span class="shot"><img src="assets/lunar_sim.jpg" alt="" style="object-position:40% 50%"><video src="assets/lunar_sim.mp4" style="object-position:40% 50%" muted loop autoplay playsinline></video><span class="tag">our RL path</span></span>
             </span>
             <span class="info">
               <h3>Lunar construction</h3>
-              <span class="say">Reinforcement learning makes the print path, step by&nbsp;step.</span>
-              <span class="num"><small>2.4% to</small> 85.6%</span>
-              <span class="cap">of target filled on 10,000&nbsp;unseen&nbsp;maps (simulation)</span>
+              <span class="say">Our curiosity-driven RL adapts the path to irregular&nbsp;terrain.</span>
+              <span class="num">85.6% <small>vs 2.4%</small></span>
+              <span class="cap">of target filled, ours vs standard PPO (simulation)</span>
             </span>
           </button>
           <button class="card" data-open="draw">
@@ -444,7 +447,7 @@ p,figcaption,h2,h3,h4,dd,li,.s,.say,.cap,.goal span,.fact,button,.mini span,.gho
       <section class="block b-build">
         <div>
           <h2>I build the whole robot</h2>
-          <p>Mechanism, testbed, data, and learned policy.</p>
+          <p>Sensing, hardware, and learned&nbsp;policy.</p>
         </div>
         <button class="make" data-open="build">
           <span class="shot"><img src="assets/cafe_drip.jpg" alt=""><video src="assets/cafe_drip.mp4" muted loop autoplay playsinline></video></span>
@@ -452,7 +455,7 @@ p,figcaption,h2,h3,h4,dd,li,.s,.say,.cap,.goal span,.fact,button,.mini span,.gho
         </button>
         <button class="make" data-open="lunar">
           <span class="shot"><img src="assets/clay.jpg" alt=""></span>
-          <span><h3>Cable-driven lunar printer</h3><span class="say"><span class="s">Co-built with my team.</span><span class="s">1.2&nbsp;mm&nbsp;RMS error on 15&nbsp;toolpaths.</span></span></span>
+          <span><h3>Cable-driven lunar printer</h3><span class="say">Co-built, with point-cloud mapping. 1.2&nbsp;mm&nbsp;RMS error on 15&nbsp;toolpaths.</span></span>
         </button>
         <div class="pat">
           <div><b>3</b> registered patents</div>
@@ -548,15 +551,16 @@ p,figcaption,h2,h3,h4,dd,li,.s,.say,.cap,.goal span,.fact,button,.mini span,.gho
     <div class="orbit">
       <figure class="core"><span class="shot"><img src="assets/lunar_moon.jpg" alt="Three towers on rovers hold a print head by cables and fill a crater on lunar ground"><video id="moon" data-src="assets/lunar_moon.mp4" muted loop playsinline></video></span><figcaption><span class="s">Illustration of the full system, with a flat finish&nbsp;added.</span><span class="s">First 112&nbsp;steps: my trained policy, in&nbsp;simulation.</span></figcaption></figure>
       <section class="spoke s-robot" data-to="robot"><h3>The robot we built</h3><div class="tiles" style="--cols:1.15fr 1.12fr .76fr"><figure><span class="shot whole"><img src="assets/lunar_design.jpg" alt="Rendering of three towers printing a tall wall"><video data-src="assets/lunar_design.mp4" muted loop playsinline></video></span><figcaption>Design</figcaption></figure><figure><span class="shot whole"><img src="assets/lunar_robot.jpg" alt="The real three-tower cable robot"></span><figcaption>Real robot</figcaption></figure><figure><span class="shot "><img src="assets/clay.jpg" alt="Clay extruder printing a cylinder" style="object-position:48% 80%"></span><figcaption>Clay print</figcaption></figure></div><p><span class="s">Three towers on wheels hold the print head by cables.</span><span class="s">1.2&nbsp;mm RMS error on 15&nbsp;toolpaths.</span></p></section>
-      <section class="spoke s-ground" data-to="ground"><h3>It plans on lunar terrain</h3><div class="tiles" style="--cols:1fr 1fr 1fr"><figure><span class="shot whole"><img src="assets/lunar_crater.jpg" alt="Surface model of a lunar crater"></span><figcaption>Crater model</figcaption></figure><figure><span class="shot whole"><img src="assets/lunar_voxel.jpg" alt="The crater turned into a voxel map"></span><figcaption>3D map</figcaption></figure><figure><span class="shot whole"><img src="assets/lunar_fill.jpg" alt="The low spots filled layer by layer"></span><figcaption>Filled</figcaption></figure></div><p><span class="s">The real Linné crater, scaled down.</span><span class="s">The agent fills the low spots into a flat base.</span></p></section>
+      <section class="spoke s-ground" data-to="ground"><h3>It plans on lunar terrain</h3><div class="tiles" style="--cols:1fr 1fr 1fr"><figure><span class="shot whole"><img src="assets/lunar_crater.jpg" alt="Surface model of a lunar crater"></span><figcaption>Crater model</figcaption></figure><figure><span class="shot whole"><img src="assets/lunar_voxel.jpg" alt="The crater turned into a voxel map"></span><figcaption>3D map</figcaption></figure><figure><span class="shot whole"><img src="assets/lunar_fill.jpg" alt="The low spots filled layer by layer"></span><figcaption>Filled</figcaption></figure></div><p><span class="s">The real Linné crater, scaled down.</span><span class="s">Our policy fills the low spots into a flat&nbsp;base.</span></p></section>
       <section class="spoke s-capsule" data-to="capsule"><h3>My capsule print head</h3><div class="tiles" style="--cols:1.25fr 1.15fr .55fr"><figure><span class="cut"><img src="assets/lunar_capsule.jpg" alt="Cutaway of the capsule print head"><span style="top:21%">Material</span><span style="top:43%">Piston</span><span style="top:65%"><b>Capsule</b></span><span style="top:87%">Heated nozzle</span></span><figcaption>Inside</figcaption></figure><figure><span class="shot "><img src="assets/lunar_capsule_hand.jpg" alt="A material capsule goes into the print head"></span><figcaption>Capsule prototype</figcaption></figure><figure><span class="shot whole"><img src="assets/lunar_patent.jpg" alt="Line drawing of the extruder"></span><figcaption>Extruder</figcaption></figure></div><p><span class="s">Printing material comes in capsules.</span><span class="s">Patent applications in Korea and the&nbsp;U.S.</span></p></section>
-      <section class="spoke s-agent" data-to="agent"><h3>The nozzle learns its path with RL</h3><div class="tiles" style="--cols:1.12fr 1fr"><figure><span class="shot "><img src="assets/lunar_nozzle.jpg" alt="Rendering of the nozzle laying down a ring of material"><video data-src="assets/lunar_nozzle.mp4" muted loop playsinline></video></span><figcaption>It prints one step</figcaption></figure><figure><span class="shot whole"><img src="assets/lunar_path.jpg" alt="The path of the trained policy growing step by step"><video data-src="assets/lunar_path.mp4" muted loop playsinline></video></span><figcaption>It plans the next</figcaption></figure></div><p>A PPO policy sees the 3D map and picks one of 26&nbsp;moves. Curiosity makes it explore. Guidance helps when it is stuck.</p></section>
+      <section class="spoke s-agent" data-to="agent"><h3>Our curiosity-driven RL adapts the path</h3><div class="tiles" style="--cols:1.12fr 1fr"><figure><span class="shot "><img src="assets/lunar_nozzle.jpg" alt="Rendering of the nozzle laying down a ring of material"><video data-src="assets/lunar_nozzle.mp4" muted loop playsinline></video></span><figcaption>It prints one step</figcaption></figure><figure><span class="shot whole"><img src="assets/lunar_path.jpg" alt="The path of the trained policy growing step by step"><video data-src="assets/lunar_path.mp4" muted loop playsinline></video></span><figcaption>It plans the next</figcaption></figure></div><p><span class="s">It adapts to irregular lunar terrain, in&nbsp;simulation.</span><span class="s">It filled 85.6%. Standard PPO filled only&nbsp;2.4%.</span></p></section>
+      <figure class="spoke mini-map" data-to="map"><span class="shot whole"><img src="assets/lunar_cloud.jpg" alt="Point-cloud map of the ground, joined from three rovers, with the rover tracks in red"></span><figcaption>Point-cloud map <span>(simulation)</span></figcaption></figure>
       <svg class="rays" aria-hidden="true"></svg>
     </div>
     <div class="facts row">
       <div><h3>Why it matters</h3><p><span class="s">Heavy gantry printers are hard to launch and need level ground.</span><span class="s">Craters are uneven, and every layer changes them again.</span></p></div>
-      <div><h3>What I did</h3><p>First&nbsp;author. I made the print path with reinforcement learning (PPO). I&nbsp;co-built the robot and designed the capsule print head.</p></div>
-      <div><h3>Result</h3><div class="big"><small>2.4% to</small> 85.6%</div><p>of target filled on 10,000&nbsp;unseen&nbsp;maps, in&nbsp;simulation. PPO alone 2.4%, with curiosity 37.3%, with guidance too 85.6%.</p></div>
+      <div><h3>What I did</h3><p><span class="s"><b>Sensing:</b> co-authored the point-cloud&nbsp;mapping</span><span class="s"><b>Hardware:</b> co-built the robot, designed the print&nbsp;head</span><span class="s"><b>Path:</b> proposed the RL method, first&nbsp;author</span></p></div>
+      <div><h3>Result</h3><div class="big">85.6% <small>vs 2.4%</small></div><p>of target filled, our method vs standard PPO. 10,000&nbsp;unseen&nbsp;maps, in&nbsp;simulation.</p></div>
       <div><h3>Output</h3><p><span class="s">Three ASCE Earth &amp; Space 2026 papers.</span><span class="s">Three patent applications.</span></p><div class="links"><a href="https://baekyang.github.io/lunar-tensegrity/" target="_blank" rel="noopener">Project page</a><a href="https://youtu.be/adfsO8uTSsw" target="_blank" rel="noopener">Watch the video</a></div></div>
     </div>
   </div>
@@ -645,7 +649,7 @@ p,figcaption,h2,h3,h4,dd,li,.s,.say,.cap,.goal span,.fact,button,.mini span,.gho
   }
   /* Lunar view: four fixed lines run from the robot to the cards. Dots mark still parts.
      Arrows point at the capsule and the nozzle, which keep moving, so they stop beside them. */
-  var SPOT={robot:[.222,.44],ground:[.20,.80],capsule:[.590,.378],agent:[.568,.478]};
+  var SPOT={robot:[.222,.44],map:[.335,.342],ground:[.20,.80],capsule:[.590,.378],agent:[.568,.478]};
   var orbit=document.querySelector('.orbit'), rays=orbit.querySelector('.rays'), moon=document.getElementById('moon'), t0=0, lines=[];
   var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
   orbit.querySelectorAll('.spoke').forEach(function(el,i){
@@ -661,9 +665,10 @@ p,figcaption,h2,h3,h4,dd,li,.s,.say,.cap,.goal span,.fact,button,.mini span,.gho
     /* the clip is 5:4 and letterboxed inside its box */
     var w=Math.min(b.width,b.height*1.25), h=w/1.25, x0=b.left-o.left+(b.width-w)/2, y0=b.top-o.top+(b.height-h)/2;
     lines.forEach(function(L){
-      var p=SPOT[L.to], s=L.el.getBoundingClientRect(), left=s.left<b.left, tx=x0+p[0]*w, ty=y0+p[1]*h, x1=tx, y1=ty;
-      var x2=(left?s.right:s.left)-o.left, y2=s.top-o.top+s.height*(L.to==='capsule'?.16:L.to==='agent'?.62:L.to==='robot'?.5:.45);
-      var bend=x2+(left?1:-1)*Math.min(Math.abs(x2-x1)*.45,L.to==='capsule'?w*.3:w*.2);
+      var p=SPOT[L.to], s=L.el.getBoundingClientRect(), isMap=L.to==='map', left=s.left<b.left, tx=x0+p[0]*w, ty=y0+p[1]*h, x1=tx, y1=ty;
+      var x2=(left?s.right:s.left)-o.left, y2=s.top-o.top+s.height*(L.to==='capsule'?.16:L.to==='agent'?.62:L.to==='robot'?.8:.45);
+      if(isMap){x2=s.left-o.left+s.width*.8; y2=s.bottom-o.top}
+      var bend=x2+(left?1:-1)*Math.min(Math.abs(x2-x1)*.45,L.to==='capsule'?w*.3:w*.2); if(isMap)bend=x2;
       if(L.dot.tagName==='polygon'){
         var a=Math.atan2(y2-ty,bend-tx), c=Math.cos(a), q=Math.sin(a), n=rem*1.15, m=rem*.52; x1=tx+c*n*.8; y1=ty+q*n*.8;
         L.dot.setAttribute('points',[[tx,ty],[tx+c*n-q*m,ty+q*n+c*m],[tx+c*n+q*m,ty+q*n-c*m]].map(function(k){return k[0].toFixed(1)+','+k[1].toFixed(1)}).join(' '));
