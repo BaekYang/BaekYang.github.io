@@ -254,7 +254,7 @@ dialog h2{font-size:2.95rem;letter-spacing:-.02em;line-height:1.1}
 .ink path{fill:none;stroke:#c8322b;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2;stroke-dashoffset:1;transition:stroke-dashoffset .75s ease-in-out}
 .ink path.dr{stroke-dashoffset:0}
 .ink .was{stroke:#8a8f99;stroke-width:1.8;stroke-dasharray:5 5;stroke-dashoffset:0;transition:none}
-.catcap{min-height:2.66em}
+.catcap{min-height:2.66em;white-space:pre-line}
 .back{position:absolute;bottom:.5rem;left:52.6rem;right:10rem;height:2.1rem;border:.2rem solid var(--ink);border-top:0;border-radius:0 0 .7rem .7rem}
 .back::before{content:"";position:absolute;left:-.95rem;top:-.75rem;border-bottom:1.1rem solid var(--ink);border-left:.8rem solid transparent;border-right:.8rem solid transparent}
 .back span{position:absolute;left:50%;bottom:-.85rem;transform:translateX(-50%);background:#fff;padding:0 .8rem;font-size:1.25rem;font-weight:700;white-space:nowrap}
@@ -337,6 +337,10 @@ dialog[open] .trace{stroke-dasharray:1 2;animation:trace 2.2s .4s ease-in-out bo
   .page{width:1920px;height:1080px}
   video,dialog{display:none!important}
 }
+
+/* line breaks: one sentence per line, even line lengths, no lonely last word */
+p,figcaption,h2,h3,h4,dd,li,.s,.say,.cap,.goal span,.fact,button,.mini span,.ghost span,.pipe *,.flow span,.flow b{text-wrap:balance}
+.s{display:block}
 </style>
 </head>
 <body>
@@ -359,7 +363,7 @@ dialog[open] .trace{stroke-dasharray:1 2;animation:trace 2.2s .4s ease-in-out bo
     <section class="why block b-why" aria-label="Why I do this">
       <figure><span class="shot"><img src="assets/reporter.jpg" alt="Jeong Eun Yang reporting for MBC: at night in the rain, at a fire station, and in the studio"><video src="assets/reporter.mp4" muted loop autoplay playsinline></video></span></figure>
       <div class="txt">
-        <h2>I reported on dangerous work. The danger stayed.</h2>
+        <h2><span class="s">I reported on dangerous work.</span><span class="s">The danger stayed.</span></h2>
         <p>As a broadcast journalist, I covered cafeteria cooks with lung disease, exhausted COVID-19 medical staff, and fatal falls on construction sites.</p>
       </div>
       <figure class="fuku"><img src="assets/fukushima.jpg" alt="Jeong Eun Yang in front of a large remote-handling robot arm in Japan"></figure>
@@ -374,7 +378,7 @@ dialog[open] .trace{stroke-dasharray:1 2;animation:trace 2.2s .4s ease-in-out bo
             <span class="pair"><span class="shot"><img src="assets/threat_live.jpg" alt="" style="object-position:50% 100%"><video src="assets/threat_live.mp4" style="object-position:50% 100%" muted loop autoplay playsinline></video></span></span>
             <span class="info">
               <h3>Threat recognition</h3>
-              <span class="say">For defense. Reads intent from how the body and the gun relate.</span>
+              <span class="say"><span class="s">For defense.</span><span class="s">Reads intent from how the body and the&nbsp;gun relate.</span></span>
               <span class="num">82.04%</span>
               <span class="cap">test F1 score, above a <span style="white-space:nowrap">CNN-LSTM</span> baseline</span>
             </span>
@@ -386,7 +390,7 @@ dialog[open] .trace{stroke-dasharray:1 2;animation:trace 2.2s .4s ease-in-out bo
             </span>
             <span class="info">
               <h3>IntentCard-VLA</h3>
-              <span class="say">For Fukushima. “Load it safely” becomes four clear decisions.</span>
+              <span class="say"><span class="s">For Fukushima.</span><span class="s">“Load it safely” becomes four clear decisions.</span></span>
               <span class="num">98.25%</span>
               <span class="cap">all four right (offline test)</span>
             </span>
@@ -398,7 +402,7 @@ dialog[open] .trace{stroke-dasharray:1 2;animation:trace 2.2s .4s ease-in-out bo
             </span>
             <span class="info">
               <h3>TCN-DMP</h3>
-              <span class="say">Taught once by hand. It pours from new shelf heights.</span>
+              <span class="say"><span class="s">Taught once by hand.</span><span class="s">It pours from new shelf&nbsp;heights.</span></span>
               <span class="num">72.7 <small>vs 36.4</small></span>
               <span class="cap">task score of 100, against the best baseline</span>
             </span>
@@ -418,7 +422,7 @@ dialog[open] .trace{stroke-dasharray:1 2;animation:trace 2.2s .4s ease-in-out bo
               <h3>Lunar construction</h3>
               <span class="say">Each deposit changes the ground, so it plans again.</span>
               <span class="num"><small>2.4% to</small> 85.6%</span>
-              <span class="cap">of target filled on 10,000 unseen maps (simulation)</span>
+              <span class="cap">of target filled on 10,000&nbsp;unseen&nbsp;maps (simulation)</span>
             </span>
           </button>
           <button class="card" data-open="draw">
@@ -442,15 +446,15 @@ dialog[open] .trace{stroke-dasharray:1 2;animation:trace 2.2s .4s ease-in-out bo
         </div>
         <button class="make" data-open="build">
           <span class="shot"><img src="assets/cafe_drip.jpg" alt=""><video src="assets/cafe_drip.mp4" muted loop autoplay playsinline></video></span>
-          <span><h3>Unmanned robotic café</h3><span class="say">I designed and built the robot stations. It runs in Pohang, Korea.</span></span>
+          <span><h3>Unmanned robotic café</h3><span class="say"><span class="s">I designed and built the robot stations.</span><span class="s">Runs in Pohang,&nbsp;Korea.</span></span></span>
         </button>
         <button class="make" data-open="lunar">
           <span class="shot"><img src="assets/clay.jpg" alt=""></span>
-          <span><h3>Cable-driven lunar printer</h3><span class="say">Co-built with my team. 1.2 mm RMS error on 15 toolpaths.</span></span>
+          <span><h3>Cable-driven lunar printer</h3><span class="say"><span class="s">Co-built with my team.</span><span class="s">1.2&nbsp;mm&nbsp;RMS error on 15&nbsp;toolpaths.</span></span></span>
         </button>
         <div class="pat">
           <div><b>3</b> registered patents</div>
-          <div><b>8</b> patent applications, one in the U.S.</div>
+          <div><b>8</b> patent applications, one in the&nbsp;U.S.</div>
         </div>
       </section>
     </div>
@@ -469,14 +473,14 @@ dialog[open] .trace{stroke-dasharray:1 2;animation:trace 2.2s .4s ease-in-out bo
       <figure><span class="shot whole"><img src="assets/threat_gun.jpg" alt="Three points on a rifle: grip, upper grip near the trigger, and muzzle"></span><figcaption><b>2. Gun.</b> 3 points show how it is held and where it points.</figcaption></figure>
       <figure><span class="shot fill"><svg class="posegraph" viewBox="0 0 330 206" role="img" aria-label="Body points and gun points joined in one graph. Two examples: gun held down, and gun raised to aim">
 <g transform="translate(-22 0)"><g class="p1"><g class="link"><line x1="80" y1="114" x2="78" y2="120"/><line x1="140" y1="114" x2="77" y2="134"/><line x1="92" y1="56" x2="78" y2="120"/><line x1="110" y1="30" x2="72" y2="176"/></g><g class="bodyg"><line x1="110" y1="30" x2="92" y2="56"/><line x1="110" y1="30" x2="128" y2="56"/><line x1="92" y1="56" x2="84" y2="86"/><line x1="84" y1="86" x2="80" y2="114"/><line x1="128" y1="56" x2="136" y2="86"/><line x1="136" y1="86" x2="140" y2="114"/><line x1="92" y1="56" x2="98" y2="112"/><line x1="128" y1="56" x2="122" y2="112"/><line x1="98" y1="112" x2="122" y2="112"/><line x1="98" y1="112" x2="96" y2="150"/><line x1="96" y1="150" x2="94" y2="188"/><line x1="122" y1="112" x2="124" y2="150"/><line x1="124" y1="150" x2="126" y2="188"/><circle cx="110" cy="30" r="3.6"/><circle cx="92" cy="56" r="3.6"/><circle cx="128" cy="56" r="3.6"/><circle cx="84" cy="86" r="3.6"/><circle cx="80" cy="114" r="3.6"/><circle cx="136" cy="86" r="3.6"/><circle cx="140" cy="114" r="3.6"/><circle cx="98" cy="112" r="3.6"/><circle cx="122" cy="112" r="3.6"/><circle cx="96" cy="150" r="3.6"/><circle cx="124" cy="150" r="3.6"/><circle cx="94" cy="188" r="3.6"/><circle cx="126" cy="188" r="3.6"/></g><g class="gun"><polyline points="78,120 77,134 72,176"/><circle cx="78" cy="120" r="4.2"/><circle cx="77" cy="134" r="4.2"/><circle cx="72" cy="176" r="4.2"/></g></g></g><g transform="translate(130 0)"><g class="p2"><g class="link"><line x1="98" y1="52" x2="100" y2="46"/><line x1="150" y1="50" x2="122" y2="45"/><line x1="96" y1="56" x2="100" y2="46"/><line x1="112" y1="32" x2="166" y2="43"/></g><g class="bodyg"><line x1="112" y1="32" x2="96" y2="56"/><line x1="112" y1="32" x2="126" y2="58"/><line x1="96" y1="56" x2="80" y2="70"/><line x1="80" y1="70" x2="98" y2="52"/><line x1="126" y1="58" x2="150" y2="72"/><line x1="150" y1="72" x2="150" y2="50"/><line x1="96" y1="56" x2="100" y2="112"/><line x1="126" y1="58" x2="122" y2="112"/><line x1="100" y1="112" x2="122" y2="112"/><line x1="100" y1="112" x2="88" y2="150"/><line x1="88" y1="150" x2="80" y2="188"/><line x1="122" y1="112" x2="138" y2="146"/><line x1="138" y1="146" x2="144" y2="188"/><circle cx="112" cy="32" r="3.6"/><circle cx="96" cy="56" r="3.6"/><circle cx="126" cy="58" r="3.6"/><circle cx="80" cy="70" r="3.6"/><circle cx="98" cy="52" r="3.6"/><circle cx="150" cy="72" r="3.6"/><circle cx="150" cy="50" r="3.6"/><circle cx="100" cy="112" r="3.6"/><circle cx="122" cy="112" r="3.6"/><circle cx="88" cy="150" r="3.6"/><circle cx="138" cy="146" r="3.6"/><circle cx="80" cy="188" r="3.6"/><circle cx="144" cy="188" r="3.6"/></g><g class="gun"><polyline points="100,46 122,45 166,43"/><circle cx="100" cy="46" r="4.2"/><circle cx="122" cy="45" r="4.2"/><circle cx="166" cy="43" r="4.2"/></g></g></g>
-<text x="88" y="204">standing</text><text x="242" y="204">aiming</text></svg></span><figcaption><b>3. One graph.</b> The orange links change when the gun comes up.</figcaption></figure>
+<text x="88" y="204">standing</text><text x="242" y="204">aiming</text></svg></span><figcaption><span class="s"><b>3. One graph.</b></span><span class="s">The orange links change when the&nbsp;gun comes up.</span></figcaption></figure>
       <figure><span class="shot "><img src="assets/threat_robot.jpg" alt="A person points a replica rifle toward a camera on a robot arm" style="object-position:50% 40%"><video data-src="assets/threat_robot.mp4" style="object-position:50% 40%" muted loop playsinline></video></span><figcaption><b>4. Watch from a robot.</b> Test with a camera on a robot arm.</figcaption></figure>
     </div>
     <div class="facts">
-      <div><h3>Why it matters</h3><p>Finding a gun does not show what the person is about to do. A gun held down and a gun raised to aim are different situations.</p></div>
-      <div><h3>What I did</h3><p>Joined body and firearm into one graph. A graph attention network reads how they relate, and an LSTM follows them over time. The model labels standing, ready, or aiming.</p></div>
-      <div><h3>Result</h3><div class="big">82.04%</div><p>Test F1 score on our own data. Lighter and more accurate than the CNN-LSTM baseline.</p></div>
-      <div><h3>Output</h3><p>First-author paper, Journal of the Korea Institute of Military Science and Technology, 2024. One registered Korean patent.</p></div>
+      <div><h3>Why it matters</h3><p><span class="s">Finding a gun does not show what the person is about to do.</span><span class="s">A gun held down and a gun raised to aim are different situations.</span></p></div>
+      <div><h3>What I did</h3><p><span class="s">Joined body and firearm into one graph.</span><span class="s">A graph attention network reads how they relate, and an LSTM follows them over time.</span><span class="s">The model labels standing, ready, or aiming.</span></p></div>
+      <div><h3>Result</h3><div class="big">82.04%</div><p><span class="s">Test F1 score on our own data.</span><span class="s">Lighter and more accurate than the CNN-LSTM&nbsp;baseline.</span></p></div>
+      <div><h3>Output</h3><p><span class="s">First-author paper, Journal of the Korea Institute of Military Science and Technology, 2024.</span><span class="s">One registered Korean patent.</span></p></div>
       <div class="links"><a href="https://koreascience.or.kr/article/JAKO202434141503642.page" target="_blank" rel="noopener">Read the paper</a></div>
     </div>
   </div>
@@ -489,22 +493,22 @@ dialog[open] .trace{stroke-dasharray:1 2;animation:trace 2.2s .4s ease-in-out bo
   <div class="body">
     <div class="media cardv">
       <div class="try">
-        <div class="col"><h3>1. A person says</h3><button class="say-b" aria-pressed="true" data-v="red|A, soft foam|gentle|GO|assets/card_foam.jpg|Lowered onto the foam">“Load the debris onto the rover safely.”</button><button class="say-b" aria-pressed="false" data-v="blue|B, orange cloth|standard|GO|assets/card_blue.jpg|Dropped from higher up">“Load the blue debris safely.”</button><button class="say-b" aria-pressed="false" data-v="|||STOP|assets/card_table.jpg|Against the safety rule. The arm does not move.">“Drop red on orange.”</button><button class="say-b" aria-pressed="false" data-v="|||DONE|assets/card_done.jpg|Nothing left to load. The arm does not move.">Same words, but the table is empty</button><p class="hint">Click a sentence.</p></div>
+        <div class="col"><h3>1. A person says</h3><button class="say-b" aria-pressed="true" data-v="red|A, soft&nbsp;foam|gentle|GO|assets/card_foam.jpg|Lowered onto the foam">“Load the debris onto the rover safely.”</button><button class="say-b" aria-pressed="false" data-v="blue|B, orange cloth|standard|GO|assets/card_blue.jpg|Dropped from higher up">“Load the blue debris safely.”</button><button class="say-b" aria-pressed="false" data-v="|||STOP|assets/card_table.jpg|Against the safety rule. The arm does not move.">“Drop red on orange.”</button><button class="say-b" aria-pressed="false" data-v="|||DONE|assets/card_done.jpg|Nothing left to load. The arm does not move.">Same words, but the table is empty</button><p class="hint">Click a sentence.</p></div>
         <div class="col"><h3>2. The robot fills in a card</h3><dl class="icard"><div><dt>What</dt><dd></dd></div><div><dt>Where</dt><dd></dd></div><div><dt>How</dt><dd></dd></div><div class="go4"><dt>Go or stop</dt><dd></dd></div></dl></div>
         <div class="col"><h3>3. Rules check it, then it acts</h3><span class="shot"><img class="out" src="assets/card_foam.jpg" alt="What the robot does with this card"></span><p class="outcap"></p></div>
       </div>
       <div class="four">
-        <figure><span class="shot "><img src="assets/card_teleop.jpg" alt="Jeong Eun Yang guides the robot arm with a gamepad"><video data-src="assets/card_teleop.mp4" muted loop playsinline></video></span><figcaption><b>I taught it by gamepad.</b> 227 real episodes</figcaption></figure>
-        <figure><span class="shot "><img src="assets/card_eyes.jpg" alt="Wrist camera and top camera"><video data-src="assets/card_eyes.mp4" muted loop playsinline></video></span><figcaption><b>What it sees.</b> Wrist and top cameras</figcaption></figure>
-        <figure><span class="shot "><img src="assets/rec_fail.jpg" alt="Robot arm misses the grasp"><video data-src="assets/rec_fail.mp4" muted loop playsinline></video></span><figcaption><b>Limit.</b> Right card, empty gripper</figcaption></figure>
+        <figure><span class="shot "><img src="assets/card_teleop.jpg" alt="Jeong Eun Yang guides the robot arm with a gamepad"><video data-src="assets/card_teleop.mp4" muted loop playsinline></video></span><figcaption><span class="s"><b>I taught it by gamepad.</b></span><span class="s">227&nbsp;real&nbsp;episodes</span></figcaption></figure>
+        <figure><span class="shot "><img src="assets/card_eyes.jpg" alt="Wrist camera and top camera"><video data-src="assets/card_eyes.mp4" muted loop playsinline></video></span><figcaption><span class="s"><b>What it sees.</b></span><span class="s">Wrist and top cameras</span></figcaption></figure>
+        <figure><span class="shot "><img src="assets/rec_fail.jpg" alt="Robot arm misses the grasp"><video data-src="assets/rec_fail.mp4" muted loop playsinline></video></span><figcaption><span class="s"><b>Limit.</b></span><span class="s">Right card, empty gripper</span></figcaption></figure>
         <figure><span class="shot trim"><img src="assets/rec_teach.jpg" alt="Robot arm approaches again and grasps the block"><video data-src="assets/rec_teach.mp4" muted loop playsinline></video></span><figcaption><b>Now.</b> Teaching it to try again</figcaption></figure>
       </div>
     </div>
     <div class="facts">
-      <div><h3>Why it matters</h3><p>An estimated 880 metric tons of fuel debris remain at Fukushima Daiichi. Trial retrievals in 2024 and 2025 took out less than one gram.</p></div>
-      <div><h3>What I did</h3><p>Proposed the card, collected 865 episodes, 227 of them real, and trained the model.</p></div>
+      <div><h3>Why it matters</h3><p><span class="s">An estimated 880 metric tons of fuel debris remain at Fukushima&nbsp;Daiichi.</span><span class="s">Trial retrievals in 2024 and 2025 took out less than one&nbsp;gram.</span></p></div>
+      <div><h3>What I did</h3><p>Proposed the card, collected 865&nbsp;episodes, 227 of them real, and trained the model.</p></div>
       <div><h3>Result</h3><div class="big">98.25%</div><p>All four decisions correct on held-out data, tested offline.</p></div>
-      <div><h3>Output</h3><p>Oral talk at JWAR 2026. IROS 2027 paper in preparation. NEST ARTERD project, JAEA and The University of Tokyo.</p></div>
+      <div><h3>Output</h3><p><span class="s">Oral talk at JWAR&nbsp;2026.</span><span class="s">IROS&nbsp;2027 paper in preparation.</span><span class="s">NEST&nbsp;ARTERD project, JAEA and The University of Tokyo.</span></p></div>
       <div class="thumbs"><button class="thumb" data-zoom="assets/card_pipe.jpg" data-title="See the full pipeline"><span class="shot whole"><img src="assets/card_pipe.jpg" alt="Pipeline of IntentCard-VLA"></span><span class="lab">See the full pipeline</span></button><button class="thumb" data-yt="C-HkaeQils4" data-title="Watch the video"><span class="shot "><img src="assets/card_table.jpg" alt="Robot arm holding a red block above the table"><span class="go" aria-hidden="true"></span></span><span class="lab">Watch the video</span></button></div>
     </div>
   </div>
@@ -513,11 +517,11 @@ dialog[open] .trace{stroke-dasharray:1 2;animation:trace 2.2s .4s ease-in-out bo
 
 <dialog tabindex="-1" id="d-tcn" class="blue" aria-labelledby="t-tcn">
   <div class="strip"><div><b>Jeong Eun Yang</b>TCN-DMP</div></div>
-  <div class="title"><div><svg viewBox="0 0 27 23" aria-hidden="true"><path d="M2 2h14l9 9.5L16 21H2z" fill="none" stroke="#1f1f1f" stroke-width="2.6" stroke-linejoin="round"/></svg><h2 id="t-tcn">One demonstration, new shelf heights</h2></div><button class="close">Back to overview</button></div>
+  <div class="title"><div><svg viewBox="0 0 27 23" aria-hidden="true"><path d="M2 2h14l9 9.5L16 21H2z" fill="none" stroke="#1f1f1f" stroke-width="2.6" stroke-linejoin="round"/></svg><h2 id="t-tcn">One demonstration, new shelf&nbsp;heights</h2></div><button class="close">Back to overview</button></div>
   <div class="body">
     <div class="media tcnv">
       <div class="stages"><span class="shot "><img src="assets/tcn_a.jpg" alt="A: the hand guides the arm toward the cylinder"></span><span class="shot "><img src="assets/tcn_b.jpg" alt="B: the hand lifts the cylinder up, then brings it over"></span><span class="shot "><img src="assets/tcn_c.jpg" alt="C: the hand tilts the cylinder to pour"></span><span class="shot "><img src="assets/tcn_d.jpg" alt="D: the hand puts the cylinder back"></span></div>
-      <p class="mid">I showed it once. Each stage has its own small network, so the reach can change while the way I moved stays.</p>
+      <p class="mid"><span class="s">I showed it once.</span><span class="s">Each stage has its own small network, so the reach can change while the way I moved stays.</span></p>
       <div class="after">
         <figure><span class="shot whole"><img src="assets/tcn_tiers.jpg" alt="Drawing of the shelf: one demonstration slot, other slots on the same shelf and two higher shelves"></span><figcaption><b>Taught at one slot,</b> tested at 17 new ones</figcaption></figure>
         <figure><span class="shot "><img src="assets/tcn_206.jpg" alt="Robot pouring from the second shelf" style="object-position:70% 0"><video data-src="assets/tcn_206.mp4" style="object-position:70% 0" muted loop playsinline></video></span><figcaption><b>Second shelf</b> (4x)</figcaption></figure>
@@ -526,9 +530,9 @@ dialog[open] .trace{stroke-dasharray:1 2;animation:trace 2.2s .4s ease-in-out bo
       </div>
     </div>
     <div class="facts">
-      <div><h3>Why it matters</h3><p>When the target moves, the reach should change. The vertical lift that clears the shelf should not.</p></div>
-      <div><h3>Result at new shelf heights</h3><div class="bars"><div class="me"><span>TCN-DMP (mine)</span><em><i style="width:58.2%"></i><b>72.7</b></em></div><div class=""><span>MLP-DMP</span><em><i style="width:29.1%"></i><b>36.4</b></em></div><div class=""><span>CNN-DMP</span><em><i style="width:28.2%"></i><b>35.2</b></em></div><div class=""><span>RNN-DMP</span><em><i style="width:13.1%"></i><b>16.4</b></em></div><div class=""><span>RBF-DMP</span><em><i style="width:10.2%"></i><b>12.7</b></em></div></div><p class="note">Mean task score of 100. 11 unseen slots, three real-robot runs each.</p></div>
-      <div><h3>Output</h3><p>Master’s thesis. Co-first author, under review at Knowledge-Based Systems. <a href="https://baekyang.github.io/tcn-dmp/" target="_blank" rel="noopener">Project page</a></p></div>
+      <div><h3>Why it matters</h3><p><span class="s">When the target moves, the reach should change.</span><span class="s">The vertical lift that clears the shelf should not.</span></p></div>
+      <div><h3>Result at new shelf&nbsp;heights</h3><div class="bars"><div class="me"><span>TCN-DMP (mine)</span><em><i style="width:58.2%"></i><b>72.7</b></em></div><div class=""><span>MLP-DMP</span><em><i style="width:29.1%"></i><b>36.4</b></em></div><div class=""><span>CNN-DMP</span><em><i style="width:28.2%"></i><b>35.2</b></em></div><div class=""><span>RNN-DMP</span><em><i style="width:13.1%"></i><b>16.4</b></em></div><div class=""><span>RBF-DMP</span><em><i style="width:10.2%"></i><b>12.7</b></em></div></div><p class="note">Mean task score of 100. 11 unseen slots, three real-robot runs each.</p></div>
+      <div><h3>Output</h3><p><span class="s">Master’s thesis.</span><span class="s">Co-first&nbsp;author, under review at Knowledge-Based Systems. <a href="https://baekyang.github.io/tcn-dmp/" target="_blank" rel="noopener">Project page</a></span></p></div>
       <div class="thumbs"><button class="thumb" data-zoom="assets/tcn_pipe.jpg" data-title="See the full pipeline"><span class="shot whole"><img src="assets/tcn_pipe.jpg" alt="Pipeline of TCN-DMP"></span><span class="lab">See the full pipeline</span></button><button class="thumb" data-yt="LPciLKWUjDE" data-title="Watch the video"><span class="shot "><img src="assets/tcn_watch.jpg" alt="Robot arm pouring into a bowl"><span class="go" aria-hidden="true"></span></span><span class="lab">Watch the video</span></button></div>
     </div>
   </div>
@@ -540,18 +544,18 @@ dialog[open] .trace{stroke-dasharray:1 2;animation:trace 2.2s .4s ease-in-out bo
   <div class="title"><div><svg viewBox="0 0 27 23" aria-hidden="true"><path d="M2 2h14l9 9.5L16 21H2z" fill="none" stroke="#1f1f1f" stroke-width="2.6" stroke-linejoin="round"/></svg><h2 id="t-lunar">Moon: each deposit changes what can be built next</h2></div><button class="close">Back to overview</button></div>
   <div class="body hub">
     <div class="orbit">
-      <figure class="core"><span class="shot"><img src="assets/lunar_moon.jpg" alt="Three towers on rovers hold a print head by cables and fill a crater on lunar ground"><video id="moon" data-src="assets/lunar_moon.mp4" muted loop playsinline></video></span><figcaption>Illustration of the full system. The nozzle follows a real path from my trained policy: 112 steps, in simulation.</figcaption></figure>
-      <section class="spoke s-robot" data-to="robot"><h3>The robot we built</h3><div class="tiles" style="--cols:1.15fr 1.12fr .76fr"><figure><span class="shot whole"><img src="assets/lunar_design.jpg" alt="Rendering of three towers printing a tall wall"><video data-src="assets/lunar_design.mp4" muted loop playsinline></video></span><figcaption>Design</figcaption></figure><figure><span class="shot whole"><img src="assets/lunar_robot.jpg" alt="The real three-tower cable robot"></span><figcaption>Real robot</figcaption></figure><figure><span class="shot "><img src="assets/clay.jpg" alt="Clay extruder printing a cylinder" style="object-position:48% 80%"></span><figcaption>Clay print</figcaption></figure></div><p>Three towers on wheels hold the print head by cables. 1.2&nbsp;mm RMS error on 15 toolpaths.</p></section>
-      <section class="spoke s-ground" data-to="ground"><h3>It plans on lunar terrain</h3><div class="tiles" style="--cols:1fr 1fr 1fr"><figure><span class="shot whole"><img src="assets/lunar_crater.jpg" alt="Surface model of a lunar crater"></span><figcaption>Crater model</figcaption></figure><figure><span class="shot whole"><img src="assets/lunar_voxel.jpg" alt="The crater turned into a voxel map"></span><figcaption>3D map</figcaption></figure><figure><span class="shot whole"><img src="assets/lunar_fill.jpg" alt="The low spots filled layer by layer"></span><figcaption>Filled</figcaption></figure></div><p>The real Linné crater, scaled down. The agent fills the low spots into a flat base.</p></section>
-      <section class="spoke s-capsule" data-to="capsule"><h3>My capsule print head</h3><div class="tiles" style="--cols:1.25fr 1.15fr .55fr"><figure><span class="cut"><img src="assets/lunar_capsule.jpg" alt="Cutaway of the capsule print head"><span style="top:21%">Material</span><span style="top:43%">Piston</span><span style="top:65%"><b>Capsule</b></span><span style="top:87%">Heated nozzle</span></span><figcaption>Inside</figcaption></figure><figure><span class="shot "><img src="assets/lunar_capsule_hand.jpg" alt="A material capsule goes into the print head"></span><figcaption>Capsule prototype</figcaption></figure><figure><span class="shot whole"><img src="assets/lunar_patent.jpg" alt="Line drawing of the extruder"></span><figcaption>Extruder</figcaption></figure></div><p>Printing material comes in capsules. Patent applications in Korea and the U.S.</p></section>
-      <section class="spoke s-agent" data-to="agent"><h3>The nozzle is the agent</h3><div class="tiles" style="--cols:1.12fr 1fr"><figure><span class="shot "><img src="assets/lunar_nozzle.jpg" alt="Rendering of the nozzle laying down a ring of material"><video data-src="assets/lunar_nozzle.mp4" muted loop playsinline></video></span><figcaption>It prints one step</figcaption></figure><figure><span class="shot whole"><img src="assets/lunar_path.jpg" alt="The path of the trained policy growing step by step"><video data-src="assets/lunar_path.mp4" muted loop playsinline></video></span><figcaption>It plans the next</figcaption></figure></div><p>It sees the 3D map and its own position, then picks one of 26 moves. Curiosity makes it explore.</p></section>
+      <figure class="core"><span class="shot"><img src="assets/lunar_moon.jpg" alt="Three towers on rovers hold a print head by cables and fill a crater on lunar ground"><video id="moon" data-src="assets/lunar_moon.mp4" muted loop playsinline></video></span><figcaption><span class="s">Illustration of the full system.</span><span class="s">The nozzle follows my trained policy: 112&nbsp;steps in&nbsp;simulation.</span></figcaption></figure>
+      <section class="spoke s-robot" data-to="robot"><h3>The robot we built</h3><div class="tiles" style="--cols:1.15fr 1.12fr .76fr"><figure><span class="shot whole"><img src="assets/lunar_design.jpg" alt="Rendering of three towers printing a tall wall"><video data-src="assets/lunar_design.mp4" muted loop playsinline></video></span><figcaption>Design</figcaption></figure><figure><span class="shot whole"><img src="assets/lunar_robot.jpg" alt="The real three-tower cable robot"></span><figcaption>Real robot</figcaption></figure><figure><span class="shot "><img src="assets/clay.jpg" alt="Clay extruder printing a cylinder" style="object-position:48% 80%"></span><figcaption>Clay print</figcaption></figure></div><p><span class="s">Three towers on wheels hold the print head by cables.</span><span class="s">1.2&nbsp;mm RMS error on 15&nbsp;toolpaths.</span></p></section>
+      <section class="spoke s-ground" data-to="ground"><h3>It plans on lunar terrain</h3><div class="tiles" style="--cols:1fr 1fr 1fr"><figure><span class="shot whole"><img src="assets/lunar_crater.jpg" alt="Surface model of a lunar crater"></span><figcaption>Crater model</figcaption></figure><figure><span class="shot whole"><img src="assets/lunar_voxel.jpg" alt="The crater turned into a voxel map"></span><figcaption>3D map</figcaption></figure><figure><span class="shot whole"><img src="assets/lunar_fill.jpg" alt="The low spots filled layer by layer"></span><figcaption>Filled</figcaption></figure></div><p><span class="s">The real Linné crater, scaled down.</span><span class="s">The agent fills the low spots into a flat base.</span></p></section>
+      <section class="spoke s-capsule" data-to="capsule"><h3>My capsule print head</h3><div class="tiles" style="--cols:1.25fr 1.15fr .55fr"><figure><span class="cut"><img src="assets/lunar_capsule.jpg" alt="Cutaway of the capsule print head"><span style="top:21%">Material</span><span style="top:43%">Piston</span><span style="top:65%"><b>Capsule</b></span><span style="top:87%">Heated nozzle</span></span><figcaption>Inside</figcaption></figure><figure><span class="shot "><img src="assets/lunar_capsule_hand.jpg" alt="A material capsule goes into the print head"></span><figcaption>Capsule prototype</figcaption></figure><figure><span class="shot whole"><img src="assets/lunar_patent.jpg" alt="Line drawing of the extruder"></span><figcaption>Extruder</figcaption></figure></div><p><span class="s">Printing material comes in capsules.</span><span class="s">Patent applications in Korea and the&nbsp;U.S.</span></p></section>
+      <section class="spoke s-agent" data-to="agent"><h3>The nozzle is the agent</h3><div class="tiles" style="--cols:1.12fr 1fr"><figure><span class="shot "><img src="assets/lunar_nozzle.jpg" alt="Rendering of the nozzle laying down a ring of material"><video data-src="assets/lunar_nozzle.mp4" muted loop playsinline></video></span><figcaption>It prints one step</figcaption></figure><figure><span class="shot whole"><img src="assets/lunar_path.jpg" alt="The path of the trained policy growing step by step"><video data-src="assets/lunar_path.mp4" muted loop playsinline></video></span><figcaption>It plans the next</figcaption></figure></div><p><span class="s">It sees the 3D map and its own position, then picks one of 26&nbsp;moves.</span><span class="s">Curiosity makes it explore.</span></p></section>
       <svg class="rays" aria-hidden="true"></svg>
     </div>
     <div class="facts row">
-      <div><h3>Why it matters</h3><p>Heavy gantry printers are hard to launch and need level ground. Craters are uneven, and every layer changes them again.</p></div>
-      <div><h3>What I did</h3><p>First author of the planner, trained with reinforcement learning. I co-built the robot and designed the capsule print head.</p></div>
-      <div><h3>Result</h3><div class="big"><small>2.4% to</small> 85.6%</div><p>of target filled on 10,000 unseen maps, in simulation</p></div>
-      <div><h3>Output</h3><p>Three ASCE Earth &amp; Space 2026 papers. Three patent applications.</p><div class="links"><a href="https://baekyang.github.io/lunar-tensegrity/" target="_blank" rel="noopener">Project page</a><a href="https://youtu.be/adfsO8uTSsw" target="_blank" rel="noopener">Watch the video</a></div></div>
+      <div><h3>Why it matters</h3><p><span class="s">Heavy gantry printers are hard to launch and need level ground.</span><span class="s">Craters are uneven, and every layer changes them again.</span></p></div>
+      <div><h3>What I did</h3><p><span class="s">First&nbsp;author of the planner, trained with reinforcement learning.</span><span class="s">I co-built the robot and designed the capsule print head.</span></p></div>
+      <div><h3>Result</h3><div class="big"><small>2.4% to</small> 85.6%</div><p>of target filled on 10,000&nbsp;unseen&nbsp;maps, in&nbsp;simulation</p></div>
+      <div><h3>Output</h3><p><span class="s">Three ASCE Earth &amp; Space 2026 papers.</span><span class="s">Three patent applications.</span></p><div class="links"><a href="https://baekyang.github.io/lunar-tensegrity/" target="_blank" rel="noopener">Project page</a><a href="https://youtu.be/adfsO8uTSsw" target="_blank" rel="noopener">Watch the video</a></div></div>
     </div>
   </div>
   <div class="goal"><span><b>Next question:</b>on real clay, the layers sagged. How can the robot check what it really built?</span></div>
@@ -572,7 +576,7 @@ dialog[open] .trace{stroke-dasharray:1 2;animation:trace 2.2s .4s ease-in-out bo
     </div>
     <div class="under">
       <div class="zoomp"><h3>Inside Policy 1</h3><div class="mini"><span>Paper from above</span><i></i><span>Shape list: type, place, size</span><i></i><span>SmolVLA, fine-tuned</span><i></i><span>Next stroke, and when to stop</span></div>
-        <p><b>So far:</b> asked for a smaller triangle inside a square, it found the right place, but the shape came out wrong. I ran data, training, and deployment. First-author paper in preparation.</p></div>
+        <p><span class="s"><b>So far:</b> asked for a smaller triangle inside a square, it found the right place, but the shape came out wrong.</span><span class="s">I ran data, training, and deployment.</span><span class="s">First-author paper in preparation.</span></p></div>
       <div class="thumbs"><button class="thumb" data-zoom="assets/draw_pipe.jpg" data-title="See the policy pipeline"><span class="shot whole"><img src="assets/draw_pipe.jpg" alt="Pipeline of the DrawVLA policy: demonstration, geometry-augmented policy, rollout"></span><span class="lab">See the policy pipeline</span></button><button class="thumb" data-yt="wzctfZAX7mo" data-title="Watch the video"><span class="shot "><img src="assets/draw_side.jpg" alt="Robot arm drawing with a red pen"><span class="go" aria-hidden="true"></span></span><span class="lab">Watch the video</span></button></div>
     </div>
   </div>
@@ -585,21 +589,21 @@ dialog[open] .trace{stroke-dasharray:1 2;animation:trace 2.2s .4s ease-in-out bo
   <div class="body">
     <div class="media rows b3">
       <div class="three3 arrows">
-        <figure><span class="shot whole line"><img src="assets/patent_cafe.jpg" alt="Patent drawing of a robot café station"></span><figcaption><b>1. Patent drawing.</b> Coffee blending station</figcaption></figure>
-        <figure><span class="shot "><img src="assets/shelf_raw.jpg" alt="Prototype shelf with many coffee bean containers and a robot arm" style="object-position:50% 55%" ></span><figcaption><b>2. Prototype.</b> One arm, a wall of beans</figcaption></figure>
-        <figure><span class="shot "><img src="assets/cafe_room.jpg" alt="Robotic café interior with several robot arms"><video data-src="assets/cafe_room.mp4" muted loop playsinline></video></span><figcaption><b>3. Running café.</b> Pohang, Korea</figcaption></figure>
+        <figure><span class="shot whole line"><img src="assets/patent_cafe.jpg" alt="Patent drawing of a robot café station"></span><figcaption><span class="s"><b>1. Patent drawing.</b></span><span class="s">Coffee blending station</span></figcaption></figure>
+        <figure><span class="shot "><img src="assets/shelf_raw.jpg" alt="Prototype shelf with many coffee bean containers and a robot arm" style="object-position:50% 55%" ></span><figcaption><span class="s"><b>2. Prototype.</b></span><span class="s">One&nbsp;arm, a wall of beans</span></figcaption></figure>
+        <figure><span class="shot "><img src="assets/cafe_room.jpg" alt="Robotic café interior with several robot arms"><video data-src="assets/cafe_room.mp4" muted loop playsinline></video></span><figcaption><b>3. Running café.</b> Pohang,&nbsp;Korea</figcaption></figure>
       </div>
       <div class="three3">
-        <figure><span class="shot whole line"><img src="assets/patent_curve.jpg" alt="Patent drawing of a curved shelf around a robot arm"></span><figcaption><b>Another layout.</b> The shelf curves around the arm</figcaption></figure>
+        <figure><span class="shot whole line"><img src="assets/patent_curve.jpg" alt="Patent drawing of a curved shelf around a robot arm"></span><figcaption><span class="s"><b>Another layout.</b></span><span class="s">The shelf curves around the arm</span></figcaption></figure>
         <figure><span class="shot whole line"><img src="assets/patent_reach.jpg" alt="Patent drawing of the gripper and container"></span><figcaption><b>Gripper and container,</b> designed together</figcaption></figure>
-        <figure><span class="shot whole"><img src="assets/build_testbed.jpg" alt="Shelf testbed with labels: three tiers, robot arm, custom gripper, bowl, weight sensor"></span><figcaption><b>Thesis testbed.</b> Shelf, gripper, and scale</figcaption></figure>
+        <figure><span class="shot whole"><img src="assets/build_testbed.jpg" alt="Shelf testbed with labels: three tiers, robot arm, custom gripper, bowl, weight sensor"></span><figcaption><span class="s"><b>Thesis testbed.</b></span><span class="s">Shelf, gripper, and scale</span></figcaption></figure>
       </div>
     </div>
     <div class="facts">
-      <div><h3>Why it matters</h3><p>I asked school cooks why frying was not automated. The answer was space. A normal robot cell does not fit a crowded kitchen, so we built a compact, stacked frying system.</p></div>
-      <div><h3>What I built</h3><p>Robot stations for coffee blending, drip brewing, frying, cake printing, and baking. The shelf testbed for my thesis. A clay extruder for lunar printing.</p></div>
-      <div><h3>Result</h3><div class="big">3 <small>registered Korean patents</small></div><p>Eight more patent applications, one in the U.S. The café operates in Pohang, Korea.</p></div>
-      <div><h3>Tools</h3><p>CNC, laser cutting, 3D printing, Rhino. ROS, MuJoCo, Isaac Sim, PyTorch. Arms from myCobot to Franka Panda.</p></div>
+      <div><h3>Why it matters</h3><p><span class="s">I asked school cooks why frying was not automated.</span><span class="s">The answer was space.</span><span class="s">A normal robot cell does not fit a crowded kitchen, so we built a compact, stacked frying system.</span></p></div>
+      <div><h3>What I built</h3><p><span class="s">Robot stations for coffee blending, drip brewing, frying, cake printing, and baking.</span><span class="s">The shelf testbed for my thesis.</span><span class="s">A clay extruder for lunar printing.</span></p></div>
+      <div><h3>Result</h3><div class="big">3 <small>registered Korean patents</small></div><p><span class="s">Eight more patent applications, one in the&nbsp;U.S.</span><span class="s">The café operates in Pohang,&nbsp;Korea.</span></p></div>
+      <div><h3>Tools</h3><p><span class="s">CNC, laser cutting, 3D printing, Rhino.</span><span class="s">ROS, MuJoCo, Isaac&nbsp;Sim, PyTorch.</span><span class="s">Arms from myCobot to Franka&nbsp;Panda.</span></p></div>
     </div>
   </div>
   <div class="goal"><span><b>What I learned:</b>workers see limits that an engineer at a desk cannot.</span></div>
@@ -613,7 +617,7 @@ dialog[open] .trace{stroke-dasharray:1 2;animation:trace 2.2s .4s ease-in-out bo
       <span class="shot fill"><svg class="ill" viewBox="0 6 400 232" role="img" aria-label="Illustration. Two printed walls. The first keeps the old plan on top of sagged layers and tips over. The second looks at the sagged layers and corrects the next ones">
 <line class="gnd" x1="10" y1="190" x2="390" y2="190"/><path class="planl" d="M50 190V46H150V190"/><path class="lay" style="--d:0.0s" d="M44 188q0 -13 10 -14q46.0 5 92 0q10 1 10 14z"/><path class="lay" style="--d:0.5s" d="M40 171q0 -13 10 -14q49.0 6 98 0q10 1 10 14z"/><path class="lay" style="--d:1.0s" d="M46 155q0 -13 10 -14q47.0 7 94 0q10 1 10 14z"/><rect class="lay bad" style="--d:1.7s" x="52" y="127" width="98" height="13" rx="5" transform="rotate(0 101 134)"/><rect class="lay bad" style="--d:2.2s" x="72" y="109" width="98" height="13" rx="5" transform="rotate(8 121 116)"/><rect class="lay bad" style="--d:2.7s" x="114" y="104" width="98" height="13" rx="5" transform="rotate(25 163 111)"/><path class="planl" d="M250 190V46H350V190"/><path class="lay" style="--d:0.0s" d="M244 188q0 -13 10 -14q46.0 5 92 0q10 1 10 14z"/><path class="lay" style="--d:0.5s" d="M240 171q0 -13 10 -14q49.0 6 98 0q10 1 10 14z"/><path class="lay" style="--d:1.0s" d="M246 155q0 -13 10 -14q47.0 7 94 0q10 1 10 14z"/><rect class="lay good" style="--d:1.7s" x="248" y="126" width="106" height="14" rx="5"/><rect class="lay good" style="--d:2.05s" x="250" y="111" width="102" height="14" rx="5"/><rect class="lay good" style="--d:2.4s" x="251" y="96" width="99" height="14" rx="5"/><rect class="lay good" style="--d:2.75s" x="251" y="81" width="99" height="14" rx="5"/><rect class="lay good" style="--d:3.0999999999999996s" x="251" y="66" width="99" height="14" rx="5"/><rect class="lay good" style="--d:3.45s" x="251" y="51" width="99" height="14" rx="5"/><text x="100" y="212">Keeps the old plan</text><text x="300" y="212"><tspan>Looks, then corrects</tspan></text><text class="sm" x="100" y="229">stacks on layers that sagged</text><text class="sm" x="300" y="229">builds on what is really there</text></svg><span class="tag">illustration</span></span>
       <h3>1. When each action changes the world</h3>
-      <p>My lunar planner saw only what the simulator predicted. On clay, the layers sagged. I want the robot to check what it really made, then choose the next step.</p>
+      <p><span class="s">My lunar planner saw only what the simulator predicted.</span><span class="s">On clay, the layers sagged.</span><span class="s">I want the robot to check what it really made, then choose the next step.</span></p>
       <p class="where">Where: decommissioning, construction, lunar sites</p>
     </section>
     <section>
@@ -622,7 +626,7 @@ dialog[open] .trace{stroke-dasharray:1 2;animation:trace 2.2s .4s ease-in-out bo
 <g transform="translate(35 132)"><path class="axis" d="M0 0V66H130"/><path class="limit" d="M0 26H130"/><path class="trace good" pathLength="1" d="M0 64H42C54 64 56 44 68 44S86 62 98 62H130"/></g><g transform="translate(235 132)"><path class="axis" d="M0 0V66H130"/><path class="limit" d="M0 26H130"/><path class="trace bad" pathLength="1" d="M0 64H48L58 4L70 52L78 40L88 62H130"/></g>
 <text class="sm" x="200" y="156">different</text><text class="sm" x="200" y="170">force</text><text x="100" y="222">Released gently</text><text x="300" y="222">Pushed too hard</text></svg><span class="tag">illustration</span></span>
       <h3>2. When the camera cannot see what matters</h3>
-      <p>“Release gently” is about force, and my demonstrations never measured it. I want to add force and touch, so the robot knows when to ease off, try again, or ask.</p>
+      <p><span class="s">“Release gently” is about force, and my demonstrations never measured it.</span><span class="s">I want to add force and touch, so the robot knows when to ease off, try again, or ask.</span></p>
       <p class="where">Where: assistive and surgical work, and fragile debris</p>
     </section>
   </div>
@@ -639,7 +643,7 @@ dialog[open] .trace{stroke-dasharray:1 2;animation:trace 2.2s .4s ease-in-out bo
   }
   /* Lunar view: lines run from the robot to the four cards. Two of them follow the
      moving print head. TRACK holds capsule and nozzle positions, one row per 2 frames. */
-  var TRACK=[[424,529,428,653],[424,510,427,635],[437,507,439,633],[455,520,457,644],[455,503,457,629],[475,506,476,631],[485,507,486,632],[485,496,486,622],[511,505,511,629],[516,493,515,618],[512,488,511,613],[478,492,479,615],[477,473,478,598],[486,471,486,596],[507,485,507,608],[507,466,507,591],[487,462,487,586],[469,464,470,588],[469,450,470,575],[491,457,492,580],[499,451,499,575],[497,443,497,567],[464,446,465,568],[461,428,463,552],[454,425,456,549],[425,431,428,553],[424,413,428,536],[436,410,439,533],[454,423,456,545],[453,406,455,530],[472,410,473,533],[482,412,483,534],[482,400,483,524],[507,410,507,531],[511,398,511,521],[507,393,507,516],[475,398,476,519],[475,380,476,502],[474,370,476,493],[475,361,476,485],[500,371,500,494],[503,357,503,481],[503,350,503,475],[503,336,503,462],[525,343,524,467],[531,338,530,463],[532,331,531,456],[539,366,538,491],[518,342,517,468],[503,336,503,462],[503,336,503,462],[503,336,503,462],[506,344,506,470],[509,375,508,499],[476,361,477,486],[474,361,475,485],[474,353,475,478],[474,342,475,468],[456,379,458,504],[436,382,439,507],[417,388,421,511],[417,373,420,497],[416,353,420,479],[410,361,413,488],[395,400,399,525],[421,410,425,534],[413,431,416,555],[402,455,407,578],[402,440,406,565],[425,447,428,570],[432,442,435,565],[432,433,435,557],[431,415,434,541],[418,438,422,563],[409,457,413,582],[408,444,412,570],[408,424,412,552],[420,422,424,550],[437,439,440,566],[417,484,421,609],[416,467,420,594],[423,465,427,592],[447,480,449,605],[427,505,431,631],[424,510,427,635],[424,506,427,632],[423,490,427,618],[445,486,448,613],[463,482,465,609],[486,477,486,604],[513,471,512,598],[516,453,515,581],[520,450,519,579],[546,444,544,573],[516,443,516,571],[507,436,507,563],[505,427,505,555],[471,430,473,556],[469,412,470,539],[464,417,466,545],[446,460,449,587],[446,441,448,569],[437,453,439,582],[423,488,427,616],[423,471,426,600],[443,466,446,596],[462,462,463,591],[485,457,486,586],[511,452,511,581],[497,445,497,573],[477,450,478,577],[477,434,478,563],[498,430,498,558],[516,426,515,554],[536,421,535,549],[502,423,502,549],[499,407,499,535],[493,403,493,531],[461,409,463,534],[461,390,462,517],[447,384,450,511],[424,392,427,517],[423,374,427,501],[410,397,414,523],[401,415,405,541],[401,402,405,530],[425,397,428,524],[421,407,425,535],[408,424,412,552],[408,424,412,552],[428,420,431,548],[446,416,448,544],[469,412,470,539],[494,406,494,534],[513,403,512,530],[524,398,523,525],[491,403,491,528],[490,384,491,511],[499,382,499,509],[519,377,518,504],[486,380,487,505],[482,364,483,491],[486,362,487,488],[511,357,511,483],[533,352,532,478],[533,360,532,486],[521,377,520,504],[547,389,545,514],[549,372,547,498],[551,376,548,502],[558,393,555,520],[565,411,562,539],[571,424,568,552],[577,438,573,566],[576,456,573,583],[577,438,573,566],[577,438,573,566],[577,438,573,566],[577,438,573,566],[577,438,573,566]], FIXED={robot:[.222,.44],ground:[.20,.80]};
+  var TRACK=[[424,525,428,650],[424,515,428,640],[428,509,431,634],[439,511,442,637],[451,517,453,641],[455,508,457,633],[459,502,461,627],[470,505,471,630],[481,510,482,635],[485,501,486,626],[489,495,490,621],[500,498,500,623],[511,503,511,628],[515,495,514,619],[510,487,510,612],[496,486,496,611],[482,488,483,612],[478,478,479,603],[481,472,482,597],[492,475,492,599],[503,480,503,604],[506,471,506,596],[502,464,502,589],[488,463,488,587],[474,465,475,589],[470,455,471,579],[473,449,474,574],[484,452,484,576],[495,458,495,581],[498,449,498,573],[493,441,494,566],[480,441,481,565],[466,443,468,566],[461,433,463,556],[456,426,458,549],[443,425,445,548],[430,427,433,550],[425,418,428,541],[428,411,431,535],[439,414,442,537],[450,420,452,542],[454,411,456,534],[457,405,459,529],[468,408,469,531],[479,414,479,536],[482,405,483,528],[486,399,487,523],[497,402,497,525],[507,408,507,530],[510,399,510,522],[506,392,506,515],[493,392,493,514],[480,394,480,516],[475,385,476,507],[475,377,476,499],[475,366,476,489],[478,360,479,484],[489,363,489,487],[499,369,499,491],[503,360,503,484],[503,352,503,476],[503,341,503,466],[507,335,507,461],[517,338,517,463],[528,344,526,468],[531,336,530,461],[533,333,531,458],[535,345,534,471],[534,359,532,484],[521,348,520,473],[508,338,508,463],[503,335,503,461],[503,335,503,461],[503,335,503,461],[504,338,504,464],[507,351,506,477],[505,367,505,492],[493,367,493,491],[479,362,480,486],[475,360,476,484],[474,357,475,482],[474,347,475,472],[471,345,473,471],[463,360,465,486],[451,379,453,504],[435,385,438,509],[422,387,425,511],[417,378,421,502],[417,369,420,494],[416,359,420,484],[413,357,417,483],[405,372,410,498],[401,392,406,517],[409,402,413,526],[417,414,421,538],[413,431,417,555],[405,449,410,572],[403,445,407,569],[406,439,410,564],[417,442,421,566],[428,448,431,571],[431,439,434,563],[432,431,435,555],[431,421,434,546],[428,419,431,545],[420,434,424,560],[412,453,416,578],[409,448,413,574],[408,441,412,567],[408,429,412,557],[412,423,416,551],[423,427,426,554],[431,439,434,566],[427,457,430,583],[419,476,423,601],[417,471,420,598],[420,466,424,593],[431,469,434,595],[439,481,442,606],[435,493,438,619],[427,505,430,630],[424,508,428,634],[424,506,427,632],[424,495,427,622],[428,489,431,616],[439,486,442,613],[454,483,456,610],[470,479,471,607],[485,476,486,603],[500,473,500,600],[512,468,511,595],[516,456,515,584],[520,449,519,578],[531,446,529,575],[537,442,535,571],[526,441,525,569],[512,443,512,570],[507,433,507,561],[502,425,502,553],[488,425,488,552],[474,427,475,554],[469,417,470,545],[465,415,467,543],[457,431,459,559],[449,450,452,577],[446,446,449,574],[443,444,445,573],[435,461,438,589],[426,480,430,608],[424,475,427,604],[427,469,430,598],[439,466,442,596],[454,463,456,592],[470,460,471,589],[485,456,486,585],[500,453,500,582],[506,449,506,578],[496,448,496,576],[482,450,483,577],[478,439,479,567],[481,433,482,561],[492,430,493,558],[507,427,507,555],[521,424,520,552],[528,420,527,548],[517,419,517,546],[504,421,504,547],[499,411,499,538],[493,403,494,531],[479,403,480,530],[466,405,467,531],[461,395,462,522],[455,387,457,514],[442,387,444,514],[429,390,432,515],[424,380,427,506],[420,378,424,505],[412,393,416,520],[404,411,408,538],[401,407,406,534],[405,401,409,528],[415,398,419,526],[423,400,427,527],[419,409,423,537],[411,419,415,548],[408,423,412,551],[412,423,416,551],[423,420,427,548],[438,417,441,545],[453,414,455,542],[468,411,470,539],[484,408,484,535],[499,405,499,532],[513,401,512,529],[519,397,518,525],[509,397,508,523],[495,399,496,525],[491,389,491,515],[494,382,494,509],[505,380,504,506],[510,376,510,503],[500,375,500,501],[487,378,488,503],[483,368,484,494],[486,361,487,487],[497,359,497,485],[511,356,511,482],[525,353,524,479],[533,354,532,480],[530,363,529,490],[526,373,525,499],[534,379,533,506],[545,386,543,511],[549,377,546,503],[550,374,548,501],[553,382,551,509],[558,392,555,519],[563,403,560,531],[567,414,564,542],[572,425,569,553],[575,434,572,562],[576,443,573,571],[576,451,573,578],[577,443,573,571],[577,437,573,566],[577,437,573,566],[577,437,573,566],[577,437,573,566],[577,437,573,566],[577,437,573,566],[577,437,573,566],[577,437,573,566],[577,437,573,566],[577,437,573,566],[577,437,573,566],[577,437,573,566],[577,437,573,566],[577,437,573,566],[577,437,573,566],[577,437,573,566],[577,437,573,566],[577,437,573,566],[577,437,573,566],[577,437,573,566],[577,437,573,566]], FIXED={robot:[.222,.44],ground:[.20,.80]};
   var orbit=document.querySelector('.orbit'), rays=orbit.querySelector('.rays'), moon=document.getElementById('moon'), t0=0, lines=[];
   var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
   orbit.querySelectorAll('.spoke').forEach(function(el,i){
@@ -696,9 +700,9 @@ dialog[open] .trace{stroke-dasharray:1 2;animation:trace 2.2s .4s ease-in-out bo
   document.querySelectorAll('.say-b').forEach(function(b){b.addEventListener('click',function(){setCard(b)})});
 
   /* Drawing system: the same plan draws a different cat each time. Illustration. */
-  var CATS=[{x:120,y:104,rx:50,ry:43,e:34,t:'Illustration. The next part follows the ink on the paper.'},
-            {x:120,y:102,rx:38,ry:53,e:44,t:'Illustration. Same plan, a different cat.'},
-            {x:141,y:106,rx:44,ry:42,e:30,was:1,t:'Illustration. The head landed off center, so the ears follow the real head.'}];
+  var CATS=[{x:120,y:104,rx:50,ry:43,e:34,t:'Illustration.\nThe next part follows the ink.'},
+            {x:120,y:102,rx:38,ry:53,e:44,t:'Illustration.\nSame plan, a different cat.'},
+            {x:141,y:106,rx:44,ry:42,e:30,was:1,t:'Illustration.\nThe head landed off center, so the ears follow the real head.'}];
   var PARTS=[['head','a round shape','anywhere on the paper','nothing yet'],['earL','a pointed shape','on top, to the left','the head on the paper'],['earR','a pointed shape','on top, to the right','the head on the paper'],['eyes','two small dots','inside','the head on the paper'],['nose','a small triangle','below','the eyes on the paper'],['whisk','thin lines','on both sides','the nose on the paper']];
   function shapes(c){
     var x=c.x,y=c.y,a=c.rx,b=c.ry,e=c.e,L=function(s){var x1=x+s*a*.86,y1=y-b*.5,x2=x+s*a*.24,y2=y-b*.97;return 'M'+x1+' '+y1+'L'+(x+s*a*.8)+' '+(y-b*.72-e)+'L'+x2+' '+y2};
