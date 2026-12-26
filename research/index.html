@@ -150,6 +150,138 @@ dialog h2{font-size:2.95rem;letter-spacing:-.02em;line-height:1.1}
 .facts.row .big{font-size:2.9rem}.facts.row .big small{font-size:1.6rem}
 .facts.row .links{margin-top:.5rem;font-size:1.28rem}
 
+/* detail views: buttons that open a video or a pipeline over the page */
+.media h3,.orch h3{font-size:1.4rem;line-height:1.2;color:var(--c)}
+.media .fill{background:#f7f8fa}.fill svg{position:absolute;inset:0;width:100%;height:100%}
+.thumbs{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;height:13.4rem}
+.thumb{display:grid;grid-template-rows:1fr auto;gap:.35rem;height:100%}
+.thumb .shot{border:.1rem solid var(--rule);border-radius:.4rem;background:#fff}
+.thumb:hover .shot{border-color:var(--c)}
+.thumb .whole img{object-fit:contain;padding:.4rem}
+.thumb .lab{font-size:1.3rem;font-weight:700;color:var(--blue);text-decoration:underline;text-underline-offset:.15em}
+.go{position:absolute;left:50%;top:50%;width:4.6rem;height:4.6rem;margin:-2.3rem;border-radius:50%;background:#fff;border:.2rem solid var(--ink)}
+.go::after{content:"";position:absolute;left:1.65rem;top:1.15rem;border-left:1.7rem solid var(--ink);border-top:1rem solid transparent;border-bottom:1rem solid transparent}
+.theatre{position:fixed;left:0;right:0;top:2.9rem;bottom:0;z-index:9;background:#fff;display:grid;grid-template-rows:auto 1fr;gap:1rem;padding:1rem 2.4rem 1.6rem}
+.theatre .top{display:flex;justify-content:space-between;align-items:center;font-size:1.65rem;font-weight:700}
+.theatre .stage{position:relative;display:grid;place-items:center}
+.theatre img{object-fit:contain;position:absolute;inset:0}
+.theatre iframe{border:0;height:100%;aspect-ratio:16/9;max-width:100%}
+
+/* threat */
+.posegraph text{font-size:13px;font-weight:700;text-anchor:middle;fill:var(--ink)}
+.bodyg line{stroke:#c99700;stroke-width:3}.bodyg circle{fill:#fff;stroke:#c99700;stroke-width:2.4}
+.gun polyline{fill:none;stroke:#c00000;stroke-width:4}.gun circle{fill:#fff;stroke:#c00000;stroke-width:2.6}
+.link line{stroke:var(--orange);stroke-width:2.2;stroke-dasharray:4 4;animation:run 1s linear infinite}
+@keyframes run{to{stroke-dashoffset:-8}}
+
+/* intent card */
+#d-card .facts{font-size:1.5rem;gap:1.1rem}#d-card .facts>div{flex:none}#d-card .facts .thumbs{height:12.6rem}
+.media .trim img,.media .trim video{height:122%}
+.media.cardv{grid-template-rows:1.42fr 1fr;gap:1.4rem}
+.try{display:grid;grid-template-columns:1fr .92fr 1.05fr;gap:1.4rem}
+.try .col{display:flex;flex-direction:column;gap:.7rem}
+.try h3{margin-bottom:.2rem}
+.say-b{border:.14rem solid var(--rule);border-radius:.5rem;padding:.75rem .9rem;font-size:1.3rem;line-height:1.3;background:#fff}
+.say-b:hover{border-color:var(--c)}
+.say-b[aria-pressed=true]{border-color:var(--c);background:var(--blue-bg);font-weight:700}
+.hint{font-size:1.15rem;color:var(--muted)}
+.icard{flex:1;display:grid;grid-template-rows:repeat(4,1fr);border:.16rem solid var(--c);border-radius:.6rem;overflow:hidden}
+.icard div{display:grid;grid-template-columns:8.4rem 1fr;align-items:center;padding:0 1rem;border-top:.1rem solid var(--rule)}
+.icard div:first-child{border-top:0}
+.icard dt{font-size:1.2rem;color:var(--muted)}
+.icard dd{font-size:1.6rem;line-height:1.2;font-weight:700}
+.icard .go4{background:var(--blue-bg)}.icard .stop{background:var(--orange-bg);color:var(--orange)}
+.icard dd.pop{animation:pop .3s ease-out both}
+@keyframes pop{from{opacity:0;transform:translateX(-.8rem)}}
+.try .shot{flex:1;height:auto}
+.outcap{font-size:1.25rem;line-height:1.3;font-weight:700}
+.four,.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+
+/* TCN-DMP and hardware rows */
+.media.tcnv{grid-template-rows:auto auto 1fr;gap:1.1rem}
+.tcnv .stages .shot{aspect-ratio:491/276;height:auto}
+.after{display:grid;grid-template-columns:1.7fr 1fr 1fr;grid-template-rows:1fr 1.25fr;gap:.9rem 1.1rem}
+.after figure:nth-child(2),.after figure:nth-child(3){grid-row:1/3}
+.after figure:nth-child(2){grid-column:2}.after figure:nth-child(3){grid-column:3}.after figure:nth-child(4){grid-column:1;grid-row:2}
+.four figure,.three3 figure{grid-template-rows:1fr 3.3rem}
+.media.rows{gap:1.1rem}
+.media.b3{grid-template-rows:1fr 1fr}
+.mid{font-size:1.45rem;line-height:1.35;font-weight:700;background:var(--blue-bg);padding:.8rem 1.1rem}
+.bars{display:grid;gap:.42rem;margin:.3rem 0 .5rem}
+.bars div{display:grid;grid-template-columns:11.4rem 1fr;align-items:center;font-size:1.3rem;line-height:1.2}
+.bars em{display:flex;align-items:center;gap:.6rem;font-style:normal}
+.bars i{height:1.55rem;background:#b9bec8;border-radius:0 .25rem .25rem 0}
+.bars .me{font-weight:700}.bars .me i{background:var(--c)}
+.note{font-size:1.25rem;line-height:1.35}
+.three3{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2rem}
+.three3 .line{border:.1rem solid var(--rule)}.three3 .line img{padding:.6rem}
+.arrows figure{position:relative}
+.arrows figure+figure::before{content:"";position:absolute;left:-1.75rem;top:42%;border-left:1.2rem solid var(--ink);border-top:.85rem solid transparent;border-bottom:.85rem solid transparent}
+
+/* DrawVLA: the whole drawing system, with the working policy inside it */
+.body.orch{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;gap:1rem;padding:1.1rem 2.4rem 1.2rem}
+.key{display:flex;gap:2rem;font-size:1.25rem;color:var(--text)}
+.key span{display:flex;align-items:center;gap:.6rem}
+.key span::before{content:"";width:2.2rem;height:1.3rem;border-radius:.3rem;border:.2rem solid var(--c);background:var(--orange-bg)}
+.key .plan::before{border:.16rem dashed #8a8f99;background:#fff}
+.flow{position:relative;display:grid;grid-template-columns:14rem 26.5rem 18.5rem 27rem 1fr;gap:1.9rem;padding-bottom:3.2rem}
+.step{position:relative;display:flex;flex-direction:column;gap:.6rem;border:.2rem solid var(--c);border-radius:.7rem;padding:.8rem .9rem;background:#fff;transition:box-shadow .2s}
+.step.plan{border:.16rem dashed #8a8f99}
+.step.plan h3{color:var(--ink)}
+.step.hot{box-shadow:0 0 0 .32rem #f3c9ab}
+.step+.step::before{content:"";position:absolute;left:-1.62rem;top:calc(50% - .8rem);border-left:1.15rem solid var(--ink);border-top:.8rem solid transparent;border-bottom:.8rem solid transparent}
+.step p{font-size:1.2rem;line-height:1.33;color:var(--text)}
+.ask1{justify-content:center}
+.step .quote{font-size:2rem;line-height:1.2;font-weight:700;color:var(--ink)}
+.graph,.paper{flex:1;width:100%;min-height:0}
+.graph line{stroke:#a9aeb8;stroke-width:2}
+.graph text{text-anchor:middle;font-size:15px;fill:var(--ink);font-weight:700}
+.graph [data-e] text{font-weight:400;font-size:14px;fill:var(--text);paint-order:stroke;stroke:#fff;stroke-width:5px}
+.graph rect{fill:#fff;stroke:#6d727c;stroke-width:1.8}
+.graph .did rect{fill:var(--orange-bg);stroke:var(--c)}
+.graph .on rect{fill:var(--c);stroke:var(--c)}.graph [data-n].on text{fill:#fff}
+.graph .on line{stroke:var(--c);stroke-width:3}
+.goalc{flex:1;display:grid;grid-template-rows:repeat(3,auto);align-content:center;gap:1.3rem}
+.goalc dt{font-size:1.15rem;color:var(--muted)}
+.goalc dd{font-size:1.5rem;line-height:1.22;font-weight:700;min-height:2.44em}
+.skills{background:var(--orange-bg)}
+.pol{flex:1;display:flex;flex-direction:column;gap:.45rem;background:#fff;border:.14rem solid var(--c);border-radius:.5rem;padding:.6rem}
+.pol h4{margin:0;font-size:1.32rem;line-height:1.2}
+.pol .shot{flex:1;height:auto}
+.ghost{display:flex;gap:.5rem}
+.ghost span{flex:1;border:.14rem dashed #8a8f99;border-radius:.4rem;background:#fff;font-size:1.08rem;line-height:1.2;padding:.45rem .3rem;text-align:center;color:var(--text)}
+.paper rect{fill:#fff;stroke:var(--rule);stroke-width:2}
+.ink path{fill:none;stroke:#c8322b;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2;stroke-dashoffset:1;transition:stroke-dashoffset .75s ease-in-out}
+.ink path.dr{stroke-dashoffset:0}
+.ink .was{stroke:#8a8f99;stroke-width:1.8;stroke-dasharray:5 5;stroke-dashoffset:0;transition:none}
+.catcap{min-height:2.66em}
+.back{position:absolute;bottom:.5rem;left:52.6rem;right:10rem;height:2.1rem;border:.2rem solid var(--ink);border-top:0;border-radius:0 0 .7rem .7rem}
+.back::before{content:"";position:absolute;left:-.95rem;top:-.75rem;border-bottom:1.1rem solid var(--ink);border-left:.8rem solid transparent;border-right:.8rem solid transparent}
+.back span{position:absolute;left:50%;bottom:-.85rem;transform:translateX(-50%);background:#fff;padding:0 .8rem;font-size:1.25rem;font-weight:700;white-space:nowrap}
+.under{display:grid;grid-template-columns:1fr 40rem;gap:2.4rem}
+.under .thumbs{margin:0;height:12.4rem}
+.zoomp{display:flex;flex-direction:column;gap:.7rem}
+.mini{display:flex;align-items:center;gap:.6rem}
+.mini span{flex:1;border:.14rem solid var(--c);border-radius:.4rem;padding:.6rem .5rem;font-size:1.22rem;line-height:1.25;text-align:center;font-weight:700}
+.mini i{flex:none;border-left:.9rem solid var(--ink);border-top:.6rem solid transparent;border-bottom:.6rem solid transparent}
+.zoomp p{font-size:1.35rem;line-height:1.38;color:var(--text)}
+
+/* PhD illustrations */
+.ask section{grid-template-rows:30rem auto auto 1fr}
+.ask .fill{background:#f7f8fa}
+.ill text{font-size:12.5px;font-weight:700;text-anchor:middle;fill:var(--ink)}
+.ill .sm{font-size:10.5px;font-weight:400;fill:var(--text)}
+.gnd{stroke:var(--ink);stroke-width:2}
+.planl{fill:none;stroke:#8a8f99;stroke-width:1.6;stroke-dasharray:4 4}
+.lay{fill:#b98a5e;stroke:#8c6239;stroke-width:1}.lay.good{fill:#2f5597;stroke:#24437a}.lay.bad{fill:#b8500c;stroke:#8f3d07}
+dialog[open] .lay{animation:drop .45s ease-out both;animation-delay:var(--d)}
+@keyframes drop{from{opacity:0;transform:translateY(-22px)}}
+.metal{fill:#c9ced8;stroke:#7d838f;stroke-width:1.4}.block{fill:#c8322b}.foam{fill:#fff;stroke:#a9aeb8;stroke-width:1.4}
+.axis{fill:none;stroke:#6d727c;stroke-width:1.6}.limit{fill:none;stroke:#8a8f99;stroke-dasharray:4 4}
+.trace{fill:none;stroke-width:3.4;stroke-linejoin:round;stroke:#2f5597}.trace.bad{stroke:#b8500c}
+dialog[open] .trace{stroke-dasharray:1 2;animation:trace 2.2s .4s ease-in-out both}
+@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* phone or tall window: normal scrolling page */
@@ -180,6 +312,20 @@ dialog h2{font-size:2.95rem;letter-spacing:-.02em;line-height:1.1}
   .spoke .tiles .shot,.cut{height:12rem}
   .spoke h3{font-size:1.7rem}.spoke p{font-size:1.3rem}
   .facts.row{grid-template-columns:1fr;gap:1.2rem;font-size:1.4rem}
+  .thumbs{height:auto;margin-top:1.4rem}.thumb .shot{aspect-ratio:16/9;height:auto}
+  .try,.four,.stages,.three3,.flow,.under{display:grid;grid-template-columns:1fr;gap:1.4rem}
+  .four,.stages{grid-template-columns:1fr 1fr}.media.tcnv,.after{display:flex;flex-direction:column;gap:1.4rem}.after figure{display:block}.four figure,.three3 figure{display:block}
+  .icard div{min-height:3.6rem}
+  .try .shot{flex:none}
+  .arrows figure+figure::before,.step+.step::before,.back{display:none}
+  .body.orch{display:flex;flex-direction:column;gap:1.4rem;padding:1.4rem}
+  .flow{padding-bottom:0}.graph,.paper{flex:none;height:auto}
+  .step,.pol{display:block}.step>*+*,.pol>*+*{margin-top:.7rem}
+  .step.ghosted,.ghost{display:flex}
+  .key{flex-wrap:wrap}.pol .shot{aspect-ratio:16/9}
+  .mini{flex-direction:column;align-items:stretch}.mini i{align-self:center;transform:rotate(90deg)}
+  .ask .fill{aspect-ratio:400/236}
+  .theatre{padding:1rem}.theatre iframe{width:100%;height:auto}
   .ask section{display:block;margin-bottom:2rem}
   .ask h3{margin:1rem 0 .5rem}
 }
@@ -211,7 +357,7 @@ dialog h2{font-size:2.95rem;letter-spacing:-.02em;line-height:1.1}
 
   <main>
     <section class="why block b-why" aria-label="Why I do this">
-      <figure><img src="assets/reporter.jpg" alt="Jeong Eun Yang reporting live at night for MBC, in a helmet and yellow rain jacket"></figure>
+      <figure><span class="shot"><img src="assets/reporter.jpg" alt="Jeong Eun Yang reporting for MBC: at night in the rain, at a fire station, and in the studio"><video src="assets/reporter.mp4" muted loop autoplay playsinline></video></span></figure>
       <div class="txt">
         <h2>I reported on dangerous work. The danger stayed.</h2>
         <p>As a broadcast journalist, I covered cafeteria cooks with lung disease, exhausted COVID-19 medical staff, and fatal falls on construction sites.</p>
@@ -283,7 +429,7 @@ dialog h2{font-size:2.95rem;letter-spacing:-.02em;line-height:1.1}
             <span class="info">
               <h3>DrawVLA</h3>
               <span class="say">Draws one stroke, looks at the paper, then plans the next.</span>
-              <span class="cap" style="margin-top:auto">Real robot. Paper in preparation.</span>
+              <span class="cap" style="margin-top:auto">Real robot. First skill of a larger drawing system.</span>
             </span>
           </button>
         </div>
@@ -319,14 +465,16 @@ dialog h2{font-size:2.95rem;letter-spacing:-.02em;line-height:1.1}
   <div class="title"><div><svg viewBox="0 0 27 23" aria-hidden="true"><path d="M2 2h14l9 9.5L16 21H2z" fill="none" stroke="#1f1f1f" stroke-width="2.6" stroke-linejoin="round"/></svg><h2 id="t-threat">Defense: reading intent from posture</h2></div><button class="close">Back to overview</button></div>
   <div class="body">
     <div class="media two">
-      <figure><span class="shot"><img src="assets/threat_wide.jpg" alt="A person lifts a replica rifle and the label changes from standing to aiming" style="object-position:50% 100%"><video data-src="assets/threat_wide.mp4" style="object-position:50% 100%" muted loop playsinline></video></span><figcaption><b>Live result.</b> The label changes from standing to aiming.</figcaption></figure>
-      <figure><span class="shot whole grey"><img src="assets/threat_graph.jpg" alt="Body keypoints and firearm keypoints joined on one person"></span><figcaption><b>One graph.</b> Body keypoints (yellow) and firearm keypoints (red).</figcaption></figure>
-      <figure><span class="shot whole grey"><img src="assets/threat_stand.jpg" alt="A person holds a replica rifle down at the side"></span><figcaption>The gun is there, but it is held down: standing.</figcaption></figure>
-      <figure><span class="shot"><img src="assets/threat_robot.jpg" alt="A person points a replica rifle toward a camera on a robot arm" style="object-position:50% 40%"><video data-src="assets/threat_robot.mp4" style="object-position:50% 40%" muted loop playsinline></video></span><figcaption>Test with a robotic camera.</figcaption></figure>
+      <figure><span class="shot whole grey"><img src="assets/threat_graph.jpg" alt="Body points and gun points marked on one person"></span><figcaption><b>1. Body.</b> 17 points show the posture.</figcaption></figure>
+      <figure><span class="shot whole"><img src="assets/threat_gun.jpg" alt="Three points on a rifle: grip, upper grip near the trigger, and muzzle"></span><figcaption><b>2. Gun.</b> 3 points show how it is held and where it points.</figcaption></figure>
+      <figure><span class="shot fill"><svg class="posegraph" viewBox="0 0 330 206" role="img" aria-label="Body points and gun points joined in one graph. Two examples: gun held down, and gun raised to aim">
+<g transform="translate(-22 0)"><g class="p1"><g class="link"><line x1="80" y1="114" x2="78" y2="120"/><line x1="140" y1="114" x2="77" y2="134"/><line x1="92" y1="56" x2="78" y2="120"/><line x1="110" y1="30" x2="72" y2="176"/></g><g class="bodyg"><line x1="110" y1="30" x2="92" y2="56"/><line x1="110" y1="30" x2="128" y2="56"/><line x1="92" y1="56" x2="84" y2="86"/><line x1="84" y1="86" x2="80" y2="114"/><line x1="128" y1="56" x2="136" y2="86"/><line x1="136" y1="86" x2="140" y2="114"/><line x1="92" y1="56" x2="98" y2="112"/><line x1="128" y1="56" x2="122" y2="112"/><line x1="98" y1="112" x2="122" y2="112"/><line x1="98" y1="112" x2="96" y2="150"/><line x1="96" y1="150" x2="94" y2="188"/><line x1="122" y1="112" x2="124" y2="150"/><line x1="124" y1="150" x2="126" y2="188"/><circle cx="110" cy="30" r="3.6"/><circle cx="92" cy="56" r="3.6"/><circle cx="128" cy="56" r="3.6"/><circle cx="84" cy="86" r="3.6"/><circle cx="80" cy="114" r="3.6"/><circle cx="136" cy="86" r="3.6"/><circle cx="140" cy="114" r="3.6"/><circle cx="98" cy="112" r="3.6"/><circle cx="122" cy="112" r="3.6"/><circle cx="96" cy="150" r="3.6"/><circle cx="124" cy="150" r="3.6"/><circle cx="94" cy="188" r="3.6"/><circle cx="126" cy="188" r="3.6"/></g><g class="gun"><polyline points="78,120 77,134 72,176"/><circle cx="78" cy="120" r="4.2"/><circle cx="77" cy="134" r="4.2"/><circle cx="72" cy="176" r="4.2"/></g></g></g><g transform="translate(130 0)"><g class="p2"><g class="link"><line x1="98" y1="52" x2="100" y2="46"/><line x1="150" y1="50" x2="122" y2="45"/><line x1="96" y1="56" x2="100" y2="46"/><line x1="112" y1="32" x2="166" y2="43"/></g><g class="bodyg"><line x1="112" y1="32" x2="96" y2="56"/><line x1="112" y1="32" x2="126" y2="58"/><line x1="96" y1="56" x2="80" y2="70"/><line x1="80" y1="70" x2="98" y2="52"/><line x1="126" y1="58" x2="150" y2="72"/><line x1="150" y1="72" x2="150" y2="50"/><line x1="96" y1="56" x2="100" y2="112"/><line x1="126" y1="58" x2="122" y2="112"/><line x1="100" y1="112" x2="122" y2="112"/><line x1="100" y1="112" x2="88" y2="150"/><line x1="88" y1="150" x2="80" y2="188"/><line x1="122" y1="112" x2="138" y2="146"/><line x1="138" y1="146" x2="144" y2="188"/><circle cx="112" cy="32" r="3.6"/><circle cx="96" cy="56" r="3.6"/><circle cx="126" cy="58" r="3.6"/><circle cx="80" cy="70" r="3.6"/><circle cx="98" cy="52" r="3.6"/><circle cx="150" cy="72" r="3.6"/><circle cx="150" cy="50" r="3.6"/><circle cx="100" cy="112" r="3.6"/><circle cx="122" cy="112" r="3.6"/><circle cx="88" cy="150" r="3.6"/><circle cx="138" cy="146" r="3.6"/><circle cx="80" cy="188" r="3.6"/><circle cx="144" cy="188" r="3.6"/></g><g class="gun"><polyline points="100,46 122,45 166,43"/><circle cx="100" cy="46" r="4.2"/><circle cx="122" cy="45" r="4.2"/><circle cx="166" cy="43" r="4.2"/></g></g></g>
+<text x="88" y="204">standing</text><text x="242" y="204">aiming</text></svg></span><figcaption><b>3. One graph.</b> The orange links change when the gun comes up.</figcaption></figure>
+      <figure><span class="shot "><img src="assets/threat_robot.jpg" alt="A person points a replica rifle toward a camera on a robot arm" style="object-position:50% 40%"><video data-src="assets/threat_robot.mp4" style="object-position:50% 40%" muted loop playsinline></video></span><figcaption><b>4. Watch from a robot.</b> Test with a camera on a robot arm.</figcaption></figure>
     </div>
     <div class="facts">
       <div><h3>Why it matters</h3><p>Finding a gun does not show what the person is about to do. A gun held down and a gun raised to aim are different situations.</p></div>
-      <div><h3>What I did</h3><p>Joined body and firearm keypoints into one graph. A graph attention network reads how they relate, and an LSTM follows them over time. The model labels standing, ready, or aiming.</p></div>
+      <div><h3>What I did</h3><p>Joined body and firearm into one graph. A graph attention network reads how they relate, and an LSTM follows them over time. The model labels standing, ready, or aiming.</p></div>
       <div><h3>Result</h3><div class="big">82.04%</div><p>Test F1 score on our own data. Lighter and more accurate than the CNN-LSTM baseline.</p></div>
       <div><h3>Output</h3><p>First-author paper, Journal of the Korea Institute of Military Science and Technology, 2024. One registered Korean patent.</p></div>
       <div class="links"><a href="https://koreascience.or.kr/article/JAKO202434141503642.page" target="_blank" rel="noopener">Read the paper</a></div>
@@ -339,18 +487,25 @@ dialog h2{font-size:2.95rem;letter-spacing:-.02em;line-height:1.1}
   <div class="strip"><div><b>Jeong Eun Yang</b>IntentCard-VLA</div></div>
   <div class="title"><div><svg viewBox="0 0 27 23" aria-hidden="true"><path d="M2 2h14l9 9.5L16 21H2z" fill="none" stroke="#1f1f1f" stroke-width="2.6" stroke-linejoin="round"/></svg><h2 id="t-card">Fukushima: what does “safely” mean?</h2></div><button class="close">Back to overview</button></div>
   <div class="body">
-    <div class="media two">
-      <figure><span class="shot"><img src="assets/card_gentle.jpg" alt="Robot arm lowers a red block onto foam"><video data-src="assets/card_gentle.mp4" muted loop playsinline></video></span><figcaption>“Load the debris onto the rover safely.”<br><b>red, box A, gentle, GO</b></figcaption></figure>
-      <figure><span class="shot"><img src="assets/card_standard.jpg" alt="Robot arm drops a blue block from higher up"><video data-src="assets/card_standard.mp4" muted loop playsinline></video></span><figcaption>“Load the blue debris safely.”<br><b>blue, box B, standard, GO</b></figcaption></figure>
-      <figure><span class="shot"><img src="assets/rec_fail.jpg" alt="Robot arm misses the grasp"><video data-src="assets/rec_fail.mp4" muted loop playsinline></video></span><figcaption><b>Limit.</b> Right decision, but the gripper is empty.</figcaption></figure>
-      <figure><span class="shot"><img src="assets/rec_teach.jpg" alt="Robot arm re-approaches and grasps the block again"><video data-src="assets/rec_teach.mp4" muted loop playsinline></video></span><figcaption><b>Now.</b> Teaching recovery: miss, approach again, re-grasp.</figcaption></figure>
+    <div class="media cardv">
+      <div class="try">
+        <div class="col"><h3>1. A person says</h3><button class="say-b" aria-pressed="true" data-v="red|A, soft foam|gentle|GO|assets/card_foam.jpg|Lowered onto the foam">“Load the debris onto the rover safely.”</button><button class="say-b" aria-pressed="false" data-v="blue|B, orange cloth|standard|GO|assets/card_blue.jpg|Dropped from higher up">“Load the blue debris safely.”</button><button class="say-b" aria-pressed="false" data-v="|||STOP|assets/card_table.jpg|Against the safety rule. The arm does not move.">“Drop red on orange.”</button><button class="say-b" aria-pressed="false" data-v="|||DONE|assets/card_done.jpg|Nothing left to load. The arm does not move.">Same words, but the table is empty</button><p class="hint">Click a sentence.</p></div>
+        <div class="col"><h3>2. The robot fills in a card</h3><dl class="icard"><div><dt>What</dt><dd></dd></div><div><dt>Where</dt><dd></dd></div><div><dt>How</dt><dd></dd></div><div class="go4"><dt>Go or stop</dt><dd></dd></div></dl></div>
+        <div class="col"><h3>3. Rules check it, then it acts</h3><span class="shot"><img class="out" src="assets/card_foam.jpg" alt="What the robot does with this card"></span><p class="outcap"></p></div>
+      </div>
+      <div class="four">
+        <figure><span class="shot "><img src="assets/card_teleop.jpg" alt="Jeong Eun Yang guides the robot arm with a gamepad"><video data-src="assets/card_teleop.mp4" muted loop playsinline></video></span><figcaption><b>I taught it by gamepad.</b> 227 real episodes</figcaption></figure>
+        <figure><span class="shot "><img src="assets/card_eyes.jpg" alt="Wrist camera and top camera"><video data-src="assets/card_eyes.mp4" muted loop playsinline></video></span><figcaption><b>What it sees.</b> Wrist and top cameras</figcaption></figure>
+        <figure><span class="shot "><img src="assets/rec_fail.jpg" alt="Robot arm misses the grasp"><video data-src="assets/rec_fail.mp4" muted loop playsinline></video></span><figcaption><b>Limit.</b> Right card, empty gripper</figcaption></figure>
+        <figure><span class="shot trim"><img src="assets/rec_teach.jpg" alt="Robot arm approaches again and grasps the block"><video data-src="assets/rec_teach.mp4" muted loop playsinline></video></span><figcaption><b>Now.</b> Teaching it to try again</figcaption></figure>
+      </div>
     </div>
     <div class="facts">
-      <div><h3>Why it matters</h3><p>An estimated 880 metric tons of fuel debris remain at Fukushima Daiichi. Trial retrievals in 2024 and 2025 took out less than one gram. Operators work remotely, and “safely” hides choices no one states.</p></div>
-      <div><h3>What I did</h3><p>Proposed a model that writes a card before each pick: what to move, where to place it, how to release it, and whether to go. A rule-based gate checks the card before the arm moves. I collected 865 episodes, 227 of them real.</p></div>
-      <div><h3>Result</h3><div class="big">98.25%</div><p>All four decisions correct on held-out data. This is offline, not real-robot success.</p></div>
+      <div><h3>Why it matters</h3><p>An estimated 880 metric tons of fuel debris remain at Fukushima Daiichi. Trial retrievals in 2024 and 2025 took out less than one gram.</p></div>
+      <div><h3>What I did</h3><p>Proposed the card, collected 865 episodes, 227 of them real, and trained the model.</p></div>
+      <div><h3>Result</h3><div class="big">98.25%</div><p>All four decisions correct on held-out data, tested offline.</p></div>
       <div><h3>Output</h3><p>Oral talk at JWAR 2026. IROS 2027 paper in preparation. NEST ARTERD project, JAEA and The University of Tokyo.</p></div>
-      <div class="links"><a href="https://youtu.be/C-HkaeQils4" target="_blank" rel="noopener">Watch the video</a></div>
+      <div class="thumbs"><button class="thumb" data-zoom="assets/card_pipe.jpg" data-title="See the full pipeline"><span class="shot whole"><img src="assets/card_pipe.jpg" alt="Pipeline of IntentCard-VLA"></span><span class="lab">See the full pipeline</span></button><button class="thumb" data-yt="C-HkaeQils4" data-title="Watch the video"><span class="shot "><img src="assets/card_table.jpg" alt="Robot arm holding a red block above the table"><span class="go" aria-hidden="true"></span></span><span class="lab">Watch the video</span></button></div>
     </div>
   </div>
   <div class="goal"><span><b>Next question:</b>the decision was right and the grasp failed. How should the robot recover?</span></div>
@@ -360,18 +515,21 @@ dialog h2{font-size:2.95rem;letter-spacing:-.02em;line-height:1.1}
   <div class="strip"><div><b>Jeong Eun Yang</b>TCN-DMP</div></div>
   <div class="title"><div><svg viewBox="0 0 27 23" aria-hidden="true"><path d="M2 2h14l9 9.5L16 21H2z" fill="none" stroke="#1f1f1f" stroke-width="2.6" stroke-linejoin="round"/></svg><h2 id="t-tcn">One demonstration, new shelf heights</h2></div><button class="close">Back to overview</button></div>
   <div class="body">
-    <div class="media lead">
-      <figure><span class="shot"><img src="assets/tcn_teach.jpg" alt="Jeong Eun Yang guiding a robot arm by hand to pour coffee beans"><video data-src="assets/tcn_teach.mp4" muted loop playsinline></video></span><figcaption><b>Taught once, by hand.</b> Approach, pick, pour, and return.</figcaption></figure>
-      <figure><span class="shot"><img src="assets/tcn_206.jpg" alt="Robot pouring from a second-tier slot" style="object-position:50% 0"><video data-src="assets/tcn_206.mp4" style="object-position:50% 0" muted loop playsinline></video></span><figcaption>New target, second shelf (4x)</figcaption></figure>
-      <figure><span class="shot"><img src="assets/tcn_308.jpg" alt="Robot pouring from a third-tier slot" style="object-position:50% 0"><video data-src="assets/tcn_308.mp4" style="object-position:50% 0" muted loop playsinline></video></span><figcaption>New target, third shelf (4x)</figcaption></figure>
-      <figure><span class="shot"><img src="assets/tcn_fail.jpg" alt="Robot arm hitting the shelf above after a diagonal lift"></span><figcaption><b>Limit.</b> Diagonal lift into the shelf</figcaption></figure>
+    <div class="media tcnv">
+      <div class="stages"><span class="shot "><img src="assets/tcn_a.jpg" alt="A: the hand guides the arm toward the cylinder"></span><span class="shot "><img src="assets/tcn_b.jpg" alt="B: the hand lifts the cylinder up, then brings it over"></span><span class="shot "><img src="assets/tcn_c.jpg" alt="C: the hand tilts the cylinder to pour"></span><span class="shot "><img src="assets/tcn_d.jpg" alt="D: the hand puts the cylinder back"></span></div>
+      <p class="mid">I showed it once. Each stage has its own small network, so the reach can change while the way I moved stays.</p>
+      <div class="after">
+        <figure><span class="shot whole"><img src="assets/tcn_tiers.jpg" alt="Drawing of the shelf: one demonstration slot, other slots on the same shelf and two higher shelves"></span><figcaption><b>Taught at one slot,</b> tested at 17 new ones</figcaption></figure>
+        <figure><span class="shot "><img src="assets/tcn_206.jpg" alt="Robot pouring from the second shelf" style="object-position:70% 0"><video data-src="assets/tcn_206.mp4" style="object-position:70% 0" muted loop playsinline></video></span><figcaption><b>Second shelf</b> (4x)</figcaption></figure>
+        <figure><span class="shot "><img src="assets/tcn_fail.jpg" alt="Robot arm hitting the shelf above after a diagonal lift" style="object-position:70% 0" ></span><figcaption><b>Limit.</b> Drifted into the shelf</figcaption></figure>
+        <figure><span class="shot whole"><img src="assets/tcn_lift.jpg" alt="Paths of the lift at a new third-shelf slot"></span><figcaption><b>Still lifts up first</b> (red). The classic way: dashed</figcaption></figure>
+      </div>
     </div>
     <div class="facts">
       <div><h3>Why it matters</h3><p>When the target moves, the reach should change. The vertical lift that clears the shelf should not.</p></div>
-      <div><h3>What I did</h3><p>Conceived the method, built the shelf testbed, and ran it on a real arm. Each stage of the task has its own temporal convolutional network, which shapes a dynamic movement primitive.</p></div>
-      <div><h3>Result</h3><div class="big">72.7 <small>vs 36.4 for the best baseline</small></div><p>Mean task score out of 100, on 11 unseen slots at new heights, three real-robot runs each.</p></div>
-      <div><h3>Output</h3><p>Master’s thesis. Co-first author, under review at Knowledge-Based Systems.</p></div>
-      <div class="links"><a href="https://baekyang.github.io/tcn-dmp/" target="_blank" rel="noopener">Project page</a><a href="https://youtu.be/LPciLKWUjDE" target="_blank" rel="noopener">Watch the video</a></div>
+      <div><h3>Result at new shelf heights</h3><div class="bars"><div class="me"><span>TCN-DMP (mine)</span><em><i style="width:58.2%"></i><b>72.7</b></em></div><div class=""><span>MLP-DMP</span><em><i style="width:29.1%"></i><b>36.4</b></em></div><div class=""><span>CNN-DMP</span><em><i style="width:28.2%"></i><b>35.2</b></em></div><div class=""><span>RNN-DMP</span><em><i style="width:13.1%"></i><b>16.4</b></em></div><div class=""><span>RBF-DMP</span><em><i style="width:10.2%"></i><b>12.7</b></em></div></div><p class="note">Mean task score of 100. 11 unseen slots, three real-robot runs each.</p></div>
+      <div><h3>Output</h3><p>Master’s thesis. Co-first author, under review at Knowledge-Based Systems. <a href="https://baekyang.github.io/tcn-dmp/" target="_blank" rel="noopener">Project page</a></p></div>
+      <div class="thumbs"><button class="thumb" data-zoom="assets/tcn_pipe.jpg" data-title="See the full pipeline"><span class="shot whole"><img src="assets/tcn_pipe.jpg" alt="Pipeline of TCN-DMP"></span><span class="lab">See the full pipeline</span></button><button class="thumb" data-yt="LPciLKWUjDE" data-title="Watch the video"><span class="shot "><img src="assets/tcn_watch.jpg" alt="Robot arm pouring into a bowl"><span class="go" aria-hidden="true"></span></span><span class="lab">Watch the video</span></button></div>
     </div>
   </div>
   <div class="goal"><span><b>Next question:</b>a demonstration records the motion, not the reason. Which parts carry the intent?</span></div>
@@ -401,32 +559,41 @@ dialog h2{font-size:2.95rem;letter-spacing:-.02em;line-height:1.1}
 
 <dialog tabindex="-1" id="d-draw" class="orange" aria-labelledby="t-draw">
   <div class="strip"><div><b>Jeong Eun Yang</b>DrawVLA</div></div>
-  <div class="title"><div><svg viewBox="0 0 27 23" aria-hidden="true"><path d="M2 2h14l9 9.5L16 21H2z" fill="none" stroke="#1f1f1f" stroke-width="2.6" stroke-linejoin="round"/></svg><h2 id="t-draw">Draw one stroke, lift the pen, look again</h2></div><button class="close">Back to overview</button></div>
-  <div class="body">
-    <div class="media side">
-      <figure><span class="shot"><img src="assets/draw_demo.jpg" alt="Robot arm drawing a triangle with a red pen" style="object-position:62% 50%"><video data-src="assets/draw_demo.mp4" style="object-position:62% 50%" muted loop playsinline></video></span><figcaption>Training demonstration (3x)</figcaption></figure>
-      <figure><span class="shot"><img src="assets/draw_rollout.jpg" alt="Robot policy adding a shape to a sheet with drawn shapes" style="object-position:48% 50%"><video data-src="assets/draw_rollout.mp4" style="object-position:48% 50%" muted loop playsinline></video></span><figcaption>Policy with an unseen instruction: “Draw a smaller triangle inside the square.” (2x)</figcaption></figure>
+  <div class="title"><div><svg viewBox="0 0 27 23" aria-hidden="true"><path d="M2 2h14l9 9.5L16 21H2z" fill="none" stroke="#1f1f1f" stroke-width="2.6" stroke-linejoin="round"/></svg><h2 id="t-draw">Drawing orchestration: one plan, many small skills</h2></div><button class="close">Back to overview</button></div>
+  <div class="body orch">
+    <p class="key"><span class="now">Works now, on the real robot</span><span class="plan">Planned</span></p>
+    <div class="flow">
+      <section class="step plan ask1"><h3>A person asks</h3><p class="quote">“Draw a cat.”</p><p>No picture to copy.</p></section>
+      <section class="step plan" data-s="plan"><h3>1. Plan the parts</h3><svg class="graph" viewBox="0 0 280 296" role="img" aria-label="A cat as parts and relations: ears on top of the head, eyes inside it, nose below the eyes, whiskers beside the nose"><g data-e="earL"><line x1="58" y1="34" x2="140" y2="122"/><text x="99" y="82">on top</text></g><g data-e="earR"><line x1="222" y1="34" x2="140" y2="122"/><text x="181" y="82">on top</text></g><g data-e="eyes"><line x1="44" y1="196" x2="140" y2="122"/><text x="92" y="163">inside</text></g><g data-e="nose"><line x1="130" y1="266" x2="44" y2="196"/><text x="87" y="235">below</text></g><g data-e="whisk"><line x1="222" y1="196" x2="130" y2="266"/><text x="176" y="235">beside</text></g><g data-n="head"><rect x="109" y="105" width="62" height="34" rx="17"/><text x="140" y="127">head</text></g><g data-n="earL"><rect x="9" y="17" width="98" height="34" rx="17"/><text x="58" y="39">left ear</text></g><g data-n="earR"><rect x="168.5" y="17" width="107" height="34" rx="17"/><text x="222" y="39">right ear</text></g><g data-n="eyes"><rect x="13" y="179" width="62" height="34" rx="17"/><text x="44" y="201">eyes</text></g><g data-n="nose"><rect x="99" y="249" width="62" height="34" rx="17"/><text x="130" y="271">nose</text></g><g data-n="whisk"><rect x="173" y="179" width="98" height="34" rx="17"/><text x="222" y="201">whiskers</text></g></svg><p>What makes it a cat, not how it must look.</p></section>
+      <section class="step plan" data-s="goal"><h3>2. Pick the next part</h3><dl class="goalc"><div><dt>Draw</dt><dd class="g1"></dd></div><div><dt>Where</dt><dd class="g2"></dd></div><div><dt>Follow</dt><dd class="g3"></dd></div></dl></section>
+      <section class="step skills" data-s="skill"><h3>3. Call a skill</h3><div class="pol"><h4>Policy 1: place a stroke by relation</h4><span class="shot "><img src="assets/draw_side.jpg" alt="Side view of the robot arm drawing one side of a triangle, then lifting the pen"><video data-src="assets/draw_side.mp4" muted loop playsinline></video></span><p>Look, draw one side, lift, look again.</p></div><div class="ghost"><span>Fix a stroke</span><span>Edit on request</span><span>Brush and color</span></div></section>
+      <section class="step" data-s="look"><h3>4. Look at the real paper</h3><svg class="paper" viewBox="0 0 240 262" role="img" aria-label="Illustration of a cat drawn part by part"><rect x="2" y="2" width="236" height="258"/><g class="ink" transform="translate(-30 12) scale(1.25)"></g></svg><p class="catcap" aria-live="off"></p></section>
+      <div class="back" aria-hidden="true"><span>after every stroke</span></div>
     </div>
-    <div class="facts">
-      <div><h3>Why it matters</h3><p>A drawing changes with every stroke. The robot should follow the ink on the paper, not the pose it commanded.</p></div>
-      <div><h3>What I did</h3><p>After each stroke, the arm looks at the paper and turns the shapes into tokens: type, position, and scale. A SmolVLA policy then predicts the next stroke. I ran data, training, and deployment.</p></div>
-      <div><h3>Result so far</h3><p>It understood where to draw, inside the square, but the triangle shape came out wrong. Shape accuracy is still being evaluated.</p></div>
-      <div><h3>Output</h3><p>First-author paper in preparation.</p></div>
-      <div class="links"><a href="https://youtu.be/wzctfZAX7mo" target="_blank" rel="noopener">Watch the video</a></div>
+    <div class="under">
+      <div class="zoomp"><h3>Inside Policy 1</h3><div class="mini"><span>Paper from above</span><i></i><span>Shape list: type, place, size</span><i></i><span>SmolVLA, fine-tuned</span><i></i><span>Next stroke, and when to stop</span></div>
+        <p><b>So far:</b> asked for a smaller triangle inside a square, it found the right place, but the shape came out wrong. I ran data, training, and deployment. First-author paper in preparation.</p></div>
+      <div class="thumbs"><button class="thumb" data-zoom="assets/draw_pipe.jpg" data-title="See the policy pipeline"><span class="shot whole"><img src="assets/draw_pipe.jpg" alt="Pipeline of the DrawVLA policy: demonstration, geometry-augmented policy, rollout"></span><span class="lab">See the policy pipeline</span></button><button class="thumb" data-yt="wzctfZAX7mo" data-title="Watch the video"><span class="shot "><img src="assets/draw_side.jpg" alt="Robot arm drawing with a red pen"><span class="go" aria-hidden="true"></span></span><span class="lab">Watch the video</span></button></div>
     </div>
   </div>
-  <div class="goal"><span><b>Next question:</b>the paper stays still. What if the target moves or the material pushes back?</span></div>
+  <div class="goal"><span><b>Next question:</b>can one plan give many different cats, and every one still be a cat?</span></div>
 </dialog>
 
 <dialog tabindex="-1" id="d-build" class="plain" aria-labelledby="t-build">
   <div class="strip"><div><b>Jeong Eun Yang</b>Hardware and field work</div></div>
-  <div class="title"><div><svg viewBox="0 0 27 23" aria-hidden="true"><path d="M2 2h14l9 9.5L16 21H2z" fill="none" stroke="#1f1f1f" stroke-width="2.6" stroke-linejoin="round"/></svg><h2 id="t-build">From mechanism to a robot that runs in the field</h2></div><button class="close">Back to overview</button></div>
+  <div class="title"><div><svg viewBox="0 0 27 23" aria-hidden="true"><path d="M2 2h14l9 9.5L16 21H2z" fill="none" stroke="#1f1f1f" stroke-width="2.6" stroke-linejoin="round"/></svg><h2 id="t-build">From a drawing to a robot that runs in the field</h2></div><button class="close">Back to overview</button></div>
   <div class="body">
-    <div class="media two">
-      <figure><span class="shot"><img src="assets/cafe_drip.jpg" alt="Robot arm holding a drip coffee tool"><video data-src="assets/cafe_drip.mp4" muted loop playsinline></video></span><figcaption><b>Café, Pohang.</b> Drip brewing station</figcaption></figure>
-      <figure><span class="shot"><img src="assets/cafe_room.jpg" alt="Robotic café interior with several robot arms"><video data-src="assets/cafe_room.mp4" muted loop playsinline></video></span><figcaption><b>Café, Pohang.</b> The whole system</figcaption></figure>
-      <figure><span class="shot"><img src="assets/shelf_raw.jpg" alt="Prototype shelf with many coffee bean containers and a robot arm" style="object-position:50% 55%"></span><figcaption>Coffee blending prototype</figcaption></figure>
-      <figure><span class="shot"><img src="assets/tensegrity.jpg" alt="Three tensegrity towers holding a print head" style="object-position:50% 60%"></span><figcaption>Lunar printer prototype, co-built</figcaption></figure>
+    <div class="media rows b3">
+      <div class="three3 arrows">
+        <figure><span class="shot whole line"><img src="assets/patent_cafe.jpg" alt="Patent drawing of a robot café station"></span><figcaption><b>1. Patent drawing.</b> Coffee blending station</figcaption></figure>
+        <figure><span class="shot "><img src="assets/shelf_raw.jpg" alt="Prototype shelf with many coffee bean containers and a robot arm" style="object-position:50% 55%" ></span><figcaption><b>2. Prototype.</b> One arm, a wall of beans</figcaption></figure>
+        <figure><span class="shot "><img src="assets/cafe_room.jpg" alt="Robotic café interior with several robot arms"><video data-src="assets/cafe_room.mp4" muted loop playsinline></video></span><figcaption><b>3. Running café.</b> Pohang, Korea</figcaption></figure>
+      </div>
+      <div class="three3">
+        <figure><span class="shot whole line"><img src="assets/patent_curve.jpg" alt="Patent drawing of a curved shelf around a robot arm"></span><figcaption><b>Another layout.</b> The shelf curves around the arm</figcaption></figure>
+        <figure><span class="shot whole line"><img src="assets/patent_reach.jpg" alt="Patent drawing of the gripper and container"></span><figcaption><b>Gripper and container,</b> designed together</figcaption></figure>
+        <figure><span class="shot whole"><img src="assets/build_testbed.jpg" alt="Shelf testbed with labels: three tiers, robot arm, custom gripper, bowl, weight sensor"></span><figcaption><b>Thesis testbed.</b> Shelf, gripper, and scale</figcaption></figure>
+      </div>
     </div>
     <div class="facts">
       <div><h3>Why it matters</h3><p>I asked school cooks why frying was not automated. The answer was space. A normal robot cell does not fit a crowded kitchen, so we built a compact, stacked frying system.</p></div>
@@ -443,13 +610,17 @@ dialog h2{font-size:2.95rem;letter-spacing:-.02em;line-height:1.1}
   <div class="title"><div><svg viewBox="0 0 27 23" aria-hidden="true"><path d="M2 2h14l9 9.5L16 21H2z" fill="none" stroke="#1f1f1f" stroke-width="2.6" stroke-linejoin="round"/></svg><h2 id="t-phd">PhD: how can a robot keep the person’s intent?</h2></div><button class="close">Back to overview</button></div>
   <div class="ask">
     <section>
-      <span class="shot"><img src="assets/clay.jpg" alt="Clay extruder printing a cylinder" style="object-position:50% 78%"></span>
+      <span class="shot fill"><svg class="ill" viewBox="0 6 400 232" role="img" aria-label="Illustration. Two printed walls. The first keeps the old plan on top of sagged layers and tips over. The second looks at the sagged layers and corrects the next ones">
+<line class="gnd" x1="10" y1="190" x2="390" y2="190"/><path class="planl" d="M50 190V46H150V190"/><path class="lay" style="--d:0.0s" d="M44 188q0 -13 10 -14q46.0 5 92 0q10 1 10 14z"/><path class="lay" style="--d:0.5s" d="M40 171q0 -13 10 -14q49.0 6 98 0q10 1 10 14z"/><path class="lay" style="--d:1.0s" d="M46 155q0 -13 10 -14q47.0 7 94 0q10 1 10 14z"/><rect class="lay bad" style="--d:1.7s" x="52" y="127" width="98" height="13" rx="5" transform="rotate(0 101 134)"/><rect class="lay bad" style="--d:2.2s" x="72" y="109" width="98" height="13" rx="5" transform="rotate(8 121 116)"/><rect class="lay bad" style="--d:2.7s" x="114" y="104" width="98" height="13" rx="5" transform="rotate(25 163 111)"/><path class="planl" d="M250 190V46H350V190"/><path class="lay" style="--d:0.0s" d="M244 188q0 -13 10 -14q46.0 5 92 0q10 1 10 14z"/><path class="lay" style="--d:0.5s" d="M240 171q0 -13 10 -14q49.0 6 98 0q10 1 10 14z"/><path class="lay" style="--d:1.0s" d="M246 155q0 -13 10 -14q47.0 7 94 0q10 1 10 14z"/><rect class="lay good" style="--d:1.7s" x="248" y="126" width="106" height="14" rx="5"/><rect class="lay good" style="--d:2.05s" x="250" y="111" width="102" height="14" rx="5"/><rect class="lay good" style="--d:2.4s" x="251" y="96" width="99" height="14" rx="5"/><rect class="lay good" style="--d:2.75s" x="251" y="81" width="99" height="14" rx="5"/><rect class="lay good" style="--d:3.0999999999999996s" x="251" y="66" width="99" height="14" rx="5"/><rect class="lay good" style="--d:3.45s" x="251" y="51" width="99" height="14" rx="5"/><text x="100" y="212">Keeps the old plan</text><text x="300" y="212"><tspan>Looks, then corrects</tspan></text><text class="sm" x="100" y="229">stacks on layers that sagged</text><text class="sm" x="300" y="229">builds on what is really there</text></svg><span class="tag">illustration</span></span>
       <h3>1. When each action changes the world</h3>
       <p>My lunar planner saw only what the simulator predicted. On clay, the layers sagged. I want the robot to check what it really made, then choose the next step.</p>
       <p class="where">Where: decommissioning, construction, lunar sites</p>
     </section>
     <section>
-      <span class="shot"><img src="assets/card_gentle.jpg" alt="Robot arm lowering a block onto foam" style="object-position:60% 45%"><video data-src="assets/card_gentle.mp4" style="object-position:60% 45%" muted loop playsinline></video></span>
+      <span class="shot fill"><svg class="ill" viewBox="0 6 400 232" role="img" aria-label="Illustration. Two releases look the same to the camera, but the force on the block is very different">
+<g transform="translate(50 10)"><path class="metal" d="M34 0h32v16H34zM18 16h64v10H18zM18 26h10v34l8 8v8H18zM82 26H72v34l-8 8v8h18z"/><rect class="block" x="36" y="46" width="28" height="28" rx="3"/><path class="foam" d="M0 78q10 -8 20 0t20 0t20 0t20 0t20 0v18H0z"/></g><g transform="translate(250 10)"><path class="metal" d="M34 0h32v16H34zM18 16h64v10H18zM18 26h10v34l8 8v8H18zM82 26H72v34l-8 8v8h18z"/><rect class="block" x="36" y="46" width="28" height="28" rx="3"/><path class="foam" d="M0 78q10 -8 20 0t20 0t20 0t20 0t20 0v18H0z"/></g><text class="sm" x="200" y="52">same</text><text class="sm" x="200" y="66">picture</text>
+<g transform="translate(35 132)"><path class="axis" d="M0 0V66H130"/><path class="limit" d="M0 26H130"/><path class="trace good" pathLength="1" d="M0 64H42C54 64 56 44 68 44S86 62 98 62H130"/></g><g transform="translate(235 132)"><path class="axis" d="M0 0V66H130"/><path class="limit" d="M0 26H130"/><path class="trace bad" pathLength="1" d="M0 64H48L58 4L70 52L78 40L88 62H130"/></g>
+<text class="sm" x="200" y="156">different</text><text class="sm" x="200" y="170">force</text><text x="100" y="222">Released gently</text><text x="300" y="222">Pushed too hard</text></svg><span class="tag">illustration</span></span>
       <h3>2. When the camera cannot see what matters</h3>
       <p>“Release gently” is about force, and my demonstrations never measured it. I want to add force and touch, so the robot knows when to ease off, try again, or ask.</p>
       <p class="where">Where: assistive and surgical work, and fragile debris</p>
@@ -497,17 +668,79 @@ dialog h2{font-size:2.95rem;letter-spacing:-.02em;line-height:1.1}
     });
   }
   function startRays(){t0=0;requestAnimationFrame(drawRays)}
+  /* A click opens the full video or the pipeline over the detail view. */
+  function closeStage(){var t=document.querySelector('.theatre');if(!t)return false;var d=t.closest('dialog'),b=t._from;t.remove();d.querySelectorAll('video').forEach(play);if(b)b.focus();return true}
+  function openStage(b){
+    var id=b.dataset.yt;
+    if(id&&location.protocol==='file:'){window.open('https://youtu.be/'+id,'_blank','noopener');return}
+    closeStage();
+    var d=b.closest('dialog'), t=document.createElement('div'), top=document.createElement('div'), s=document.createElement('div'), n=document.createElement('span'), x=document.createElement('button'), m=document.createElement(id?'iframe':'img');
+    t.className='theatre'; top.className='top'; s.className='stage'; x.className='close'; x.textContent=id?'Close the video':'Close the pipeline'; n.textContent=d.querySelector('.strip div').lastChild.textContent;
+    if(id){m.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';m.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';m.allowFullscreen=true;m.title='Video';m.referrerPolicy='strict-origin-when-cross-origin'}
+    else{m.src=b.dataset.zoom;m.alt=b.querySelector('img').alt}
+    top.append(n,x); s.append(m); t.append(top,s); t._from=b; d.append(t);
+    d.querySelectorAll('video').forEach(function(v){v.pause()});
+    x.addEventListener('click',closeStage); x.focus();
+  }
+  document.querySelectorAll('[data-yt],[data-zoom]').forEach(function(b){b.addEventListener('click',function(){openStage(b)})});
+
+  /* Intent card: pick a sentence, see the four decisions. */
+  function setCard(b){
+    var v=b.dataset.v.split('|'), dd=document.querySelectorAll('.icard dd'), go=v[3]==='GO';
+    document.querySelectorAll('.say-b').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    dd.forEach(function(e,i){e.textContent=v[i]||'not needed';e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop');e.style.animationDelay=i*.16+'s';e.style.color=v[i]?'':'var(--muted)'});
+    document.querySelector('.icard .go4').classList.toggle('stop',!go);
+    document.querySelector('.try .out').src=v[4];
+    document.querySelector('.outcap').textContent=v[5];
+  }
+  document.querySelectorAll('.say-b').forEach(function(b){b.addEventListener('click',function(){setCard(b)})});
+
+  /* Drawing system: the same plan draws a different cat each time. Illustration. */
+  var CATS=[{x:120,y:104,rx:50,ry:43,e:34,t:'Illustration. The next part follows the ink on the paper.'},
+            {x:120,y:102,rx:38,ry:53,e:44,t:'Illustration. Same plan, a different cat.'},
+            {x:141,y:106,rx:44,ry:42,e:30,was:1,t:'Illustration. The head landed off center, so the ears follow the real head.'}];
+  var PARTS=[['head','a round shape','anywhere on the paper','nothing yet'],['earL','a pointed shape','on top, to the left','the head on the paper'],['earR','a pointed shape','on top, to the right','the head on the paper'],['eyes','two small dots','inside','the head on the paper'],['nose','a small triangle','below','the eyes on the paper'],['whisk','thin lines','on both sides','the nose on the paper']];
+  function shapes(c){
+    var x=c.x,y=c.y,a=c.rx,b=c.ry,e=c.e,L=function(s){var x1=x+s*a*.86,y1=y-b*.5,x2=x+s*a*.24,y2=y-b*.97;return 'M'+x1+' '+y1+'L'+(x+s*a*.8)+' '+(y-b*.72-e)+'L'+x2+' '+y2};
+    var eye=function(s){var u=x+s*a*.4,w=y-b*.12;return 'M'+(u-3)+' '+w+'a3 3.6 0 1 0 6 0a3 3.6 0 1 0 -6 0'}, n=y+b*.26;
+    return {head:['M'+(x-a)+' '+y+'a'+a+' '+b+' 0 1 0 '+2*a+' 0a'+a+' '+b+' 0 1 0 '+(-2*a)+' 0'],earL:[L(-1)],earR:[L(1)],eyes:[eye(-1),eye(1)],
+      nose:['M'+(x-6)+' '+n+'h12l-6 7z'],whisk:[-1,1].reduce(function(o,s){[-5,3,11].forEach(function(k){o.push('M'+(x+s*13)+' '+(n+4+k*.35)+'L'+(x+s*(a+20))+' '+(n+k*1.5-3))});return o},[])};
+  }
+  var orch=document.getElementById('d-draw'), tick=null, ci=0, pi=0;
+  function hot(n){orch.querySelectorAll('.step').forEach(function(e){e.classList.toggle('hot',e.dataset.s===n)})}
+  function part(c,p,now){
+    var ink=orch.querySelector('.ink'), S=shapes(c)[p[0]];
+    S.forEach(function(d){var e=document.createElementNS('http://www.w3.org/2000/svg','path');e.setAttribute('d',d);e.setAttribute('pathLength','1');ink.appendChild(e);if(now)e.style.transition='none';void e.getBoundingClientRect();e.classList.add('dr')});
+  }
+  function mark(k){
+    orch.querySelectorAll('.graph [data-n],.graph [data-e]').forEach(function(g){var i=PARTS.findIndex(function(p){return p[0]===(g.dataset.n||g.dataset.e)});g.classList.toggle('on',i===k);g.classList.toggle('did',i<k)});
+  }
+  function fresh(){
+    var c=CATS[ci], ink=orch.querySelector('.ink'); ink.textContent=''; orch.querySelector('.catcap').textContent=c.t;
+    if(c.was){var e=document.createElementNS('http://www.w3.org/2000/svg','path');e.setAttribute('class','was');e.setAttribute('d','M'+(106-c.rx)+' '+c.y+'a'+c.rx+' '+c.ry+' 0 1 0 '+2*c.rx+' 0a'+c.rx+' '+c.ry+' 0 1 0 '+(-2*c.rx)+' 0');ink.appendChild(e)}
+  }
+  function goal(p){orch.querySelector('.g1').textContent=p[1];orch.querySelector('.g2').textContent=p[2];orch.querySelector('.g3').textContent=p[3]}
+  function stepCat(){
+    if(!orch.open)return;
+    if(pi===0)fresh();
+    if(pi>=PARTS.length){mark(PARTS.length);hot('');pi=0;ci=(ci+1)%CATS.length;tick=setTimeout(stepCat,2600);return}
+    var p=PARTS[pi]; mark(pi); goal(p); hot('goal');
+    tick=setTimeout(function(){hot('skill'); tick=setTimeout(function(){hot('look');part(CATS[ci],p);pi++;tick=setTimeout(stepCat,1050)},620)},720);
+  }
+  function startCat(){clearTimeout(tick);ci=0;pi=0;if(still){fresh();PARTS.forEach(function(p){part(CATS[0],p,true)});mark(PARTS.length);goal(PARTS[1])}else stepCat()}
   function openDetail(id){
     var d=document.getElementById('d-'+id); if(!d||d.open)return;
     closeAll();
     pageVideos.forEach(function(v){v.pause()});
     d.querySelectorAll('video').forEach(function(v){if(!v.src)v.src=v.dataset.src;v.currentTime=0;play(v)});
-    d.showModal(); d.focus(); if(id==='lunar')startRays();
+    d.showModal(); d.focus(); if(id==='lunar')startRays(); if(id==='draw')startCat(); if(id==='card')setCard(document.querySelector('.say-b'));
     history.replaceState(null,'','#'+id);
   }
   document.querySelectorAll('dialog').forEach(function(d){
     d.querySelector('.close').addEventListener('click',function(){d.close()});
+    d.addEventListener('cancel',function(e){if(closeStage())e.preventDefault()});
     d.addEventListener('close',function(){
+      var t=d.querySelector('.theatre'); if(t)t.remove();
       d.querySelectorAll('video').forEach(function(v){v.pause()});
       if(!document.querySelector('dialog[open]')){pageVideos.forEach(play);history.replaceState(null,'',location.pathname+location.search)}
     });
