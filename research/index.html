@@ -144,6 +144,8 @@ dialog h2{font-size:2.95rem;letter-spacing:-.02em;line-height:1.1}
 .rays{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:1;pointer-events:none}
 .rays path{fill:none;stroke:var(--c);stroke-width:.2rem;stroke-linejoin:round}
 .rays .under{stroke:#fff;stroke-width:.5rem}
+
+.rays polygon{fill:var(--c);stroke:#fff;stroke-width:.16rem;stroke-linejoin:round;paint-order:stroke}
 .rays circle{fill:#fff;stroke:var(--c);stroke-width:.24rem}
 .facts.row{display:grid;grid-template-columns:1.12fr 1.12fr 1fr 1.05fr;gap:2.4rem;font-size:1.28rem;line-height:1.36}
 .facts.row h3{font-size:1.3rem;margin-bottom:.1rem}
@@ -544,7 +546,7 @@ p,figcaption,h2,h3,h4,dd,li,.s,.say,.cap,.goal span,.fact,button,.mini span,.gho
   <div class="title"><div><svg viewBox="0 0 27 23" aria-hidden="true"><path d="M2 2h14l9 9.5L16 21H2z" fill="none" stroke="#1f1f1f" stroke-width="2.6" stroke-linejoin="round"/></svg><h2 id="t-lunar">Moon: each deposit changes what can be built next</h2></div><button class="close">Back to overview</button></div>
   <div class="body hub">
     <div class="orbit">
-      <figure class="core"><span class="shot"><img src="assets/lunar_moon.jpg" alt="Three towers on rovers hold a print head by cables and fill a crater on lunar ground"><video id="moon" data-src="assets/lunar_moon.mp4" muted loop playsinline></video></span><figcaption><span class="s">Illustration of the full system.</span><span class="s">The nozzle follows my trained policy: 112&nbsp;steps in&nbsp;simulation.</span></figcaption></figure>
+      <figure class="core"><span class="shot"><img src="assets/lunar_moon.jpg" alt="Three towers on rovers hold a print head by cables and fill a crater on lunar ground"><video id="moon" data-src="assets/lunar_moon.mp4" muted loop playsinline></video></span><figcaption><span class="s">Illustration of the full system, with a flat finish&nbsp;added.</span><span class="s">First 112&nbsp;steps: my trained policy, in&nbsp;simulation.</span></figcaption></figure>
       <section class="spoke s-robot" data-to="robot"><h3>The robot we built</h3><div class="tiles" style="--cols:1.15fr 1.12fr .76fr"><figure><span class="shot whole"><img src="assets/lunar_design.jpg" alt="Rendering of three towers printing a tall wall"><video data-src="assets/lunar_design.mp4" muted loop playsinline></video></span><figcaption>Design</figcaption></figure><figure><span class="shot whole"><img src="assets/lunar_robot.jpg" alt="The real three-tower cable robot"></span><figcaption>Real robot</figcaption></figure><figure><span class="shot "><img src="assets/clay.jpg" alt="Clay extruder printing a cylinder" style="object-position:48% 80%"></span><figcaption>Clay print</figcaption></figure></div><p><span class="s">Three towers on wheels hold the print head by cables.</span><span class="s">1.2&nbsp;mm RMS error on 15&nbsp;toolpaths.</span></p></section>
       <section class="spoke s-ground" data-to="ground"><h3>It plans on lunar terrain</h3><div class="tiles" style="--cols:1fr 1fr 1fr"><figure><span class="shot whole"><img src="assets/lunar_crater.jpg" alt="Surface model of a lunar crater"></span><figcaption>Crater model</figcaption></figure><figure><span class="shot whole"><img src="assets/lunar_voxel.jpg" alt="The crater turned into a voxel map"></span><figcaption>3D map</figcaption></figure><figure><span class="shot whole"><img src="assets/lunar_fill.jpg" alt="The low spots filled layer by layer"></span><figcaption>Filled</figcaption></figure></div><p><span class="s">The real Linné crater, scaled down.</span><span class="s">The agent fills the low spots into a flat base.</span></p></section>
       <section class="spoke s-capsule" data-to="capsule"><h3>My capsule print head</h3><div class="tiles" style="--cols:1.25fr 1.15fr .55fr"><figure><span class="cut"><img src="assets/lunar_capsule.jpg" alt="Cutaway of the capsule print head"><span style="top:21%">Material</span><span style="top:43%">Piston</span><span style="top:65%"><b>Capsule</b></span><span style="top:87%">Heated nozzle</span></span><figcaption>Inside</figcaption></figure><figure><span class="shot "><img src="assets/lunar_capsule_hand.jpg" alt="A material capsule goes into the print head"></span><figcaption>Capsule prototype</figcaption></figure><figure><span class="shot whole"><img src="assets/lunar_patent.jpg" alt="Line drawing of the extruder"></span><figcaption>Extruder</figcaption></figure></div><p><span class="s">Printing material comes in capsules.</span><span class="s">Patent applications in Korea and the&nbsp;U.S.</span></p></section>
@@ -641,36 +643,38 @@ p,figcaption,h2,h3,h4,dd,li,.s,.say,.cap,.goal span,.fact,button,.mini span,.gho
   function closeAll(){
     document.querySelectorAll('dialog[open]').forEach(function(d){d.close()});
   }
-  /* Lunar view: lines run from the robot to the four cards. Two of them follow the
-     moving print head. TRACK holds capsule and nozzle positions, one row per 2 frames. */
-  var TRACK=[[424,525,428,650],[424,515,428,640],[428,509,431,634],[439,511,442,637],[451,517,453,641],[455,508,457,633],[459,502,461,627],[470,505,471,630],[481,510,482,635],[485,501,486,626],[489,495,490,621],[500,498,500,623],[511,503,511,628],[515,495,514,619],[510,487,510,612],[496,486,496,611],[482,488,483,612],[478,478,479,603],[481,472,482,597],[492,475,492,599],[503,480,503,604],[506,471,506,596],[502,464,502,589],[488,463,488,587],[474,465,475,589],[470,455,471,579],[473,449,474,574],[484,452,484,576],[495,458,495,581],[498,449,498,573],[493,441,494,566],[480,441,481,565],[466,443,468,566],[461,433,463,556],[456,426,458,549],[443,425,445,548],[430,427,433,550],[425,418,428,541],[428,411,431,535],[439,414,442,537],[450,420,452,542],[454,411,456,534],[457,405,459,529],[468,408,469,531],[479,414,479,536],[482,405,483,528],[486,399,487,523],[497,402,497,525],[507,408,507,530],[510,399,510,522],[506,392,506,515],[493,392,493,514],[480,394,480,516],[475,385,476,507],[475,377,476,499],[475,366,476,489],[478,360,479,484],[489,363,489,487],[499,369,499,491],[503,360,503,484],[503,352,503,476],[503,341,503,466],[507,335,507,461],[517,338,517,463],[528,344,526,468],[531,336,530,461],[533,333,531,458],[535,345,534,471],[534,359,532,484],[521,348,520,473],[508,338,508,463],[503,335,503,461],[503,335,503,461],[503,335,503,461],[504,338,504,464],[507,351,506,477],[505,367,505,492],[493,367,493,491],[479,362,480,486],[475,360,476,484],[474,357,475,482],[474,347,475,472],[471,345,473,471],[463,360,465,486],[451,379,453,504],[435,385,438,509],[422,387,425,511],[417,378,421,502],[417,369,420,494],[416,359,420,484],[413,357,417,483],[405,372,410,498],[401,392,406,517],[409,402,413,526],[417,414,421,538],[413,431,417,555],[405,449,410,572],[403,445,407,569],[406,439,410,564],[417,442,421,566],[428,448,431,571],[431,439,434,563],[432,431,435,555],[431,421,434,546],[428,419,431,545],[420,434,424,560],[412,453,416,578],[409,448,413,574],[408,441,412,567],[408,429,412,557],[412,423,416,551],[423,427,426,554],[431,439,434,566],[427,457,430,583],[419,476,423,601],[417,471,420,598],[420,466,424,593],[431,469,434,595],[439,481,442,606],[435,493,438,619],[427,505,430,630],[424,508,428,634],[424,506,427,632],[424,495,427,622],[428,489,431,616],[439,486,442,613],[454,483,456,610],[470,479,471,607],[485,476,486,603],[500,473,500,600],[512,468,511,595],[516,456,515,584],[520,449,519,578],[531,446,529,575],[537,442,535,571],[526,441,525,569],[512,443,512,570],[507,433,507,561],[502,425,502,553],[488,425,488,552],[474,427,475,554],[469,417,470,545],[465,415,467,543],[457,431,459,559],[449,450,452,577],[446,446,449,574],[443,444,445,573],[435,461,438,589],[426,480,430,608],[424,475,427,604],[427,469,430,598],[439,466,442,596],[454,463,456,592],[470,460,471,589],[485,456,486,585],[500,453,500,582],[506,449,506,578],[496,448,496,576],[482,450,483,577],[478,439,479,567],[481,433,482,561],[492,430,493,558],[507,427,507,555],[521,424,520,552],[528,420,527,548],[517,419,517,546],[504,421,504,547],[499,411,499,538],[493,403,494,531],[479,403,480,530],[466,405,467,531],[461,395,462,522],[455,387,457,514],[442,387,444,514],[429,390,432,515],[424,380,427,506],[420,378,424,505],[412,393,416,520],[404,411,408,538],[401,407,406,534],[405,401,409,528],[415,398,419,526],[423,400,427,527],[419,409,423,537],[411,419,415,548],[408,423,412,551],[412,423,416,551],[423,420,427,548],[438,417,441,545],[453,414,455,542],[468,411,470,539],[484,408,484,535],[499,405,499,532],[513,401,512,529],[519,397,518,525],[509,397,508,523],[495,399,496,525],[491,389,491,515],[494,382,494,509],[505,380,504,506],[510,376,510,503],[500,375,500,501],[487,378,488,503],[483,368,484,494],[486,361,487,487],[497,359,497,485],[511,356,511,482],[525,353,524,479],[533,354,532,480],[530,363,529,490],[526,373,525,499],[534,379,533,506],[545,386,543,511],[549,377,546,503],[550,374,548,501],[553,382,551,509],[558,392,555,519],[563,403,560,531],[567,414,564,542],[572,425,569,553],[575,434,572,562],[576,443,573,571],[576,451,573,578],[577,443,573,571],[577,437,573,566],[577,437,573,566],[577,437,573,566],[577,437,573,566],[577,437,573,566],[577,437,573,566],[577,437,573,566],[577,437,573,566],[577,437,573,566],[577,437,573,566],[577,437,573,566],[577,437,573,566],[577,437,573,566],[577,437,573,566],[577,437,573,566],[577,437,573,566],[577,437,573,566],[577,437,573,566],[577,437,573,566],[577,437,573,566],[577,437,573,566]], FIXED={robot:[.222,.44],ground:[.20,.80]};
+  /* Lunar view: four fixed lines run from the robot to the cards. Dots mark still parts.
+     Arrows point at the capsule and the nozzle, which keep moving, so they stop beside them. */
+  var SPOT={robot:[.222,.44],ground:[.20,.80],capsule:[.590,.378],agent:[.568,.478]};
   var orbit=document.querySelector('.orbit'), rays=orbit.querySelector('.rays'), moon=document.getElementById('moon'), t0=0, lines=[];
   var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
   orbit.querySelectorAll('.spoke').forEach(function(el,i){
     var mk=function(t,c){var e=document.createElementNS('http://www.w3.org/2000/svg',t);if(c)e.setAttribute('class',c);rays.appendChild(e);return e};
-    lines.push({el:el,to:el.dataset.to,under:mk('path','under'),line:mk('path'),dot:mk('circle'),i:i});
+    lines.push({el:el,to:el.dataset.to,under:mk('path','under'),line:mk('path'),dot:mk(el.dataset.to==='capsule'||el.dataset.to==='agent'?'polygon':'circle'),i:i});
   });
   function drawRays(now){
     if(!document.getElementById('d-lunar').open)return;
-    requestAnimationFrame(drawRays);
     if(!t0)t0=now;
+    if(now-t0<2200)requestAnimationFrame(drawRays);
     var o=orbit.getBoundingClientRect(), b=moon.getBoundingClientRect(), rem=parseFloat(getComputedStyle(document.documentElement).fontSize);
     if(!b.width)return;
     /* the clip is 5:4 and letterboxed inside its box */
     var w=Math.min(b.width,b.height*1.25), h=w/1.25, x0=b.left-o.left+(b.width-w)/2, y0=b.top-o.top+(b.height-h)/2;
-    var f=Math.min(TRACK.length-1,(moon.currentTime||0)*12.5), k=Math.floor(f), r=f-k, A=TRACK[k], B=TRACK[Math.min(k+1,TRACK.length-1)];
     lines.forEach(function(L){
-      var p=FIXED[L.to]; if(!p){var c=L.to==='capsule'?0:2; p=[(A[c]+(B[c]-A[c])*r)/1000,(A[c+1]+(B[c+1]-A[c+1])*r)/1000]}
-      var s=L.el.getBoundingClientRect(), left=s.left<b.left, x1=x0+p[0]*w, y1=y0+p[1]*h;
+      var p=SPOT[L.to], s=L.el.getBoundingClientRect(), left=s.left<b.left, tx=x0+p[0]*w, ty=y0+p[1]*h, x1=tx, y1=ty;
       var x2=(left?s.right:s.left)-o.left, y2=s.top-o.top+s.height*(L.to==='capsule'?.16:L.to==='agent'?.62:L.to==='robot'?.5:.45);
       var bend=x2+(left?1:-1)*Math.min(Math.abs(x2-x1)*.45,L.to==='capsule'?w*.3:w*.2);
+      if(L.dot.tagName==='polygon'){
+        var a=Math.atan2(y2-ty,bend-tx), c=Math.cos(a), q=Math.sin(a), n=rem*1.15, m=rem*.52; x1=tx+c*n*.8; y1=ty+q*n*.8;
+        L.dot.setAttribute('points',[[tx,ty],[tx+c*n-q*m,ty+q*n+c*m],[tx+c*n+q*m,ty+q*n-c*m]].map(function(k){return k[0].toFixed(1)+','+k[1].toFixed(1)}).join(' '));
+      }else{L.dot.setAttribute('cx',x1);L.dot.setAttribute('cy',y1);L.dot.setAttribute('r',rem*.42)}
       var g=still?1:Math.max(0,Math.min(1,(now-t0-150-L.i*180)/650)); g=1-Math.pow(1-g,3);
       var d='M'+x1.toFixed(1)+' '+y1.toFixed(1)+'L'+bend.toFixed(1)+' '+y2.toFixed(1)+'L'+x2.toFixed(1)+' '+y2.toFixed(1);
       [L.under,L.line].forEach(function(e){e.setAttribute('d',d);e.setAttribute('pathLength','1');e.style.strokeDasharray=g<1?g+' 2':'none'});
-      L.dot.setAttribute('cx',x1);L.dot.setAttribute('cy',y1);L.dot.setAttribute('r',rem*.42);
       L.el.style.opacity=still?1:Math.max(0,Math.min(1,(now-t0-550-L.i*180)/350));
     });
   }
+  addEventListener('resize',function(){requestAnimationFrame(drawRays)});
   function startRays(){t0=0;requestAnimationFrame(drawRays)}
   /* A click opens the full video or the pipeline over the detail view. */
   function closeStage(){var t=document.querySelector('.theatre');if(!t)return false;var d=t.closest('dialog'),b=t._from;t.remove();d.querySelectorAll('video').forEach(play);if(b)b.focus();return true}
