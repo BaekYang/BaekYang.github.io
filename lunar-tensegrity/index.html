@@ -39,6 +39,11 @@
   <p class="authors" style="margin:0 auto 2px"><b>Jeong Eun Yang</b>, Minsung Sung, Sang Yun Kim</p>
   <p class="affil" style="margin:0 auto 14px">Supervisor: Ju Hong Park · Design Intelligence Lab, POSTECH</p>
   <p class="themes">PERCEPTION · TENSEGRITY HARDWARE · REINFORCEMENT LEARNING</p>
+  <div style="margin:16px auto 20px;text-align:center">
+    <a style="display:inline-block;background:#24292f;color:white;border-radius:24px;padding:8px 18px;font-size:15px;font-weight:600;text-decoration:none" href="https://github.com/BaekYang/BaekYang.github.io/tree/main/lunar-tensegrity" target="_blank" rel="noopener">GitHub · Code availability</a>
+    <a href="#simulation" style="display:inline-block;margin:8px 12px;font-weight:600">View simulation ↓</a>
+    <p style="max-width:660px;margin:9px auto 0;font-size:14px;line-height:1.5">We plan to release the point-cloud mapping and reinforcement learning path-planning code after the ASCE Earth & Space 2026 proceedings appear, expected in January 2027.</p>
+  </div>
 </section>
 <div class="col" style="padding:0 20px">
   <!-- To change the video, edit data-youtube-id (and the two youtu.be links). -->
@@ -193,6 +198,20 @@
     <img src="assets/images/reinforcement-learning/fig6-linne-crater-full.jpg" alt="Scaled Linné crater voxel model, nozzle trajectory and simulated fill" loading="lazy" data-cap="From a scaled Linné Crater model to a nozzle trajectory and simulated fill. Path-planning study, Figure 6.">
     <figcaption class="hl-cap">From a scaled Linné Crater model to a nozzle trajectory and simulated fill. Path-planning study, Figure 6.</figcaption>
   </figure>
+  <div id="simulation" style="scroll-margin-top:90px;margin:32px 0">
+    <h3>From a planned path to simulated deposition</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:18px;align-items:start">
+      <figure style="margin:0">
+        <video controls muted loop playsinline preload="metadata" style="display:block;width:100%;aspect-ratio:1.4375;object-fit:contain" src="assets/deposition.mp4" poster="../research/assets/lunar_moon.jpg" aria-label="Simulation of a cable-driven nozzle depositing material in a crater"></video>
+        <figcaption class="hl-cap">The first 112 steps follow the learned policy in simulation. The flat finish is illustrative.</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <video controls muted loop playsinline preload="metadata" style="display:block;width:100%;aspect-ratio:1.4375;object-fit:contain" src="../research/assets/lunar_path.mp4" poster="../research/assets/lunar_path.jpg" aria-label="Animated three-dimensional deposition path"></video>
+        <figcaption class="hl-cap">The planned path traces the nozzle’s movement through the voxel grid.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('#simulation video').forEach(function(v){v.muted=true;v.play().catch(function(){});});}</script>
   <p>Across 10,000 unseen 6 × 6 × 4 maps, the learned policy filled an average of 85.6% of the target voxels. It filled all target blocks in the separate scaled Linné Crater example shown above.</p>
 </section>
 

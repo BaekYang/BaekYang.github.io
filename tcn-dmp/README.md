@@ -1,22 +1,15 @@
-# TCN-DMP — project website
+# TCN-DMP · Learning multi-stage manipulation from one demonstration
 
-Static page (HTML + CSS + vanilla JS) for *Preserving Task-Specific Motion Characteristics in Goal-Adaptive Multi-Stage Manipulation from a Single Demonstration with TCN-Based Dynamic Movement Primitives*. Same design system as the Lunar Construction Robotics page.
+**Jeong Eun Yang** and Minsung Sung (equal contribution), Sumin Park, Hyuntaek Choi and Ju Hong Park · POSTECH
 
-## Update the existing GitHub Pages site
+[Project page](https://baekyang.github.io/tcn-dmp/) · [Robot video](https://youtu.be/LPciLKWUjDE) · [Results](https://baekyang.github.io/tcn-dmp/#results)
 
-1. Open the `tcn-dmp` repository.
-2. Replace `index.html` with the one in this folder and add the `assets/` folder (it contains `css/`, `js/` and `images/`).
-3. The old root `style.css` and the old `assets/*.webp` files are no longer used. You can delete them or leave them.
-4. Commit and push. The page stays at `https://baekyang.github.io/tcn-dmp/`.
+When the container moves to another shelf, the robot still needs to lift it vertically before moving sideways. A diagonal lift can hit the shelf above.
 
-The page has `<meta name="robots" content="noindex, nofollow">`, so search engines will not list it. Anyone with the link can still open it.
+![Approach, pick, pour and replace with a robot arm](assets/images/fig1-pipeline.jpg)
 
-## Things you can change
+We split one demonstration into approach, pick, pour and replace stages. A temporal convolutional network predicts the forcing term of a dynamic movement primitive for each stage. At unseen shelf heights, TCN-DMP achieved a mean task-success score of **72.7**, compared with **36.4** for MLP-DMP.
 
-| What | Where |
-|---|---|
-| Video | `index.html`, `data-youtube-id="LPciLKWUjDE"` on `#player`, plus the `youtu.be` links |
-| Accent colour | `assets/css/style.css`, `--rust` (currently cobalt `#0047ab`) |
-| Paper status line | `index.html`, the "Preprint forthcoming" label in the Paper section |
+**Code availability** · The implementation is private. No release date has been set.
 
-All figures and photos in `assets/images/` were cropped from the manuscript PDF; file names follow the paper's figure numbers.
+[All projects](../)
