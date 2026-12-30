@@ -46,7 +46,7 @@
   </div>
 </section>
 <style>
-#simulation{scroll-margin-top:86px;max-width:1000px;width:94%;margin:0 auto 32px;padding:1.5%;border:2px solid #ac520e;border-radius:14px;box-sizing:border-box;color:#222;background:white;font:16px Arial,sans-serif;container-type:inline-size}
+#simulation{scroll-margin-top:86px;max-width:1000px;width:94%;margin:0 auto 32px;padding:1.5%;box-sizing:border-box;color:#222;background:white;font:16px Arial,sans-serif;container-type:inline-size}
 #simulation .scene{position:relative;aspect-ratio:7224/3080;font:bold 2cqw Arial,sans-serif}
 #simulation .scene>*{position:absolute;display:block;margin:0;padding:0;line-height:1.08;border:0;border-radius:0}
 #simulation img,#simulation video{object-fit:cover;max-width:none}
@@ -59,7 +59,7 @@
 <section id="simulation" aria-label="Lunar construction system in motion">
 <div style="font-size:2.6cqw;font-weight:700;margin-bottom:1.2cqw"><strong style="color:#ac520e;font-size:3.55cqw;margin-right:2cqw">Lunar construction</strong> sensing, hardware, and path</div>
 <div class="scene">
-<video style="left:22.15%;top:3%;width:55.95%;height:91.3%" muted loop playsinline preload="auto" src="assets/deposition.mp4" poster="../research/assets/lunar_moon.jpg" aria-label="Simulated crater filling"></video>
+<video style="left:22.15%;top:3%;width:55.95%;height:91.3%" muted loop autoplay playsinline preload="auto" src="assets/deposition.mp4" poster="../research/assets/lunar_moon.jpg" aria-label="Simulated crater filling"></video>
 <img style="left:0;top:1.2%;width:22.16%;height:41.56%;object-position:50% 75%" src="../research/assets/lunar_robot.jpg" alt="Three-tower robot">
 <span style="left:0;top:45%">Real robot</span>
 <img style="left:0;top:52.25%;width:22.16%;height:41.56%;object-position:50% 72%" src="../research/assets/clay.jpg" alt="Clay extrusion test">
@@ -69,7 +69,7 @@
 <img style="left:78.1%;top:1.2%;width:5.22%;height:41.56%" src="../research/assets/lunar_capsule.jpg" alt="Capsule design">
 <img style="left:84.33%;top:1.2%;width:15.67%;height:41.56%;object-position:35% center" src="../research/assets/lunar_capsule_hand.jpg" alt="Physical capsule">
 <span style="right:0;top:45%">Capsule (patent filed)</span>
-<video style="left:79%;top:52.25%;width:20.4%;height:41.54%;object-fit:contain" muted loop playsinline preload="auto" src="../research/assets/lunar_path.mp4" poster="../research/assets/lunar_path.jpg" aria-label="Learned deposition path"></video>
+<video style="left:79%;top:52.25%;width:20.4%;height:41.54%;object-fit:contain" muted loop autoplay playsinline preload="auto" src="../research/assets/lunar_path.mp4" poster="../research/assets/lunar_path.jpg" aria-label="Learned deposition path"></video>
 <span style="left:78.1%;top:96%">Our RL path</span>
 <span style="left:22.15%;width:55.95%;text-align:center;top:96%;font-size:1.72cqw;font-weight:400;color:#555">First 112 steps in simulation. Flat finish added for illustration.</span>
 </div>
@@ -85,7 +85,10 @@ function update(){toggle.textContent=videos.some(v=>!v.paused)?'Pause animation'
 function play(){videos.forEach(v=>{v.muted=true;v.play().catch(update)})}
 videos.forEach(v=>['play','pause'].forEach(e=>v.addEventListener(e,update)));
 toggle.onclick=()=>videos.some(v=>!v.paused)?videos.forEach(v=>v.pause()):play();
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches)play()})();
+let stopped=false;toggle.addEventListener('click',()=>{stopped=videos.every(v=>v.paused)});
+const start=()=>{if(!stopped&&videos.some(v=>v.paused))play()};
+start();videos.forEach(v=>v.addEventListener('canplay',start,{once:true}));
+['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,ev=>{if(!toggle.contains(ev.target))start()},{once:true,passive:true}))})();
 </script>
 <div class="col" style="padding:0 20px">
   <!-- To change the video, edit data-youtube-id (and the two youtu.be links). -->
